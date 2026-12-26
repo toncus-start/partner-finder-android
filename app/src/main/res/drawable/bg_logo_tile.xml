@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW: brand gradient squircle behind the login logo mark -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/brand_grad_start"
+        android:endColor="@color/brand_grad_end"
+        android:type="linear" />
+    <corners android:radius="@dimen/corner_logo_tile" />
+</shape>

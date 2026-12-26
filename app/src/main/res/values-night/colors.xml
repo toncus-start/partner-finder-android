@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER · MODERN UI · colors.xml  (values-night/  →  DARK tokens)
+  ────────────────────────────────────────────────────────────────────────────
+  Night-mode overrides for the semantic / brand color names kept for code
+  compatibility. Material 3 role colors are in values-night/themes.xml.
+  ============================================================================
+-->
+<resources>
+    <color name="primary">#A8C7FA</color>
+    <color name="primary_dark">#0842A0</color>
+    <color name="primary_container">#0842A0</color>
+    <color name="accent">#E2BADA</color>
+
+    <color name="background">#111318</color>
+    <color name="text_primary">#E2E2E9</color>
+    <color name="text_secondary">#C4C6CF</color>
+
+    <color name="gender_male">#8AB4F8</color>
+    <color name="gender_female">#FF8BC0</color>
+    <color name="gender_unknown">#9AA0A6</color>
+
+    <color name="brand_grad_start">#062E6F</color>
+    <color name="brand_grad_end">#0842A0</color>
+    <color name="login_banner_start">#330842A0</color>
+    <color name="login_banner_end">#000842A0</color>
+</resources>

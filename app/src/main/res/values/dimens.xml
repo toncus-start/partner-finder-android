@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER · MODERN UI · dimens.xml  (NEW FILE)
+  ────────────────────────────────────────────────────────────────────────────
+  One place for the whole shape & spacing system (Material 3 expressiveness:
+  big friendly radii, generous whitespace).
+  ============================================================================
+-->
+<resources>
+    <!-- Corner radii (shape system) -->
+    <dimen name="corner_field">14dp</dimen>
+    <dimen name="corner_search_bar">28dp</dimen>
+    <dimen name="corner_button">16dp</dimen>
+    <dimen name="corner_card_l">20dp</dimen>
+    <dimen name="corner_card_m">16dp</dimen>
+    <dimen name="corner_logo_tile">28dp</dimen>
+
+    <!-- Spacing rhythm -->
+    <dimen name="screen_margin_h">16dp</dimen>
+    <dimen name="screen_margin_h_login">24dp</dimen>
+    <dimen name="gap_xs">4dp</dimen>
+    <dimen name="gap_s">8dp</dimen>
+    <dimen name="gap_m">12dp</dimen>
+    <dimen name="gap_l">16dp</dimen>
+    <dimen name="gap_xl">24dp</dimen>
+    <dimen name="gap_xxl">32dp</dimen>
+
+    <!-- Components -->
+    <dimen name="logo_tile_size">92dp</dimen>
+    <dimen name="avatar_size">44dp</dimen>
+    <dimen name="icon_button_size">40dp</dimen>
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="list_bottom_padding">16dp</dimen>
+</resources>

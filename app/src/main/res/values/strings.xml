@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER · MODERN UI · strings.xml
+  ────────────────────────────────────────────────────────────────────────────
+  Every original string name is preserved (code references them).
+  A few new strings were added for the refreshed empty-states & a11y labels.
+  ============================================================================
+-->
+<resources>
+    <string name="app_name">Partner Finder</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_search">Search by name</string>
+    <string name="hint_search_by">Search by</string>
+    <string name="hint_mode">Search mode</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_state">State</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_search">Search</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="no_partners_found">No partners found</string>
+    <string name="private_no_label">Private No: %1$d</string>
+    <string name="uid_label">UID: %1$s</string>
+    <string name="logout">Logout</string>
+    <string name="error_username_required">Username is required</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_search_required">Enter a name to search</string>
+    <string name="invalid_credentials">Invalid credentials</string>
+    <string name="network_error">Network error: %1$s</string>
+    <string name="session_expired">Session expired, please log in again</string>
+    <string name="search_failed">Search failed (HTTP %1$d)</string>
+    <string name="history_title">Search History</string>
+    <string name="history_short">History</string>
+    <string name="history_meta">Mode: %1$s · %2$d result(s)</string>
+    <string name="no_history">No search history yet</string>
+    <string name="clear_history">Clear History</string>
+    <string name="copy_private_no">Copy private number</string>
+    <string name="copied">Copied: %1$d</string>
+    <string name="next_billing_label">Next billing: %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="filter_male">Male</string>
+    <string name="filter_female">Female</string>
+    <string name="filter_unknown">Unknown</string>
+    <string name="filters_show">Filters</string>
+    <string name="filters_hide">Hide</string>
+
+    <!-- ═══════════ NEW: empty states, a11y & polish ═══════════ -->
+    <string name="no_partners_hint">Try a different name or adjust the filters</string>
+    <string name="no_history_hint">Searches you run will show up here</string>
+    <string name="nav_up">Navigate up</string>
+    <string name="cd_app_logo">Partner Finder logo</string>
+    <string name="cd_partner_avatar">Partner avatar</string>
+    <string name="cd_expand">Show details</string>
+    <string name="cd_collapse">Hide details</string>
+    <string name="search_results_header">%1$d result(s) for “%2$s”</string>
+
+    <string name="menu_favourites">Favourites</string>
+    <string name="no_favourites">No favourites yet</string>
+    <string name="no_favourites_hint">Tap the star on any partner to save it here</string>
+    <string name="cd_favourite">Toggle favourite</string>
+    <string name="active_users_suffix">active users</string>
+    <string name="network_error_short">Network error, please retry</string>
+</resources>

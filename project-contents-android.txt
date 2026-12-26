@@ -1,0 +1,5040 @@
+================================================================================
+PROJECT    : PartnerFinder_NewUI
+ROOT PATH  : D:\workspace-spring\PartnerFinder_NewUI
+GENERATED  : 2026-12-26 11.21.42
+================================================================================
+
+FOLDER STRUCTURE
+--------------------------------------------------------------------------------
+PartnerFinder_NewUI/
+├── .gradle
+│   ├── 9.5.0
+│   │   ├── checksums
+│   │   │   ├── md5-checksums.bin
+│   │   │   └── sha1-checksums.bin
+│   │   ├── executionHistory
+│   │   │   └── executionHistory.bin
+│   │   ├── expanded
+│   │   ├── fileChanges
+│   │   │   └── last-build.bin
+│   │   ├── fileHashes
+│   │   │   ├── fileHashes.bin
+│   │   │   └── resourceHashesCache.bin
+│   │   ├── vcsMetadata
+│   │   └── gc.properties
+│   ├── buildOutputCleanup
+│   │   ├── cache.properties
+│   │   └── outputFiles.bin
+│   ├── configuration-cache
+│   │   ├── 54o5xpumvgfstmbt097yn7fb4
+│   │   │   └── candidates.bin
+│   │   ├── c944501a-1b60-47a0-a82d-944397d0d319
+│   │   ├── f9a13553-b23e-4d3f-b23a-616c4fc87886
+│   │   │   ├── .globals.work.bin
+│   │   │   ├── .strings.work.bin
+│   │   │   ├── _app.work.bin
+│   │   │   ├── buildfingerprint.bin
+│   │   │   ├── classloaderscopes.bin
+│   │   │   ├── entry.bin
+│   │   │   ├── projectfingerprint.bin
+│   │   │   └── work.bin
+│   │   └── gc.properties
+│   ├── vcs-1
+│   │   └── gc.properties
+│   └── file-system.probe
+├── app
+│   ├── src
+│   │   ├── androidTest
+│   │   │   └── java
+│   │   │       └── com
+│   │   │           └── partnerfinder
+│   │   │               └── app
+│   │   │                   └── ExampleInstrumentedTest.java
+│   │   ├── main
+│   │   │   ├── java
+│   │   │   │   └── com
+│   │   │   │       └── partnerfinder
+│   │   │   │           └── app
+│   │   │   │               ├── activities
+│   │   │   │               │   ├── FavouritesActivity.java
+│   │   │   │               │   ├── HistoryActivity.java
+│   │   │   │               │   ├── LoginActivity.java
+│   │   │   │               │   └── SearchActivity.java
+│   │   │   │               ├── adapters
+│   │   │   │               │   ├── HistoryAdapter.java
+│   │   │   │               │   └── PartnerAdapter.java
+│   │   │   │               ├── api
+│   │   │   │               │   ├── ApiClient.java
+│   │   │   │               │   └── ApiService.java
+│   │   │   │               ├── models
+│   │   │   │               │   ├── ActiveUsersResponse.java
+│   │   │   │               │   ├── LoginRequest.java
+│   │   │   │               │   ├── LoginResponse.java
+│   │   │   │               │   ├── PageResponse.java
+│   │   │   │               │   ├── Partner.java
+│   │   │   │               │   ├── SaveHistoryRequest.java
+│   │   │   │               │   └── SearchHistory.java
+│   │   │   │               └── utils
+│   │   │   │                   ├── ActiveUsersHelper.java
+│   │   │   │                   ├── GenderFilter.java
+│   │   │   │                   ├── SearchBy.java
+│   │   │   │                   ├── SearchHistoryManager.java
+│   │   │   │                   ├── SearchModes.java
+│   │   │   │                   └── SessionManager.java
+│   │   │   ├── keepRules
+│   │   │   │   └── rules.keep
+│   │   │   ├── res
+│   │   │   │   ├── drawable
+│   │   │   │   │   ├── bg_avatar.xml
+│   │   │   │   │   ├── bg_circle.xml
+│   │   │   │   │   ├── bg_divider_top.xml
+│   │   │   │   │   ├── bg_gender_chip.xml
+│   │   │   │   │   ├── bg_login_header.xml
+│   │   │   │   │   ├── bg_logo_tile.xml
+│   │   │   │   │   ├── ic_arrow_back.xml
+│   │   │   │   │   ├── ic_brand_mark.xml
+│   │   │   │   │   ├── ic_calendar.xml
+│   │   │   │   │   ├── ic_copy.xml
+│   │   │   │   │   ├── ic_delete.xml
+│   │   │   │   │   ├── ic_email.xml
+│   │   │   │   │   ├── ic_empty_state.xml
+│   │   │   │   │   ├── ic_expand_less.xml
+│   │   │   │   │   ├── ic_expand_more.xml
+│   │   │   │   │   ├── ic_filter.xml
+│   │   │   │   │   ├── ic_history.xml
+│   │   │   │   │   ├── ic_key.xml
+│   │   │   │   │   ├── ic_launcher_background.xml
+│   │   │   │   │   ├── ic_launcher_foreground.xml
+│   │   │   │   │   ├── ic_location.xml
+│   │   │   │   │   ├── ic_lock.xml
+│   │   │   │   │   ├── ic_logout.xml
+│   │   │   │   │   ├── ic_person.xml
+│   │   │   │   │   ├── ic_search.xml
+│   │   │   │   │   ├── ic_star_filled.xml
+│   │   │   │   │   └── ic_star_outline.xml
+│   │   │   │   ├── layout
+│   │   │   │   │   ├── activity_favourites.xml
+│   │   │   │   │   ├── activity_history.xml
+│   │   │   │   │   ├── activity_login.xml
+│   │   │   │   │   ├── activity_search.xml
+│   │   │   │   │   ├── item_history.xml
+│   │   │   │   │   └── item_partner.xml
+│   │   │   │   ├── menu
+│   │   │   │   │   ├── menu_history.xml
+│   │   │   │   │   └── menu_search.xml
+│   │   │   │   ├── mipmap-anydpi-v26
+│   │   │   │   │   ├── ic_launcher.xml
+│   │   │   │   │   └── ic_launcher_round.xml
+│   │   │   │   ├── mipmap-hdpi
+│   │   │   │   ├── mipmap-mdpi
+│   │   │   │   ├── mipmap-xhdpi
+│   │   │   │   ├── mipmap-xxhdpi
+│   │   │   │   ├── mipmap-xxxhdpi
+│   │   │   │   ├── values
+│   │   │   │   │   ├── colors.xml
+│   │   │   │   │   ├── dimens.xml
+│   │   │   │   │   ├── strings.xml
+│   │   │   │   │   ├── styles.xml
+│   │   │   │   │   └── themes.xml
+│   │   │   │   ├── values-night
+│   │   │   │   │   ├── colors.xml
+│   │   │   │   │   └── themes.xml
+│   │   │   │   └── xml
+│   │   │   │       ├── backup_rules.xml
+│   │   │   │       ├── data_extraction_rules.xml
+│   │   │   │       └── network_security_config.xml
+│   │   │   └── AndroidManifest.xml
+│   │   └── test
+│   │       └── java
+│   │           └── com
+│   │               └── partnerfinder
+│   │                   └── app
+│   │                       └── ExampleUnitTest.java
+│   ├── .gitignore
+│   └── build.gradle
+├── gradle
+│   ├── wrapper
+│   │   └── gradle-wrapper.properties
+│   ├── gradle-daemon-jvm.properties
+│   └── libs.versions.toml
+├── .gitignore
+├── build.gradle
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+├── local.properties
+└── settings.gradle
+
+================================================================================
+FILE CONTENTS
+================================================================================
+
+.gitignore
+=>
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/checksums/md5-checksums.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/checksums/sha1-checksums.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/executionHistory/executionHistory.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/fileChanges/last-build.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/fileHashes/fileHashes.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/fileHashes/resourceHashesCache.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/9.5.0/gc.properties
+=>
+
+
+--------------------------------------------------------------------------------
+
+.gradle/buildOutputCleanup/cache.properties
+=>
+#Mon Aug 31 19:01:25 IST 2026
+gradle.version=9.5.0
+
+--------------------------------------------------------------------------------
+
+.gradle/buildOutputCleanup/outputFiles.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/54o5xpumvgfstmbt097yn7fb4/candidates.bin
+=>
+f9a13553-b23e-4d3f-b23a-616c4fc8788¶
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/.globals.work.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/.strings.work.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/_app.work.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/buildfingerprint.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/classloaderscopes.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/entry.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/projectfingerprint.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/f9a13553-b23e-4d3f-b23a-616c4fc87886/work.bin
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/configuration-cache/gc.properties
+=>
+
+
+--------------------------------------------------------------------------------
+
+.gradle/file-system.probe
+=>
+   [BINARY FILE - contents skipped]
+
+--------------------------------------------------------------------------------
+
+.gradle/vcs-1/gc.properties
+=>
+
+
+--------------------------------------------------------------------------------
+
+app/.gitignore
+=>
+/build
+
+--------------------------------------------------------------------------------
+
+app/build.gradle
+=>
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.partnerfinder.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.partnerfinder.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // AndroidX / Material
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.core:core:1.13.1'
+
+    // Retrofit 2 + Gson
+    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}
+
+--------------------------------------------------------------------------------
+
+app/src/androidTest/java/com/partnerfinder/app/ExampleInstrumentedTest.java
+=>
+package com.partnerfinder.app;
+
+import android.content.Context;
+
+import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static org.junit.Assert.*;
+
+/**
+ * Instrumented test, which will execute on an Android device.
+ *
+ * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
+ */
+@RunWith(AndroidJUnit4.class)
+public class ExampleInstrumentedTest {
+    @Test
+    public void useAppContext() {
+        // Context of the app under test.
+        Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        assertEquals("com.partnerfinder.app", appContext.getPackageName());
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/AndroidManifest.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· AndroidManifest.xml
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Changes vs. the old manifest (all additive â€“ components untouched):
+  â€¢ android:enableOnBackInvokedCallback  â†’ predictive back gesture (Android 13+)
+  â€¢ android:windowSoftInputMode          â†’ keyboard pushes UI up nicely
+  ============================================================================
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The app talks to the backend over the internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.PartnerFinder">
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activities.SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.HistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.FavouritesActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.SearchActivity" />
+    </application>
+
+</manifest>
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/activities/FavouritesActivity.java
+=>
+package com.partnerfinder.app.activities;
+
+import android.os.Bundle;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.adapters.PartnerAdapter;
+import com.partnerfinder.app.api.ApiClient;
+import com.partnerfinder.app.api.ApiService;
+import com.partnerfinder.app.models.Partner;
+import com.partnerfinder.app.utils.SessionManager;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class FavouritesActivity extends AppCompatActivity {
+
+    private SwipeRefreshLayout swipeRefresh;
+    private RecyclerView rvFavourites;
+    private TextView tvEmpty;
+    private PartnerAdapter adapter;
+    private SessionManager sessionManager;
+    private ApiService apiService;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_favourites);
+
+        sessionManager = new SessionManager(this);
+        apiService = ApiClient.getApiService();
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        ActionBar ab = getSupportActionBar();
+        if (ab != null) ab.setDisplayHomeAsUpEnabled(true);
+
+        swipeRefresh  = findViewById(R.id.swipeRefresh);
+        rvFavourites  = findViewById(R.id.rvFavourites);
+        tvEmpty       = findViewById(R.id.tvEmpty);
+
+        adapter = new PartnerAdapter();
+        adapter.setRemoveOnUnfavourite(true);
+        adapter.setOnFavouriteToggleListener((privateNo, wasFav, nowFav) ->
+                onFavouriteRemoved(privateNo));
+
+        rvFavourites.setLayoutManager(new LinearLayoutManager(this));
+        rvFavourites.setAdapter(adapter);
+
+        swipeRefresh.setOnChildScrollUpCallback((parent, child) -> rvFavourites.canScrollVertically(-1));
+        swipeRefresh.setOnRefreshListener(this::loadFavourites);
+
+        loadFavourites();
+    }
+
+    private void loadFavourites() {
+        String token = sessionManager.getToken();
+        if (token == null) {
+            swipeRefresh.setRefreshing(false);
+            return;
+        }
+
+        swipeRefresh.setRefreshing(true);
+        apiService.getFavourites("Bearer " + token).enqueue(new Callback<List<Partner>>() {
+            @Override
+            public void onResponse(Call<List<Partner>> call, Response<List<Partner>> response) {
+                swipeRefresh.setRefreshing(false);
+                if (response.isSuccessful() && response.body() != null) {
+                    List<Partner> list = response.body();
+                    Set<Integer> ids = new HashSet<>();
+                    for (Partner p : list) {
+                        ids.add(p.getPrivateNo());
+                    }
+                    adapter.setFavouriteIds(ids);
+                    adapter.setPartners(list);
+                    tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+                } else {
+                    Toast.makeText(FavouritesActivity.this,
+                            getString(R.string.search_failed, response.code()),
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Partner>> call, Throwable t) {
+                swipeRefresh.setRefreshing(false);
+                Toast.makeText(FavouritesActivity.this,
+                        getString(R.string.network_error, t.getMessage()),
+                        Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void onFavouriteRemoved(int privateNo) {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        apiService.removeFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                tvEmpty.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                Toast.makeText(FavouritesActivity.this,
+                        R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                loadFavourites();
+            }
+        });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/activities/HistoryActivity.java
+=>
+package com.partnerfinder.app.activities;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.adapters.HistoryAdapter;
+import com.partnerfinder.app.api.ApiClient;
+import com.partnerfinder.app.api.ApiService;
+import com.partnerfinder.app.models.SearchHistory;
+import com.partnerfinder.app.utils.SessionManager;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+/**
+ * Shows the authenticated user's search history (fetched from the backend).
+ * Clicking a row returns to SearchActivity and replays that search.
+ */
+public class HistoryActivity extends AppCompatActivity {
+
+    public static final String EXTRA_QUERY = "extra_query";
+    public static final String EXTRA_MODE  = "extra_mode";
+
+    private SessionManager sessionManager;
+    private ApiService apiService;
+    private HistoryAdapter adapter;
+    private TextView tvEmpty;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_history);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        sessionManager = new SessionManager(this);
+        apiService = ApiClient.getApiService();
+
+        tvEmpty = findViewById(R.id.tvEmpty);
+        RecyclerView rvHistory = findViewById(R.id.rvHistory);
+        rvHistory.setLayoutManager(new LinearLayoutManager(this));
+
+        adapter = new HistoryAdapter(history -> {
+            Intent data = new Intent();
+            data.putExtra(EXTRA_QUERY, history.getQuery());
+            data.putExtra(EXTRA_MODE, history.getMode());
+            setResult(RESULT_OK, data);
+            finish();
+        });
+        rvHistory.setAdapter(adapter);
+
+        loadHistory();
+    }
+
+    private void loadHistory() {
+        String token = sessionManager.getToken();
+        if (token == null) {
+            finish();
+            return;
+        }
+
+        apiService.getHistory("Bearer " + token)
+                .enqueue(new Callback<List<SearchHistory>>() {
+                    @Override
+                    public void onResponse(Call<List<SearchHistory>> call,
+                                           Response<List<SearchHistory>> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            adapter.setHistory(response.body());
+                            updateEmptyView();
+                        } else {
+                            Toast.makeText(HistoryActivity.this,
+                                    "Failed to load history (" + response.code() + ")",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<List<SearchHistory>> call, Throwable t) {
+                        Toast.makeText(HistoryActivity.this,
+                                "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void clearHistory() {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+
+        apiService.clearHistory("Bearer " + token).enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                adapter.setHistory(null);
+                updateEmptyView();
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                Toast.makeText(HistoryActivity.this,
+                        "Failed to clear: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void updateEmptyView() {
+        tvEmpty.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_history, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_clear_history) {
+            clearHistory();
+            return true;
+        } else if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/activities/LoginActivity.java
+=>
+package com.partnerfinder.app.activities;
+
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.api.ApiClient;
+import com.partnerfinder.app.api.ApiService;
+import com.partnerfinder.app.models.LoginRequest;
+import com.partnerfinder.app.models.LoginResponse;
+import com.partnerfinder.app.utils.ActiveUsersHelper;
+import com.partnerfinder.app.utils.SessionManager;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private TextInputLayout tilUsername, tilPassword;
+    private TextInputEditText etUsername, etPassword;
+    private MaterialButton btnLogin;
+    private ProgressBar pbLogin;
+    private TextView tvActiveUsers;
+    private SessionManager sessionManager;
+    private ApiService apiService;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        sessionManager = new SessionManager(this);
+
+        if (sessionManager.isLoggedIn()) {
+            openSearchScreen();
+            return;
+        }
+
+        setContentView(R.layout.activity_login);
+        apiService = ApiClient.getApiService();
+
+        tilUsername   = findViewById(R.id.tilUsername);
+        tilPassword   = findViewById(R.id.tilPassword);
+        etUsername    = findViewById(R.id.etUsername);
+        etPassword    = findViewById(R.id.etPassword);
+        btnLogin      = findViewById(R.id.btnLogin);
+        pbLogin       = findViewById(R.id.pbLogin);
+        tvActiveUsers = findViewById(R.id.tvActiveUsers);
+
+        btnLogin.setOnClickListener(v -> attemptLogin());
+
+        if (tvActiveUsers != null) {
+            fetchActiveUsers();
+        }
+    }
+
+    private void fetchActiveUsers() {
+        ActiveUsersHelper.fetch(apiService, count -> {
+            if (isFinishing() || isDestroyed()) return;
+            String text = "â— " + count + " " + getString(R.string.active_users_suffix);
+            SpannableString span = new SpannableString(text);
+            span.setSpan(new ForegroundColorSpan(Color.parseColor("#22C55E")),
+                    0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            tvActiveUsers.setText(span);
+            tvActiveUsers.setVisibility(View.VISIBLE);
+        });
+    }
+
+    private void attemptLogin() {
+        String username = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
+        String password = etPassword.getText() != null ? etPassword.getText().toString() : "";
+
+        tilUsername.setError(null);
+        tilPassword.setError(null);
+
+        if (username.isEmpty()) {
+            tilUsername.setError(getString(R.string.error_username_required));
+            return;
+        }
+        if (password.isEmpty()) {
+            tilPassword.setError(getString(R.string.error_password_required));
+            return;
+        }
+
+        setLoading(true);
+        apiService.login(new LoginRequest(username, password)).enqueue(new Callback<LoginResponse>() {
+            @Override
+            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                setLoading(false);
+                LoginResponse body = response.body();
+                if (response.isSuccessful() && body != null && body.isSuccess()) {
+                    sessionManager.saveLogin(body.getToken(), body.getUsername());
+                    openSearchScreen();
+                } else {
+                    Toast.makeText(LoginActivity.this,
+                            R.string.invalid_credentials, Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<LoginResponse> call, Throwable t) {
+                setLoading(false);
+                Toast.makeText(LoginActivity.this,
+                        getString(R.string.network_error, t.getMessage()), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void setLoading(boolean loading) {
+        pbLogin.setVisibility(loading ? View.VISIBLE : View.GONE);
+        btnLogin.setEnabled(!loading);
+        btnLogin.setText(loading ? R.string.signing_in : R.string.btn_login);
+    }
+
+    private void openSearchScreen() {
+        startActivity(new Intent(this, SearchActivity.class));
+        finish();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/activities/SearchActivity.java
+=>
+package com.partnerfinder.app.activities;
+
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.textfield.TextInputLayout;
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.adapters.PartnerAdapter;
+import com.partnerfinder.app.api.ApiClient;
+import com.partnerfinder.app.api.ApiService;
+import com.partnerfinder.app.models.PageResponse;
+import com.partnerfinder.app.models.Partner;
+import com.partnerfinder.app.models.SaveHistoryRequest;
+import com.partnerfinder.app.models.SearchHistory;
+import com.partnerfinder.app.utils.ActiveUsersHelper;
+import com.partnerfinder.app.utils.GenderFilter;
+import com.partnerfinder.app.utils.SearchBy;
+import com.partnerfinder.app.utils.SearchModes;
+import com.partnerfinder.app.utils.SessionManager;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class SearchActivity extends AppCompatActivity {
+
+    private static final int REQUEST_HISTORY = 101;
+    private static final int PAGE_SIZE = 20;
+    private static final long DEBOUNCE_MS = 300L;
+    private static final int MIN_CHARS = 2;
+    private static final long ACTIVE_USERS_REFRESH_MS = 60_000L;
+
+    private MaterialToolbar toolbar;
+    private TextInputLayout tilSearch;
+    private AutoCompleteTextView etSearch;
+    private AutoCompleteTextView etMode, etSearchBy, etCountry, etState;
+    private MaterialButton btnSearch, btnHistory, btnFiltersToggle;
+    private ChipGroup genderGroup;
+    private LinearLayout filtersPanel;
+    private RecyclerView rvPartners;
+    private TextView tvEmpty;
+    private ProgressBar pbSearch;
+    private SwipeRefreshLayout swipeRefresh;
+    private PartnerAdapter adapter;
+    private SessionManager sessionManager;
+    private ApiService apiService;
+
+    private int selectedModeIndex = 0;
+    private int selectedSearchByIndex = 0;
+    private String selectedGender = null;
+    private String selectedCountry = null;
+    private String selectedState = null;
+
+    private int currentPage = 0;
+    private boolean hasNext = false;
+    private boolean isLoading = false;
+    private int requestSeq = 0;
+
+    private final Handler debounceHandler = new Handler(Looper.getMainLooper());
+    private Runnable debounceRunnable;
+
+    private final Handler activeUsersHandler = new Handler(Looper.getMainLooper());
+    private final Runnable activeUsersRunnable = new Runnable() {
+        @Override
+        public void run() {
+            fetchActiveUsers();
+            activeUsersHandler.postDelayed(this, ACTIVE_USERS_REFRESH_MS);
+        }
+    };
+
+    private final List<String> countryList = new ArrayList<>();
+    private final List<String> stateList = new ArrayList<>();
+    private ArrayAdapter<String> countryAdapter;
+    private ArrayAdapter<String> stateAdapter;
+
+    private final Set<Integer> favouriteIds = new HashSet<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        sessionManager = new SessionManager(this);
+
+        if (!sessionManager.isLoggedIn()) {
+            backToLogin();
+            return;
+        }
+
+        setContentView(R.layout.activity_search);
+        apiService = ApiClient.getApiService();
+
+        toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        bindViews();
+        setupSearchField();
+        setupModeDropdown();
+        setupSearchByDropdown();
+        setupGenderChips();
+        setupCountryStateDropdowns();
+        setupFiltersToggle();
+        setupRecycler();
+        setupSwipeRefresh();
+
+        loadCountries();
+        loadSuggestions();
+        handleIntentExtras();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadFavouriteIds();
+        activeUsersHandler.post(activeUsersRunnable);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        activeUsersHandler.removeCallbacks(activeUsersRunnable);
+    }
+
+    private void bindViews() {
+        tilSearch        = findViewById(R.id.tilSearch);
+        etSearch         = findViewById(R.id.etSearch);
+        etMode           = findViewById(R.id.etMode);
+        etSearchBy       = findViewById(R.id.etSearchBy);
+        etCountry        = findViewById(R.id.etCountry);
+        etState          = findViewById(R.id.etState);
+        btnSearch        = findViewById(R.id.btnSearch);
+        btnHistory       = findViewById(R.id.btnHistory);
+        btnFiltersToggle = findViewById(R.id.btnFiltersToggle);
+        genderGroup      = findViewById(R.id.genderGroup);
+        filtersPanel     = findViewById(R.id.filtersPanel);
+        rvPartners       = findViewById(R.id.rvPartners);
+        tvEmpty          = findViewById(R.id.tvEmpty);
+        pbSearch         = findViewById(R.id.pbSearch);
+        swipeRefresh     = findViewById(R.id.swipeRefresh);
+    }
+
+    private void setupSearchField() {
+        etSearch.setAdapter(new ArrayAdapter<>(
+                this, android.R.layout.simple_dropdown_item_1line, new ArrayList<String>()));
+
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable s) { triggerDebouncedSearch(false); }
+        });
+
+        btnSearch.setOnClickListener(v -> triggerSearchNow());
+        btnHistory.setOnClickListener(v ->
+                startActivityForResult(new Intent(this, HistoryActivity.class), REQUEST_HISTORY));
+    }
+
+    private void setupModeDropdown() {
+        ArrayAdapter<String> a = new ArrayAdapter<>(
+                this, android.R.layout.simple_list_item_1, SearchModes.LABELS);
+        etMode.setAdapter(a);
+        etMode.setText(SearchModes.LABELS[0], false);
+        etMode.setOnItemClickListener((parent, view, position, id) -> {
+            selectedModeIndex = position;
+            triggerSearchNow();
+        });
+    }
+
+    private void setupSearchByDropdown() {
+        ArrayAdapter<String> a = new ArrayAdapter<>(
+                this, android.R.layout.simple_list_item_1, SearchBy.LABELS);
+        etSearchBy.setAdapter(a);
+        etSearchBy.setText(SearchBy.LABELS[0], false);
+        etSearchBy.setOnItemClickListener((parent, view, position, id) -> {
+            selectedSearchByIndex = position;
+            applyKeyboardForSearchBy(position);
+            triggerSearchNow();
+        });
+    }
+
+    private void applyKeyboardForSearchBy(int index) {
+        etSearch.setInputType(SearchBy.isNumeric(index)
+                ? InputType.TYPE_CLASS_NUMBER
+                : InputType.TYPE_CLASS_TEXT);
+    }
+
+    private void setupGenderChips() {
+        genderGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            int id = checkedIds.get(0);
+            if (id == R.id.genderAll) {
+                selectedGender = null;
+            } else if (id == R.id.genderMale) {
+                selectedGender = GenderFilter.MALE;
+            } else if (id == R.id.genderFemale) {
+                selectedGender = GenderFilter.FEMALE;
+            } else if (id == R.id.genderUnknown) {
+                selectedGender = GenderFilter.UNKNOWN;
+            }
+            triggerSearchNow();
+        });
+    }
+
+    private void setupCountryStateDropdowns() {
+        countryAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_list_item_1, countryList);
+        etCountry.setAdapter(countryAdapter);
+        etCountry.setOnItemClickListener((parent, view, position, id) -> {
+            selectedCountry = countryList.get(position);
+            selectedState = null;
+            etState.setText("", false);
+            loadStates(selectedCountry);
+            triggerSearchNow();
+        });
+
+        stateAdapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_list_item_1, stateList);
+        etState.setAdapter(stateAdapter);
+        etState.setOnItemClickListener((parent, view, position, id) -> {
+            selectedState = stateList.get(position);
+            triggerSearchNow();
+        });
+    }
+
+    private void setupFiltersToggle() {
+        btnFiltersToggle.setOnClickListener(v -> {
+            boolean showing = filtersPanel.getVisibility() == View.VISIBLE;
+            filtersPanel.setVisibility(showing ? View.GONE : View.VISIBLE);
+            btnFiltersToggle.setText(showing ? R.string.filters_show : R.string.filters_hide);
+        });
+    }
+
+    private void setupRecycler() {
+        adapter = new PartnerAdapter();
+        adapter.setOnLoadMoreListener(() -> {
+            if (hasNext && !isLoading) {
+                loadPage(currentPage + 1, false);
+            }
+        });
+        adapter.setOnFavouriteToggleListener(this::onFavouriteToggled);
+
+        LinearLayoutManager lm = new LinearLayoutManager(this);
+        rvPartners.setLayoutManager(lm);
+        rvPartners.setAdapter(adapter);
+
+        rvPartners.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView view, int dx, int dy) {
+                if (dy <= 0) return;
+                int total = lm.getItemCount();
+                int lastVisible = lm.findLastVisibleItemPosition();
+                if (total > 0 && lastVisible >= total - 3 && hasNext && !isLoading) {
+                    loadPage(currentPage + 1, false);
+                }
+            }
+        });
+    }
+
+    private void setupSwipeRefresh() {
+        swipeRefresh.setOnChildScrollUpCallback((parent, child) -> rvPartners.canScrollVertically(-1));
+        swipeRefresh.setOnRefreshListener(this::onPullToRefresh);
+    }
+
+    private void onPullToRefresh() {
+        triggerSearchNow();
+        fetchActiveUsers();
+    }
+
+    private void handleIntentExtras() {
+        Intent intent = getIntent();
+        if (intent.hasExtra(HistoryActivity.EXTRA_QUERY)) {
+            String query = intent.getStringExtra(HistoryActivity.EXTRA_QUERY);
+            String mode = intent.getStringExtra(HistoryActivity.EXTRA_MODE);
+            if (query != null) {
+                etSearch.setText(query);
+            }
+            if (mode != null) {
+                applyMode(mode);
+            }
+        }
+        triggerSearchNow();
+    }
+
+    private void applyMode(String modeValue) {
+        int index = SearchModes.indexOf(modeValue);
+        selectedModeIndex = index;
+        etMode.setText(SearchModes.LABELS[index], false);
+    }
+
+    private void triggerDebouncedSearch(boolean immediate) {
+        if (debounceRunnable != null) {
+            debounceHandler.removeCallbacks(debounceRunnable);
+        }
+        String q = currentQuery();
+        if (!q.isEmpty() && q.length() < MIN_CHARS) {
+            return;
+        }
+        debounceRunnable = () -> loadPage(0, true);
+        debounceHandler.postDelayed(debounceRunnable, immediate ? 0L : DEBOUNCE_MS);
+    }
+
+    private void triggerSearchNow() {
+        if (debounceRunnable != null) {
+            debounceHandler.removeCallbacks(debounceRunnable);
+        }
+        loadPage(0, true);
+    }
+
+    private String currentQuery() {
+        return etSearch.getText() != null ? etSearch.getText().toString().trim() : "";
+    }
+
+    private void loadPage(int page, boolean resetList) {
+        String token = sessionManager.getToken();
+        if (token == null) {
+            logout();
+            return;
+        }
+
+        String query    = currentQuery();
+        String mode     = SearchModes.valueOf(selectedModeIndex);
+        String searchBy = SearchBy.valueOf(selectedSearchByIndex);
+        String gender   = selectedGender;
+        String country  = selectedCountry;
+        String state    = selectedState;
+
+        String nameParam = query.isEmpty() ? null : query;
+        final int seq = ++requestSeq;
+
+        isLoading = true;
+        if (resetList) {
+            pbSearch.setVisibility(View.VISIBLE);
+        }
+
+        apiService.searchPartners(nameParam, mode, searchBy, gender, country, state,
+                        page, PAGE_SIZE, "Bearer " + token)
+                .enqueue(new Callback<PageResponse<Partner>>() {
+                    @Override
+                    public void onResponse(Call<PageResponse<Partner>> call,
+                                           Response<PageResponse<Partner>> response) {
+                        if (seq != requestSeq) return;
+                        isLoading = false;
+                        pbSearch.setVisibility(View.GONE);
+                        swipeRefresh.setRefreshing(false);
+
+                        if (response.code() == 401) {
+                            Toast.makeText(SearchActivity.this,
+                                    R.string.session_expired, Toast.LENGTH_SHORT).show();
+                            logout();
+                            return;
+                        }
+                        if (!response.isSuccessful() || response.body() == null) {
+                            Toast.makeText(SearchActivity.this,
+                                    getString(R.string.search_failed, response.code()),
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+
+                        PageResponse<Partner> body = response.body();
+                        currentPage = body.getPage();
+                        hasNext = body.isHasNext();
+
+                        if (resetList) {
+                            adapter.setHighlight(query, "EMAIL".equals(searchBy));
+                            adapter.setPartners(body.getContent());
+                        } else {
+                            adapter.appendPartners(body.getContent());
+                        }
+                        tvEmpty.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+
+                        if (resetList && !query.isEmpty()) {
+                            saveHistoryToBackend(query, mode, (int) body.getTotalElements());
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<PageResponse<Partner>> call, Throwable t) {
+                        if (seq != requestSeq) return;
+                        isLoading = false;
+                        pbSearch.setVisibility(View.GONE);
+                        swipeRefresh.setRefreshing(false);
+                        if (resetList) {
+                            tvEmpty.setVisibility(View.VISIBLE);
+                        }
+                        Toast.makeText(SearchActivity.this,
+                                getString(R.string.network_error, t.getMessage()),
+                                Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void onFavouriteToggled(int privateNo, boolean wasFavourite, boolean nowFavourite) {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+
+        if (nowFavourite) {
+            favouriteIds.add(privateNo);
+            apiService.addFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(Call<Void> call, Response<Void> response) { }
+
+                @Override
+                public void onFailure(Call<Void> call, Throwable t) {
+                    favouriteIds.remove(privateNo);
+                    adapter.revertFavourite(privateNo, false);
+                    Toast.makeText(SearchActivity.this,
+                            R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                }
+            });
+        } else {
+            favouriteIds.remove(privateNo);
+            apiService.removeFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+                @Override
+                public void onResponse(Call<Void> call, Response<Void> response) { }
+
+                @Override
+                public void onFailure(Call<Void> call, Throwable t) {
+                    favouriteIds.add(privateNo);
+                    adapter.revertFavourite(privateNo, true);
+                    Toast.makeText(SearchActivity.this,
+                            R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+    }
+
+    private void loadFavouriteIds() {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+
+        apiService.getFavouriteIds("Bearer " + token).enqueue(new Callback<List<Integer>>() {
+            @Override
+            public void onResponse(Call<List<Integer>> call, Response<List<Integer>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    favouriteIds.clear();
+                    favouriteIds.addAll(response.body());
+                    adapter.setFavouriteIds(favouriteIds);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Integer>> call, Throwable t) { }
+        });
+    }
+
+    private void fetchActiveUsers() {
+        ActiveUsersHelper.fetch(apiService, this::updateActiveUsersSubtitle);
+    }
+
+    private void updateActiveUsersSubtitle(int count) {
+        ActionBar ab = getSupportActionBar();
+        if (ab == null) return;
+        String text = "â— " + count + " " + getString(R.string.active_users_suffix);
+        SpannableString span = new SpannableString(text);
+        span.setSpan(new ForegroundColorSpan(Color.parseColor("#22C55E")),
+                0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        ab.setSubtitle(span);
+    }
+
+    private void loadCountries() {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        apiService.getCountries("Bearer " + token).enqueue(new Callback<List<String>>() {
+            @Override
+            public void onResponse(Call<List<String>> call, Response<List<String>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    countryList.clear();
+                    countryList.addAll(response.body());
+                    countryAdapter.notifyDataSetChanged();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<String>> call, Throwable t) { }
+        });
+    }
+
+    private void loadStates(String country) {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        apiService.getStates(country, "Bearer " + token).enqueue(new Callback<List<String>>() {
+            @Override
+            public void onResponse(Call<List<String>> call, Response<List<String>> response) {
+                stateList.clear();
+                if (response.isSuccessful() && response.body() != null) {
+                    stateList.addAll(response.body());
+                }
+                stateAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onFailure(Call<List<String>> call, Throwable t) { }
+        });
+    }
+
+    private void loadSuggestions() {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        apiService.getHistory("Bearer " + token).enqueue(new Callback<List<SearchHistory>>() {
+            @SuppressWarnings("unchecked")
+            @Override
+            public void onResponse(Call<List<SearchHistory>> call,
+                                   Response<List<SearchHistory>> response) {
+                if (!response.isSuccessful() || response.body() == null) return;
+                List<String> queries = new ArrayList<>();
+                for (SearchHistory h : response.body()) {
+                    queries.add(h.getQuery());
+                }
+                ArrayAdapter<String> a = (ArrayAdapter<String>) etSearch.getAdapter();
+                if (a != null) {
+                    a.clear();
+                    a.addAll(queries);
+                    a.notifyDataSetChanged();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<SearchHistory>> call, Throwable t) { }
+        });
+    }
+
+    private void saveHistoryToBackend(String query, String mode, int resultCount) {
+        String token = sessionManager.getToken();
+        if (token == null) return;
+        apiService.saveHistory(new SaveHistoryRequest(query, mode, resultCount), "Bearer " + token)
+                .enqueue(new Callback<SearchHistory>() {
+                    @Override
+                    public void onResponse(Call<SearchHistory> call, Response<SearchHistory> response) {
+                        loadSuggestions();
+                    }
+
+                    @Override
+                    public void onFailure(Call<SearchHistory> call, Throwable t) { }
+                });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_HISTORY && resultCode == RESULT_OK && data != null) {
+            String query = data.getStringExtra(HistoryActivity.EXTRA_QUERY);
+            String mode = data.getStringExtra(HistoryActivity.EXTRA_MODE);
+            if (query != null) {
+                etSearch.setText(query);
+            }
+            if (mode != null) {
+                applyMode(mode);
+            }
+            triggerSearchNow();
+        }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_search, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_favourites) {
+            startActivity(new Intent(this, FavouritesActivity.class));
+            return true;
+        }
+        if (id == R.id.action_logout) {
+            logout();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void logout() {
+        sessionManager.logout();
+        backToLogin();
+    }
+
+    private void backToLogin() {
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/adapters/HistoryAdapter.java
+=>
+package com.partnerfinder.app.adapters;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.models.SearchHistory;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class HistoryAdapter extends RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder> {
+
+    public interface OnItemClickListener {
+        void onItemClick(SearchHistory history);
+    }
+
+    private final List<SearchHistory> history = new ArrayList<>();
+    private final OnItemClickListener listener;
+
+    public HistoryAdapter(OnItemClickListener listener) {
+        this.listener = listener;
+    }
+
+    public void setHistory(List<SearchHistory> newHistory) {
+        history.clear();
+        if (newHistory != null) {
+            history.addAll(newHistory);
+        }
+        notifyDataSetChanged();
+    }
+
+    @NonNull
+    @Override
+    public HistoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_history, parent, false);
+        return new HistoryViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull HistoryViewHolder holder, int position) {
+        SearchHistory item = history.get(position);
+        holder.tvQuery.setText(item.getQuery());
+        holder.tvMeta.setText(holder.itemView.getContext()
+                .getString(R.string.history_meta, item.getMode(), item.getResultCount()));
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(item);
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return history.size();
+    }
+
+    static class HistoryViewHolder extends RecyclerView.ViewHolder {
+        TextView tvQuery;
+        TextView tvMeta;
+
+        HistoryViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvQuery = itemView.findViewById(R.id.tvQuery);
+            tvMeta  = itemView.findViewById(R.id.tvMeta);
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/adapters/PartnerAdapter.java
+=>
+package com.partnerfinder.app.adapters;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.StyleSpan;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.partnerfinder.app.R;
+import com.partnerfinder.app.models.Partner;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerViewHolder> {
+
+    public interface OnLoadMoreListener {
+        void onLoadMore();
+    }
+
+    public interface OnFavouriteToggleListener {
+        void onFavouriteChanged(int privateNo, boolean wasFavourite, boolean nowFavourite);
+    }
+
+    private final List<Partner> partners = new ArrayList<>();
+    private final List<Boolean> expanded = new ArrayList<>();
+    private final Set<Integer> favouriteIds = new HashSet<>();
+
+    private OnLoadMoreListener loadMoreListener;
+    private OnFavouriteToggleListener favouriteListener;
+    private boolean removeOnUnfavourite = false;
+    private String highlightQuery = "";
+    private boolean highlightEmail = false;
+
+    public void setOnLoadMoreListener(OnLoadMoreListener listener) {
+        this.loadMoreListener = listener;
+    }
+
+    public void setOnFavouriteToggleListener(OnFavouriteToggleListener listener) {
+        this.favouriteListener = listener;
+    }
+
+    public void setRemoveOnUnfavourite(boolean remove) {
+        this.removeOnUnfavourite = remove;
+    }
+
+    public void setFavouriteIds(Set<Integer> ids) {
+        favouriteIds.clear();
+        if (ids != null) favouriteIds.addAll(ids);
+        notifyDataSetChanged();
+    }
+
+    public void setHighlight(String query, boolean email) {
+        this.highlightQuery = query == null ? "" : query.trim();
+        this.highlightEmail = email;
+    }
+
+    public void setPartners(List<Partner> newPartners) {
+        partners.clear();
+        expanded.clear();
+        if (newPartners != null) {
+            partners.addAll(newPartners);
+            for (int i = 0; i < newPartners.size(); i++) {
+                expanded.add(false);
+            }
+        }
+        notifyDataSetChanged();
+    }
+
+    public void appendPartners(List<Partner> more) {
+        if (more == null || more.isEmpty()) return;
+        int start = partners.size();
+        partners.addAll(more);
+        for (int i = 0; i < more.size(); i++) {
+            expanded.add(false);
+        }
+        notifyItemRangeInserted(start, more.size());
+    }
+
+    public void revertFavourite(int privateNo, boolean wasFavourite) {
+        if (wasFavourite) {
+            favouriteIds.add(privateNo);
+        } else {
+            favouriteIds.remove(privateNo);
+        }
+        for (int i = 0; i < partners.size(); i++) {
+            if (partners.get(i).getPrivateNo() == privateNo) {
+                notifyItemChanged(i);
+                return;
+            }
+        }
+    }
+
+    @NonNull
+    @Override
+    public PartnerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_partner, parent, false);
+        return new PartnerViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull PartnerViewHolder holder, int position) {
+        holder.bind(partners.get(position), expanded.get(position), highlightQuery, highlightEmail);
+
+        if (position == partners.size() - 1 && loadMoreListener != null) {
+            loadMoreListener.onLoadMore();
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return partners.size();
+    }
+
+    class PartnerViewHolder extends RecyclerView.ViewHolder {
+
+        private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid, tvGender;
+        private final ImageView btnFavourite, btnCopy, btnExpand;
+        private final LinearLayout headerInfo, detailsContainer;
+
+        PartnerViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvName           = itemView.findViewById(R.id.tvName);
+            tvPrivateNo      = itemView.findViewById(R.id.tvPrivateNo);
+            tvLocation       = itemView.findViewById(R.id.tvLocation);
+            tvEmail          = itemView.findViewById(R.id.tvEmail);
+            tvNextBilling    = itemView.findViewById(R.id.tvNextBilling);
+            tvUid            = itemView.findViewById(R.id.tvUid);
+            tvGender         = itemView.findViewById(R.id.tvGender);
+            btnFavourite     = itemView.findViewById(R.id.btnFavourite);
+            btnCopy          = itemView.findViewById(R.id.btnCopy);
+            btnExpand        = itemView.findViewById(R.id.btnExpand);
+            headerInfo       = itemView.findViewById(R.id.headerInfo);
+            detailsContainer = itemView.findViewById(R.id.detailsContainer);
+        }
+
+        void bind(Partner partner, boolean isExpanded, String query, boolean emailHighlight) {
+            tvName.setText(emailHighlight ? partner.getName() : highlight(partner.getName(), query));
+
+            tvPrivateNo.setText(itemView.getContext()
+                    .getString(R.string.private_no_label, partner.getPrivateNo()));
+
+            bindOptional(tvLocation, buildLocation(partner.getCountry(), partner.getState()), null);
+
+            bindOptional(tvEmail,
+                    TextUtils.isEmpty(partner.getEmail()) ? null : partner.getEmail(),
+                    emailHighlight ? query : null);
+
+            String billing = formatNextBilling(partner.getNextBillingDate());
+            bindOptional(tvNextBilling,
+                    billing == null
+                            ? null
+                            : itemView.getContext().getString(R.string.next_billing_label, billing),
+                    null);
+
+            bindOptional(tvUid,
+                    TextUtils.isEmpty(partner.getUid())
+                            ? null
+                            : itemView.getContext().getString(R.string.uid_label, partner.getUid()),
+                    null);
+
+            tvGender.setText(partner.getGender());
+            int colorRes;
+            if ("Male".equalsIgnoreCase(partner.getGender())) {
+                colorRes = R.color.gender_male;
+            } else if ("Female".equalsIgnoreCase(partner.getGender())) {
+                colorRes = R.color.gender_female;
+            } else {
+                colorRes = R.color.gender_unknown;
+            }
+            tvGender.setTextColor(ContextCompat.getColor(itemView.getContext(), colorRes));
+
+            boolean fav = favouriteIds.contains(partner.getPrivateNo());
+            btnFavourite.setImageResource(fav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+            btnFavourite.setOnClickListener(v -> onFavouriteClicked());
+
+            detailsContainer.setVisibility(isExpanded ? View.VISIBLE : View.GONE);
+            btnExpand.setImageResource(isExpanded ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
+
+            View.OnClickListener toggle = v -> {
+                int pos = getAdapterPosition();
+                if (pos == RecyclerView.NO_POSITION) return;
+                boolean now = !expanded.get(pos);
+                expanded.set(pos, now);
+                notifyItemChanged(pos);
+            };
+            headerInfo.setOnClickListener(toggle);
+            btnExpand.setOnClickListener(toggle);
+
+            btnCopy.setOnClickListener(v -> {
+                ClipboardManager cm = (ClipboardManager) itemView.getContext()
+                        .getSystemService(Context.CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(ClipData.newPlainText(
+                        "Private No", String.valueOf(partner.getPrivateNo())));
+                Toast.makeText(itemView.getContext(),
+                        itemView.getContext().getString(R.string.copied, partner.getPrivateNo()),
+                        Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        private void onFavouriteClicked() {
+            int pos = getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
+            Partner p = partners.get(pos);
+            boolean wasFav = favouriteIds.contains(p.getPrivateNo());
+            boolean nowFav = !wasFav;
+
+            if (nowFav) {
+                favouriteIds.add(p.getPrivateNo());
+            } else {
+                favouriteIds.remove(p.getPrivateNo());
+            }
+
+            if (removeOnUnfavourite && !nowFav) {
+                partners.remove(pos);
+                expanded.remove(pos);
+                notifyItemRemoved(pos);
+            } else {
+                notifyItemChanged(pos);
+            }
+
+            if (favouriteListener != null) {
+                favouriteListener.onFavouriteChanged(p.getPrivateNo(), wasFav, nowFav);
+            }
+        }
+
+        private void bindOptional(TextView tv, String text, String highlightTerm) {
+            if (TextUtils.isEmpty(text)) {
+                tv.setVisibility(View.GONE);
+            } else {
+                tv.setVisibility(View.VISIBLE);
+                tv.setText(highlightTerm != null && !highlightTerm.isEmpty()
+                        ? highlight(text, highlightTerm)
+                        : text);
+            }
+        }
+
+        private static CharSequence highlight(String text, String query) {
+            if (TextUtils.isEmpty(text) || TextUtils.isEmpty(query)) return text;
+            int idx = text.toLowerCase(Locale.ROOT).indexOf(query.toLowerCase(Locale.ROOT));
+            if (idx < 0) return text;
+            SpannableString span = new SpannableString(text);
+            span.setSpan(new StyleSpan(Typeface.BOLD), idx, idx + query.length(),
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return span;
+        }
+
+        private static String buildLocation(String country, String state) {
+            if (TextUtils.isEmpty(country) && TextUtils.isEmpty(state)) return null;
+            if (TextUtils.isEmpty(country)) return state;
+            if (TextUtils.isEmpty(state)) return country;
+            return country + ", " + state;
+        }
+
+        private static String formatNextBilling(String iso) {
+            if (TextUtils.isEmpty(iso)) return null;
+            int t = iso.indexOf('T');
+            return t > 0 ? iso.substring(0, t) : iso;
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/api/ApiClient.java
+=>
+package com.partnerfinder.app.api;
+
+import java.util.concurrent.TimeUnit;
+
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
+
+/**
+ * Single place to configure the backend URL.
+ *
+ *  PROD      -> your Render deployment (https, works everywhere)
+ *  EMULATOR  -> the Android emulator's alias for YOUR computer's localhost,
+ *               use it while running the Spring Boot backend locally
+ *  DEVICE    -> your PC's LAN IP (phone and PC on the same Wi-Fi),
+ *               e.g. "http://192.168.1.20:8080/" - also add that IP to
+ *               res/xml/network_security_config.xml
+ */
+public final class ApiClient {
+
+    //public static final String BASE_URL_PROD = "https://partner-finder-backend.onrender.com/";
+    public static final String BASE_URL_PROD = "https://partner-finder-backend-latest.onrender.com/";
+    public static final String BASE_URL_EMULATOR = "http://10.0.2.2:8080/";
+
+    /** <-- SWITCH THIS ONE LINE to change where the app points. */
+    private static final String BASE_URL = BASE_URL_PROD;
+
+    private static Retrofit retrofit;
+
+    private ApiClient() {
+        // no instances
+    }
+
+    public static synchronized ApiService getApiService() {
+        if (retrofit == null) {
+            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+            OkHttpClient client = new OkHttpClient.Builder()
+                    .addInterceptor(logging)
+                    .connectTimeout(30, TimeUnit.SECONDS)
+                    .readTimeout(120, TimeUnit.SECONDS)   // generous: Render free tier cold starts are slow
+                    .writeTimeout(60, TimeUnit.SECONDS)
+                    .build();
+
+            retrofit = new Retrofit.Builder()
+                    .baseUrl(BASE_URL)                    // must end with '/'
+                    .client(client)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build();
+        }
+        return retrofit.create(ApiService.class);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/api/ApiService.java
+=>
+package com.partnerfinder.app.api;
+
+import com.partnerfinder.app.models.ActiveUsersResponse;
+import com.partnerfinder.app.models.LoginRequest;
+import com.partnerfinder.app.models.LoginResponse;
+import com.partnerfinder.app.models.PageResponse;
+import com.partnerfinder.app.models.Partner;
+import com.partnerfinder.app.models.SaveHistoryRequest;
+import com.partnerfinder.app.models.SearchHistory;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.POST;
+import retrofit2.http.Path;
+import retrofit2.http.Query;
+
+public interface ApiService {
+
+    @POST("api/auth/login")
+    Call<LoginResponse> login(@Body LoginRequest request);
+
+    @GET("api/partners/search")
+    Call<PageResponse<Partner>> searchPartners(
+            @Query("name") String name,
+            @Query("mode") String mode,
+            @Query("searchBy") String searchBy,
+            @Query("gender") String gender,
+            @Query("country") String country,
+            @Query("state") String state,
+            @Query("page") int page,
+            @Query("size") int size,
+            @Header("Authorization") String bearerToken);
+
+    @GET("api/partners/countries")
+    Call<List<String>> getCountries(@Header("Authorization") String bearerToken);
+
+    @GET("api/partners/states")
+    Call<List<String>> getStates(@Query("country") String country,
+                                 @Header("Authorization") String bearerToken);
+
+    @POST("api/history")
+    Call<SearchHistory> saveHistory(@Body SaveHistoryRequest request,
+                                    @Header("Authorization") String bearerToken);
+
+    @GET("api/history")
+    Call<List<SearchHistory>> getHistory(@Header("Authorization") String bearerToken);
+
+    @DELETE("api/history")
+    Call<Void> clearHistory(@Header("Authorization") String bearerToken);
+
+    @DELETE("api/history/{id}")
+    Call<Void> deleteHistory(@Path("id") long id,
+                             @Header("Authorization") String bearerToken);
+
+    @GET("api/favourites")
+    Call<List<Partner>> getFavourites(@Header("Authorization") String bearerToken);
+
+    @GET("api/favourites/ids")
+    Call<List<Integer>> getFavouriteIds(@Header("Authorization") String bearerToken);
+
+    @POST("api/favourites/{privateNo}")
+    Call<Void> addFavourite(@Path("privateNo") int privateNo,
+                            @Header("Authorization") String bearerToken);
+
+    @DELETE("api/favourites/{privateNo}")
+    Call<Void> removeFavourite(@Path("privateNo") int privateNo,
+                               @Header("Authorization") String bearerToken);
+
+    @GET("api/stats/active-users")
+    Call<ActiveUsersResponse> getActiveUsers();
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/ActiveUsersResponse.java
+=>
+package com.partnerfinder.app.models;
+
+public class ActiveUsersResponse {
+
+    private int count;
+    private String fetchedAt;
+
+    public int getCount() { return count; }
+    public String getFetchedAt() { return fetchedAt; }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/LoginRequest.java
+=>
+package com.partnerfinder.app.models;
+
+/** Sent as JSON: {"username":"admin","password":"admin123"} */
+public class LoginRequest {
+
+    private final String username;
+    private final String password;
+
+    public LoginRequest(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/LoginResponse.java
+=>
+package com.partnerfinder.app.models;
+
+/**
+ * JSON returned by POST /api/auth/login:
+ * {"success":true,"message":"Login successful","token":"uuid","username":"admin"}
+ */
+public class LoginResponse {
+
+    private boolean success;
+    private String message;
+    private String token;
+    private String username;
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/PageResponse.java
+=>
+package com.partnerfinder.app.models;
+
+import java.util.List;
+
+/**
+ * Mirrors the backend PageResponse<T>.
+ * Example: {"content":[...],"page":0,"size":20,"totalElements":42,"totalPages":3,"hasNext":true}
+ */
+public class PageResponse<T> {
+
+    private List<T> content;
+    private int page;
+    private int size;
+    private long totalElements;
+    private int totalPages;
+    private boolean hasNext;
+
+    public List<T> getContent() { return content; }
+    public int getPage() { return page; }
+    public int getSize() { return size; }
+    public long getTotalElements() { return totalElements; }
+    public int getTotalPages() { return totalPages; }
+    public boolean isHasNext() { return hasNext; }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/Partner.java
+=>
+package com.partnerfinder.app.models;
+
+/**
+ * JSON returned by GET /api/partners/search. Only the fields declared here
+ * are deserialized; any other JSON keys are ignored by Gson.
+ *
+ * Note: backend serializes LocalDateTime as an ISO-8601 string, e.g.
+ *       "2024-12-31T23:59:59", so we keep it as a String on the client.
+ */
+public class Partner {
+
+    private int privateNo;
+    private String name;
+    private String gender;
+    private String uid;
+    private String email;
+    private String country;
+    private String state;
+    private String androidId;
+    private String nextBillingDate;
+
+    public int getPrivateNo() {
+        return privateNo;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public String getUid() {
+        return uid;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public String getAndroidId() {
+        return androidId;
+    }
+
+    public String getNextBillingDate() {
+        return nextBillingDate;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/SaveHistoryRequest.java
+=>
+package com.partnerfinder.app.models;
+
+/** JSON body of POST /api/history: {"query":"ani","mode":"PATTERN","resultCount":3} */
+public class SaveHistoryRequest {
+
+    private final String query;
+    private final String mode;
+    private final int resultCount;
+
+    public SaveHistoryRequest(String query, String mode, int resultCount) {
+        this.query = query;
+        this.mode = mode;
+        this.resultCount = resultCount;
+    }
+
+    public String getQuery() {
+        return query;
+    }
+
+    public String getMode() {
+        return mode;
+    }
+
+    public int getResultCount() {
+        return resultCount;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/models/SearchHistory.java
+=>
+package com.partnerfinder.app.models;
+
+/**
+ * JSON returned by GET /api/history:
+ * {"id":42,"query":"ani","mode":"PATTERN","resultCount":3,"searchedAt":"2024-01-01T12:00:00"}
+ */
+public class SearchHistory {
+
+    private Long id;
+    private String query;
+    private String mode;
+    private int resultCount;
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getQuery() {
+        return query;
+    }
+
+    public String getMode() {
+        return mode;
+    }
+
+    public int getResultCount() {
+        return resultCount;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/ActiveUsersHelper.java
+=>
+package com.partnerfinder.app.utils;
+
+import com.partnerfinder.app.api.ApiService;
+import com.partnerfinder.app.models.ActiveUsersResponse;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public final class ActiveUsersHelper {
+
+    public interface Callback1 {
+        void onActiveUsers(int count);
+    }
+
+    private ActiveUsersHelper() {
+    }
+
+    public static void fetch(ApiService api, Callback1 cb) {
+        api.getActiveUsers().enqueue(new Callback<ActiveUsersResponse>() {
+            @Override
+            public void onResponse(Call<ActiveUsersResponse> call, Response<ActiveUsersResponse> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    cb.onActiveUsers(response.body().getCount());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ActiveUsersResponse> call, Throwable t) {
+            }
+        });
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/GenderFilter.java
+=>
+package com.partnerfinder.app.utils;
+
+/** Constants for the gender filter sent to the backend. */
+public final class GenderFilter {
+
+    public static final String MALE = "MALE";
+    public static final String FEMALE = "FEMALE";
+    public static final String UNKNOWN = "UNKNOWN";
+
+    private GenderFilter() {
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/SearchBy.java
+=>
+package com.partnerfinder.app.utils;
+
+public final class SearchBy {
+
+    public static final String[] LABELS = { "Name", "Email", "Private No" };
+    public static final String[] VALUES = { "NAME", "EMAIL", "PRIVATE_NO" };
+
+    private SearchBy() {
+    }
+
+    public static String valueOf(int index) {
+        if (index < 0 || index >= VALUES.length) {
+            return VALUES[0];
+        }
+        return VALUES[index];
+    }
+
+    public static boolean isNumeric(int index) {
+        return index >= 0 && index < VALUES.length && "PRIVATE_NO".equals(VALUES[index]);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/SearchHistoryManager.java
+=>
+package com.partnerfinder.app.utils;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Stores a list of recent search queries in SharedPreferences.
+ * Most recent first, no duplicates.
+ */
+public class SearchHistoryManager {
+
+    private static final String PREF_NAME = "SearchHistoryPrefs";
+    private static final String KEY_HISTORY = "search_history";
+    private static final int MAX_HISTORY = 20;
+
+    private final SharedPreferences prefs;
+    private final Gson gson;
+
+    public SearchHistoryManager(Context context) {
+        prefs = context.getApplicationContext()
+                .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        gson = new Gson();
+    }
+
+    /** Adds a query to the history (removes duplicates, keeps most recent first). */
+    public void addSearch(String query) {
+        if (query == null || query.trim().isEmpty()) return;
+        query = query.trim();
+
+        List<String> history = getHistory();
+        history.remove(query);                     // remove existing if any
+        history.add(0, query);                     // add to front
+        if (history.size() > MAX_HISTORY) {
+            history = history.subList(0, MAX_HISTORY);
+        }
+        saveHistory(history);
+    }
+
+    /** Returns the search history as a list (most recent first). */
+    public List<String> getHistory() {
+        String json = prefs.getString(KEY_HISTORY, "[]");
+        Type type = new TypeToken<List<String>>() {}.getType();
+        List<String> history = gson.fromJson(json, type);
+        if (history == null) {
+            history = new ArrayList<>();
+        }
+        return history;
+    }
+
+    /** Clears all history. */
+    public void clearHistory() {
+        prefs.edit().remove(KEY_HISTORY).apply();
+    }
+
+    private void saveHistory(List<String> history) {
+        String json = gson.toJson(history);
+        prefs.edit().putString(KEY_HISTORY, json).apply();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/SearchModes.java
+=>
+package com.partnerfinder.app.utils;
+
+/**
+ * The four search modes supported by the backend (see SearchMode on the server).
+ * The order of LABELS must match the order of VALUES.
+ */
+public final class SearchModes {
+
+    public static final String[] LABELS = {
+            "Contains (default)",
+            "Exact match (ignore case)",
+            "Exact match (case sensitive)",
+            "Starts with"
+    };
+
+    public static final String[] VALUES = {
+            "PATTERN",
+            "EXACT_IGNORE_CASE",
+            "EXACT",
+            "PREFIX"
+    };
+
+    public static final String DEFAULT_VALUE = "PATTERN";
+
+    private SearchModes() {
+    }
+
+    /** Returns the backend value for the given index, or DEFAULT_VALUE if the index is out of range. */
+    public static String valueOf(int index) {
+        if (index < 0 || index >= VALUES.length) {
+            return DEFAULT_VALUE;
+        }
+        return VALUES[index];
+    }
+
+    /** Returns the index for the given backend value, or 0 if not found. */
+    public static int indexOf(String value) {
+        if (value == null) {
+            return 0;
+        }
+        for (int i = 0; i < VALUES.length; i++) {
+            if (VALUES[i].equalsIgnoreCase(value)) {
+                return i;
+            }
+        }
+        return 0;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/java/com/partnerfinder/app/utils/SessionManager.java
+=>
+package com.partnerfinder.app.utils;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+
+/** Stores the login session (bearer token + username) in SharedPreferences. */
+public class SessionManager {
+
+    private static final String PREF_NAME = "PartnerFinderSession";
+    private static final String KEY_TOKEN = "AUTH_TOKEN";
+    private static final String KEY_USERNAME = "USERNAME";
+
+    private final SharedPreferences prefs;
+
+    public SessionManager(Context context) {
+        prefs = context.getApplicationContext()
+                .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+    }
+
+    public void saveLogin(String token, String username) {
+        prefs.edit()
+                .putString(KEY_TOKEN, token)
+                .putString(KEY_USERNAME, username)
+                .apply();
+    }
+
+    public String getToken() {
+        return prefs.getString(KEY_TOKEN, null);
+    }
+
+    public String getUsername() {
+        return prefs.getString(KEY_USERNAME, null);
+    }
+
+    public boolean isLoggedIn() {
+        return getToken() != null;
+    }
+
+    /** Clears the session = logout. */
+    public void logout() {
+        prefs.edit().clear().apply();
+    }
+}
+
+--------------------------------------------------------------------------------
+
+app/src/main/keepRules/rules.keep
+=>
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_avatar.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW: circular tonal avatar backdrop used in partner & history rows -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="?attr/colorSecondaryContainer" />
+</shape>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_circle.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kept name. Now a tonal oval that follows light/dark mode. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="?attr/colorPrimaryContainer" />
+</shape>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_divider_top.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW: hairline divider drawn along the top edge (expanded card details) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="top"
+        android:height="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorOutlineVariant" />
+        </shape>
+    </item>
+</layer-list>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_gender_chip.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kept name. Gender badge pill â†’ M3 label radius (8dp) + tonal container.
+  Code that tints this per-gender keeps working (background tint overrides).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/colorSecondaryContainer" />
+    <corners android:radius="8dp" />
+</shape>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_login_header.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NEW: login screen backdrop â€“ flat surface with a soft tonal wash that
+  fades out below the header (drawn full-bleed behind the status bar).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurface" />
+        </shape>
+    </item>
+    <item android:height="320dp" android:gravity="top">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/login_banner_start"
+                android:endColor="@color/login_banner_end"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/bg_logo_tile.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW: brand gradient squircle behind the login logo mark -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/brand_grad_start"
+        android:endColor="@color/brand_grad_end"
+        android:type="linear" />
+    <corners android:radius="@dimen/corner_logo_tile" />
+</shape>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_arrow_back.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurface">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_brand_mark.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NEW: brand mark â€“ person inside a magnifier ("find your partner").
+  Pure white geometry; tint it from the ImageView (app:tint).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- magnifier ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M10.5,4C6.91,4 4,6.91 4,10.5S6.91,17 10.5,17 17,14.09 17,10.5 14.09,4 10.5,4z" />
+    <!-- handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M15.4,15.4L20,20" />
+    <!-- person head -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.5,7.4c-1.55,0 -2.8,1.25 -2.8,2.8s1.25,2.8 2.8,2.8 2.8,-1.25 2.8,-2.8 -1.25,-2.8 -2.8,-2.8z" />
+    <!-- person shoulders -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6.1,14.4c1.05,-1.8 2.65,-2.7 4.4,-2.7s3.35,0.9 4.4,2.7c-1.2,1.1 -2.7,1.7 -4.4,1.7s-3.2,-0.6 -4.4,-1.7z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_calendar.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M17,12h-5v5h5v-5zM16,1v2H8V1H6v2H5c-1.11,0 -1.99,0.9 -1.99,2L3,19c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2h-1V1h-2zM19,19H5V8h14v11z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_copy.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M16,1H4c-1.1,0 -2,0.9 -2,2v14h2V3h12V1zM19,5H8c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h11c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM19,21H8V7h11v14z"/>
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_delete.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_email.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M20,4L4,4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM12,12L4,6h16L12,12z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_empty_state.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NEW: friendly empty-state illustration (tonal blob + magnifier + sparkles).
+  Uses theme attrs so it adapts to light/dark automatically.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- soft blob -->
+    <path
+        android:fillColor="?attr/colorPrimaryContainer"
+        android:pathData="M48,14c16.57,0 30,13.43 30,30s-13.43,30 -30,30 -30,-13.43 -30,-30 13.43,-30 30,-30z" />
+    <!-- magnifier ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="?attr/colorPrimary"
+        android:strokeWidth="5"
+        android:pathData="M44,26c-9.94,0 -18,8.06 -18,18s8.06,18 18,18 18,-8.06 18,-18 -8.06,-18 -18,-18z" />
+    <!-- handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="?attr/colorPrimary"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M57.5,57.5L69,69" />
+    <!-- person head -->
+    <path
+        android:fillColor="?attr/colorOnPrimaryContainer"
+        android:pathData="M44,34c-3.31,0 -6,2.69 -6,6s2.69,6 6,6 6,-2.69 6,-6 -2.69,-6 -6,-6z" />
+    <!-- person shoulders -->
+    <path
+        android:fillColor="?attr/colorOnPrimaryContainer"
+        android:pathData="M33.5,53c2.4,-4.3 6.2,-6.3 10.5,-6.3s8.1,2 10.5,6.3c-2.9,2.9 -6.5,4.4 -10.5,4.4s-7.6,-1.5 -10.5,-4.4z" />
+    <!-- sparkle big -->
+    <path
+        android:fillColor="?attr/colorTertiary"
+        android:pathData="M76,16l2.1,5.9 5.9,2.1 -5.9,2.1 -2.1,5.9 -2.1,-5.9 -5.9,-2.1 5.9,-2.1z" />
+    <!-- sparkle small -->
+    <path
+        android:fillColor="?attr/colorTertiary"
+        android:pathData="M18,66c1.66,0 3,1.34 3,3s-1.34,3 -3,3 -3,-1.34 -3,-3 1.34,-3 3,-3z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_expand_less.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12,8l-6,6 1.41,1.41L12,10.83l4.59,4.58L18,14z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_expand_more.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M16.59,8.59L12,13.17 7.41,8.59 6,10l6,6 6,-6z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_filter.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M10,18h4v-2h-4v2zM3,6v2h18L21,6L3,6zM6,13h12v-2L6,11v2z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_history.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M13,3c-4.97,0 -9,4.03 -9,9L1,12l3.89,3.89 0.07,0.14L9,12L6,12c0,-3.87 3.13,-7 7,-7s7,3.13 7,7 -3.13,7 -7,7c-1.93,0 -3.68,-0.79 -4.94,-2.06l-1.42,1.42C8.27,19.99 10.51,21 13,21c4.97,0 9,-4.03 9,-9s-4.03,-9 -9,-9zM12,8v5l4.28,2.54 0.72,-1.21 -3.5,-2.08L13.5,8L12,8z"/>
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_key.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12.65,10C11.83,7.67 9.61,6 7,6c-3.31,0 -6,2.69 -6,6s2.69,6 6,6c2.61,0 4.83,-1.67 5.65,-4H17v4h4v-4h2v-4H12.65zM7,14c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_launcher_background.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NEW launcher background â€“ brand gradient (replaces the green grid).
+  Full-bleed 108dp adaptive-icon canvas.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="108"
+                android:endX="108"
+                android:endY="0"
+                android:type="linear">
+                <item
+                    android:color="#0B57D0"
+                    android:offset="0.0" />
+                <item
+                    android:color="#4C8DF6"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_launcher_foreground.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NEW launcher foreground â€“ the "person in a magnifier" brand mark in white,
+  centred inside the adaptive-icon safe zone. Doubles as the themed
+  (monochrome) icon on Android 13+.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- magnifier ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="5"
+        android:pathData="M50,30c-11.6,0 -21,9.4 -21,21s9.4,21 21,21 21,-9.4 21,-21 -9.4,-21 -21,-21z" />
+    <!-- handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M65.5,66L78,78.5" />
+    <!-- person head -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M50,39.5c-3.87,0 -7,3.13 -7,7s3.13,7 7,7 7,-3.13 7,-7 -3.13,-7 -7,-7z" />
+    <!-- person shoulders -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M37.8,61.5c2.8,-5 7.2,-7.3 12.2,-7.3s9.4,2.3 12.2,7.3c-3.4,3.4 -7.6,5.1 -12.2,5.1s-8.8,-1.7 -12.2,-5.1z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_location.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_lock.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zM15.1,8H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_logout.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M17,7l-1.41,1.41L18.17,11H8v2h10.17l-2.58,2.58L17,17l5,-5zM4,5h8V3H4c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h8v-2H4V5z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_person.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_search.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorOnSurfaceVariant">
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_star_filled.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFC107">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M12,17.27L18.18,21l-1.64,-7.03L22,9.24l-7.19,-0.61L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/drawable/ic_star_outline.xml
+=>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#6B6B7B">
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M22,9.24l-7.19,-0.62L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21 12,17.27 18.18,21l-1.63,-7.03L22,9.24zM12,15.4l-3.76,2.27 1,-4.28 -3.32,-2.88 4.38,-0.38L12,6.1l1.71,4.04 4.38,0.38 -3.32,2.88 1,4.28L12,15.4z" />
+</vector>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/activity_favourites.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.PartnerFinder.TopAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/menu_favourites"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFavourites"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/list_bottom_padding"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/TextAppearance.PartnerFinder.CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableTop="@drawable/ic_star_outline"
+                android:drawablePadding="@dimen/gap_m"
+                android:gravity="center"
+                android:paddingStart="@dimen/gap_xl"
+                android:paddingEnd="@dimen/gap_xl"
+                android:text="@string/no_favourites"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/activity_history.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  HISTORY Â· Material 3 refresh
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Transparent top app bar with a modern back arrow, tonal list cards and an
+  illustrated empty state. Original view IDs unchanged.
+  ============================================================================
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.PartnerFinder.TopAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/nav_up"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/history_title" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/screen_margin_h"
+            android:paddingTop="@dimen/gap_m"
+            android:paddingEnd="@dimen/screen_margin_h"
+            android:paddingBottom="@dimen/list_bottom_padding"
+            android:scrollbars="vertical" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            style="@style/TextAppearance.PartnerFinder.CardTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawableTop="@drawable/ic_empty_state"
+            android:drawablePadding="@dimen/gap_m"
+            android:gravity="center"
+            android:paddingStart="@dimen/gap_xl"
+            android:paddingEnd="@dimen/gap_xl"
+            android:text="@string/no_history"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/activity_login.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  LOGIN Â· Material 3 refresh
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Edge-to-edge surface with a soft tonal header wash, gradient brand tile,
+  expressive headline type and fully rounded outlined text fields.
+  All original view IDs & types are unchanged.
+  ============================================================================
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_login_header"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:scrollbars="none">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/screen_margin_h_login"
+        android:paddingEnd="@dimen/screen_margin_h_login"
+        android:paddingBottom="@dimen/gap_xl">
+
+        <!-- Brand tile (gradient squircle + white mark) -->
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="@dimen/logo_tile_size"
+            android:layout_height="@dimen/logo_tile_size"
+            android:layout_marginTop="56dp"
+            android:background="@drawable/bg_logo_tile"
+            android:contentDescription="@string/cd_app_logo"
+            android:elevation="6dp"
+            android:padding="22dp"
+            android:src="@drawable/ic_brand_mark"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            style="@style/TextAppearance.PartnerFinder.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_xl"
+            android:text="@string/app_name"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivLogo" />
+
+        <TextView
+            android:id="@+id/tvSubtitle"
+            style="@style/TextAppearance.PartnerFinder.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_xs"
+            android:text="@string/login_subtitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+        <TextView
+            android:id="@+id/tvActiveUsers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:visibility="gone"
+            tools:text="â— 411 active users" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilUsername"
+            style="@style/Widget.PartnerFinder.Field"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_xxl"
+            android:hint="@string/hint_username"
+            app:errorEnabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+            app:startIconDrawable="@drawable/ic_person">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPassword"
+            style="@style/Widget.PartnerFinder.Field"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:hint="@string/hint_password"
+            app:endIconMode="password_toggle"
+            app:errorEnabled="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilUsername"
+            app:startIconDrawable="@drawable/ic_lock">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogin"
+            style="@style/Widget.PartnerFinder.Button"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/gap_l"
+            android:text="@string/btn_login"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilPassword" />
+
+        <ProgressBar
+            android:id="@+id/pbLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l"
+            android:indeterminateTint="?attr/colorPrimary"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLogin" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/activity_search.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.PartnerFinder.TopAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/app_name" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin_h"
+        android:paddingTop="@dimen/gap_s"
+        android:paddingEnd="@dimen/screen_margin_h"
+        android:paddingBottom="@dimen/gap_xs">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSearch"
+            style="@style/Widget.PartnerFinder.SearchBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/hint_search"
+            app:startIconDrawable="@drawable/ic_search">
+
+            <AutoCompleteTextView
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurface" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSearch"
+            style="@style/Widget.PartnerFinder.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/gap_s"
+            android:minWidth="88dp"
+            android:text="@string/btn_search" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHistory"
+            style="@style/Widget.PartnerFinder.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="@dimen/gap_xs"
+            android:contentDescription="@string/history_short"
+            app:icon="@drawable/ic_history" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin_h"
+        android:paddingEnd="@dimen/screen_margin_h"
+        android:paddingBottom="@dimen/gap_s">
+
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/genderGroup"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/genderAll"
+                    style="@style/Widget.PartnerFinder.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/filter_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/genderMale"
+                    style="@style/Widget.PartnerFinder.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_male" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/genderFemale"
+                    style="@style/Widget.PartnerFinder.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_female" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/genderUnknown"
+                    style="@style/Widget.PartnerFinder.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_unknown" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFiltersToggle"
+            style="@style/Widget.PartnerFinder.Button.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="@dimen/gap_s"
+            android:text="@string/filters_show"
+            app:icon="@drawable/ic_filter"
+            app:iconSize="18dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/filtersPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_margin_h"
+        android:paddingEnd="@dimen/screen_margin_h"
+        android:paddingBottom="@dimen/gap_s"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.PartnerFinder.Card.History"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/gap_l">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilSearchBy"
+                    style="@style/Widget.PartnerFinder.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_search_by">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/etSearchBy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="?attr/colorOnSurface" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMode"
+                    style="@style/Widget.PartnerFinder.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:hint="@string/hint_mode">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/etMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="?attr/colorOnSurface" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCountry"
+                    style="@style/Widget.PartnerFinder.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:hint="@string/hint_country">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/etCountry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="?attr/colorOnSurface" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilState"
+                    style="@style/Widget.PartnerFinder.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:hint="@string/hint_state">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/etState"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textColor="?attr/colorOnSurface" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPartners"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/list_bottom_padding"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/TextAppearance.PartnerFinder.CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableTop="@drawable/ic_empty_state"
+                android:drawablePadding="@dimen/gap_m"
+                android:gravity="center"
+                android:paddingStart="@dimen/gap_xl"
+                android:paddingEnd="@dimen/gap_xl"
+                android:text="@string/no_partners_found"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/pbSearch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="?attr/colorPrimary"
+                android:visibility="gone" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/item_history.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  HISTORY ROW Â· Material 3 refresh
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Filled tonal card with a circular tonal leading icon and a trailing
+  chevron hinting "tap to re-run". Original view IDs unchanged.
+  ============================================================================
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.PartnerFinder.Card.History"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/gap_m"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/gap_l">
+
+        <!-- Circular tonal leading icon -->
+        <FrameLayout
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_avatar">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_history"
+                app:tint="?attr/colorOnSecondaryContainer" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_m"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvQuery"
+                style="@style/TextAppearance.PartnerFinder.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                tools:text="aniket" />
+
+            <TextView
+                android:id="@+id/tvMeta"
+                style="@style/TextAppearance.PartnerFinder.CardMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="12sp"
+                tools:text="Mode: contains Â· 4 result(s)" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="@dimen/gap_s"
+            android:importantForAccessibility="no"
+            android:rotation="-90"
+            android:src="@drawable/ic_expand_more"
+            app:tint="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/layout/item_partner.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.PartnerFinder.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/screen_margin_h"
+    android:layout_marginEnd="@dimen/screen_margin_h"
+    android:layout_marginBottom="@dimen/gap_m">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
+        android:orientation="vertical"
+        android:padding="@dimen/gap_l">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/avatar_size"
+                android:layout_height="@dimen/avatar_size"
+                android:background="@drawable/bg_avatar">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/cd_partner_avatar"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_person"
+                    app:tint="?attr/colorOnSecondaryContainer" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/headerInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/gap_m"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/gap_xs">
+
+                <TextView
+                    android:id="@+id/tvName"
+                    style="@style/TextAppearance.PartnerFinder.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="Aniket Pagi" />
+
+                <TextView
+                    android:id="@+id/tvPrivateNo"
+                    style="@style/TextAppearance.PartnerFinder.CardMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    tools:text="Private No: 7849" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvGender"
+                style="@style/TextAppearance.PartnerFinder.ChipLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/gap_s"
+                android:background="@drawable/bg_gender_chip"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp"
+                tools:text="Male" />
+
+            <ImageView
+                android:id="@+id/btnFavourite"
+                android:layout_width="@dimen/icon_button_size"
+                android:layout_height="@dimen/icon_button_size"
+                android:layout_marginStart="@dimen/gap_xs"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_favourite"
+                android:padding="8dp"
+                android:src="@drawable/ic_star_outline" />
+
+            <ImageView
+                android:id="@+id/btnCopy"
+                android:layout_width="@dimen/icon_button_size"
+                android:layout_height="@dimen/icon_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/copy_private_no"
+                android:padding="8dp"
+                android:src="@drawable/ic_copy"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+            <ImageView
+                android:id="@+id/btnExpand"
+                android:layout_width="@dimen/icon_button_size"
+                android:layout_height="@dimen/icon_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_expand"
+                android:padding="8dp"
+                android:src="@drawable/ic_expand_more"
+                app:tint="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/detailsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:background="@drawable/bg_divider_top"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/gap_m"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_location"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tvLocation"
+                    style="@style/TextAppearance.PartnerFinder.DetailRow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    tools:text="India, Tamil Nadu" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_email"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tvEmail"
+                    style="@style/TextAppearance.PartnerFinder.DetailRow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    tools:text="sonustyle990@gmail.com" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tvNextBilling"
+                    style="@style/TextAppearance.PartnerFinder.DetailRow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    tools:text="Next billing: 2024-12-31" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_key"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tvUid"
+                    style="@style/TextAppearance.PartnerFinder.DetailRow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="middle"
+                    android:maxLines="1"
+                    tools:text="UID: BrPpKZs9eaaAW9NRijGqz" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/menu/menu_history.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kept item IDs; icon added for the overflow menu -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_clear_history"
+        android:icon="@drawable/ic_delete"
+        android:title="@string/clear_history"
+        app:showAsAction="never" />
+</menu>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/menu/menu_search.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_favourites"
+        android:icon="@drawable/ic_star_filled"
+        android:title="@string/menu_favourites"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/logout"
+        app:showAsAction="never" />
+</menu>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values/colors.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· colors.xml  (values/  â†’  LIGHT theme tokens)
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  â€¢ All Material 3 *role* colors (primary, surface, outline, â€¦) live in
+    values/themes.xml + values-night/themes.xml so dark mode works everywhere.
+  â€¢ This file keeps every color name your Kotlin/Java code already references
+    (primary, accent, gender_* â€¦) and re-tunes them to the new brand palette.
+  â€¢ Night-mode overrides for these names are in values-night/colors.xml.
+  ============================================================================
+-->
+<resources>
+    <!-- ============ Brand (kept names, refreshed values) ============ -->
+    <!-- Google-blue based brand primary â€“ reads as "modern Android" -->
+    <color name="primary">#0B57D0</color>
+    <!-- Legacy name kept for code compatibility (status/legacy accents) -->
+    <color name="primary_dark">#0842A0</color>
+    <!-- Soft tonal container used by old code paths / chips -->
+    <color name="primary_container">#D3E3FD</color>
+    <!-- Tertiary-based accent (replaces the old hot pink) -->
+    <color name="accent">#745470</color>
+
+    <!-- ============ Basics ============ -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- ============ Semantic surfaces / text (legacy names) ============ -->
+    <color name="background">#F8F9FE</color>
+    <color name="text_primary">#191C20</color>
+    <color name="text_secondary">#44474E</color>
+
+    <!-- ============ Gender semantics ============ -->
+    <color name="gender_male">#1A73E8</color>
+    <color name="gender_female">#D93075</color>
+    <color name="gender_unknown">#5F6368</color>
+
+    <!-- ============ Brand gradients (logo tile / launcher) ============ -->
+    <color name="brand_grad_start">#0B57D0</color>
+    <color name="brand_grad_end">#4C8DF6</color>
+    <!-- Translucent banner wash at the top of the login screen -->
+    <color name="login_banner_start">#66D3E3FD</color>
+    <color name="login_banner_end">#00D3E3FD</color>
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values/dimens.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· dimens.xml  (NEW FILE)
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  One place for the whole shape & spacing system (Material 3 expressiveness:
+  big friendly radii, generous whitespace).
+  ============================================================================
+-->
+<resources>
+    <!-- Corner radii (shape system) -->
+    <dimen name="corner_field">14dp</dimen>
+    <dimen name="corner_search_bar">28dp</dimen>
+    <dimen name="corner_button">16dp</dimen>
+    <dimen name="corner_card_l">20dp</dimen>
+    <dimen name="corner_card_m">16dp</dimen>
+    <dimen name="corner_logo_tile">28dp</dimen>
+
+    <!-- Spacing rhythm -->
+    <dimen name="screen_margin_h">16dp</dimen>
+    <dimen name="screen_margin_h_login">24dp</dimen>
+    <dimen name="gap_xs">4dp</dimen>
+    <dimen name="gap_s">8dp</dimen>
+    <dimen name="gap_m">12dp</dimen>
+    <dimen name="gap_l">16dp</dimen>
+    <dimen name="gap_xl">24dp</dimen>
+    <dimen name="gap_xxl">32dp</dimen>
+
+    <!-- Components -->
+    <dimen name="logo_tile_size">92dp</dimen>
+    <dimen name="avatar_size">44dp</dimen>
+    <dimen name="icon_button_size">40dp</dimen>
+    <dimen name="button_height">56dp</dimen>
+    <dimen name="list_bottom_padding">16dp</dimen>
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values/strings.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· strings.xml
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Every original string name is preserved (code references them).
+  A few new strings were added for the refreshed empty-states & a11y labels.
+  ============================================================================
+-->
+<resources>
+    <string name="app_name">Partner Finder</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_search">Search by name</string>
+    <string name="hint_search_by">Search by</string>
+    <string name="hint_mode">Search mode</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_state">State</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_search">Search</string>
+    <string name="signing_in">Signing inâ€¦</string>
+    <string name="no_partners_found">No partners found</string>
+    <string name="private_no_label">Private No: %1$d</string>
+    <string name="uid_label">UID: %1$s</string>
+    <string name="logout">Logout</string>
+    <string name="error_username_required">Username is required</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_search_required">Enter a name to search</string>
+    <string name="invalid_credentials">Invalid credentials</string>
+    <string name="network_error">Network error: %1$s</string>
+    <string name="session_expired">Session expired, please log in again</string>
+    <string name="search_failed">Search failed (HTTP %1$d)</string>
+    <string name="history_title">Search History</string>
+    <string name="history_short">History</string>
+    <string name="history_meta">Mode: %1$s Â· %2$d result(s)</string>
+    <string name="no_history">No search history yet</string>
+    <string name="clear_history">Clear History</string>
+    <string name="copy_private_no">Copy private number</string>
+    <string name="copied">Copied: %1$d</string>
+    <string name="next_billing_label">Next billing: %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="filter_male">Male</string>
+    <string name="filter_female">Female</string>
+    <string name="filter_unknown">Unknown</string>
+    <string name="filters_show">Filters</string>
+    <string name="filters_hide">Hide</string>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â• NEW: empty states, a11y & polish â•â•â•â•â•â•â•â•â•â•â• -->
+    <string name="no_partners_hint">Try a different name or adjust the filters</string>
+    <string name="no_history_hint">Searches you run will show up here</string>
+    <string name="nav_up">Navigate up</string>
+    <string name="cd_app_logo">Partner Finder logo</string>
+    <string name="cd_partner_avatar">Partner avatar</string>
+    <string name="cd_expand">Show details</string>
+    <string name="cd_collapse">Hide details</string>
+    <string name="search_results_header">%1$d result(s) for â€œ%2$sâ€</string>
+
+    <string name="menu_favourites">Favourites</string>
+    <string name="no_favourites">No favourites yet</string>
+    <string name="no_favourites_hint">Tap the star on any partner to save it here</string>
+    <string name="cd_favourite">Toggle favourite</string>
+    <string name="active_users_suffix">active users</string>
+    <string name="network_error_short">Network error, please retry</string>
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values/styles.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· styles.xml
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  The component kit: shapes, type ramps and widget styles used by the layouts.
+  Old style names (TextAppearance.PartnerFinder.Title / .Subtitle and
+  Widget.PartnerFinder.Button) are kept so existing code keeps compiling.
+  ============================================================================
+-->
+<resources>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• SHAPE SYSTEM â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <style name="ShapeAppearance.PartnerFinder.Field" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_field</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.SearchBar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_search_bar</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_button</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.CardLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_card_l</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.CardMedium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_card_m</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TYPE SYSTEM â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Kept name: big screen headlines -->
+    <style name="TextAppearance.PartnerFinder.Title" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Kept name: supporting copy -->
+    <style name="TextAppearance.PartnerFinder.Subtitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.CardTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.CardMeta" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.DetailRow" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.ChipLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• BUTTONS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Kept name -->
+    <style name="Widget.PartnerFinder.Button" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Button</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="elevation">2dp</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Button</item>
+        <item name="iconTint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="iconSize">22dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Full</item>
+        <item name="rippleColor">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• TEXT FIELDS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Standard rounded outlined field (login + dropdowns) -->
+    <style name="Widget.PartnerFinder.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Field</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLowest</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="errorTextColor">?attr/colorError</item>
+    </style>
+
+    <!-- Pill "search bar" field -->
+    <style name="Widget.PartnerFinder.SearchBar" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.SearchBar</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Exposed dropdown menus inside the filter sheet -->
+    <style name="Widget.PartnerFinder.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Field</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLowest</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CHIPS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <style name="Widget.PartnerFinder.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textAppearance">@style/TextAppearance.PartnerFinder.ChipLabel</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconTint">?attr/colorOnSecondaryContainer</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="rippleColor">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• CARDS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- Filled tonal card â€“ no harsh shadows, M3 list style -->
+    <style name="Widget.PartnerFinder.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.CardLarge</item>
+        <item name="rippleColor">?attr/colorSurfaceContainerHighest</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.Card.History" parent="Widget.PartnerFinder.Card">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.CardMedium</item>
+    </style>
+
+    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• APP BARS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <style name="Widget.PartnerFinder.TopAppBar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+        <item name="titleCentered">false</item>
+    </style>
+
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values/themes.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· themes.xml  (values/  â†’  LIGHT)
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Full Material 3 tonal palette generated around the brand seed #0B57D0.
+  Layouts reference roles through ?attr/colorX so every screen automatically
+  follows light/dark mode. Edge-to-edge (transparent system bars +
+  fitsSystemWindows roots) is enabled here for the whole app.
+  ============================================================================
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PartnerFinder" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- ================= Primary ================= -->
+        <item name="colorPrimary">#0B57D0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D3E3FD</item>
+        <item name="colorOnPrimaryContainer">#041E49</item>
+        <item name="colorPrimaryInverse">#A8C7FA</item>
+
+        <!-- ================= Secondary ================= -->
+        <item name="colorSecondary">#565E71</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#DAE2F9</item>
+        <item name="colorOnSecondaryContainer">#131C2B</item>
+
+        <!-- ================= Tertiary ================= -->
+        <item name="colorTertiary">#745470</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#FFD7F1</item>
+        <item name="colorOnTertiaryContainer">#2B122B</item>
+
+        <!-- ================= Error ================= -->
+        <item name="colorError">#BA1A1A</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#FFDAD6</item>
+        <item name="colorOnErrorContainer">#410002</item>
+
+        <!-- ================= Surfaces (tonal) ================= -->
+        <item name="android:colorBackground">#F8F9FE</item>
+        <item name="colorOnBackground">#191C20</item>
+        <item name="colorSurface">#F8F9FE</item>
+        <item name="colorOnSurface">#191C20</item>
+        <item name="colorSurfaceVariant">#E1E2E8</item>
+        <item name="colorOnSurfaceVariant">#44474E</item>
+        <item name="colorSurfaceInverse">#2E3036</item>
+        <item name="colorOnSurfaceInverse">#F0F0F7</item>
+        <item name="colorSurfaceDim">#D9DAE0</item>
+        <item name="colorSurfaceBright">#F8F9FE</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F3F4FA</item>
+        <item name="colorSurfaceContainer">#EDEEF4</item>
+        <item name="colorSurfaceContainerHigh">#E7E8EE</item>
+        <item name="colorSurfaceContainerHighest">#E1E2E8</item>
+        <!-- colorSurfaceTint intentionally omitted: library defaults it to
+             colorPrimary, and omitting keeps compatibility with more versions -->
+
+        <!-- ================= Outline / misc ================= -->
+        <item name="colorOutline">#74777F</item>
+        <item name="colorOutlineVariant">#C4C6CF</item>
+        <item name="colorControlHighlight">#1F0B57D0</item>
+        <item name="android:textColorLink">#0B57D0</item>
+
+        <!-- ================= Edge-to-edge window ================= -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+
+        <!-- ================= Type / shape defaults ================= -->
+        <item name="materialButtonStyle">@style/Widget.PartnerFinder.Button</item>
+    </style>
+
+    <!-- Manifest references this name â€“ keep it. -->
+    <style name="Theme.PartnerFinder" parent="Base.Theme.PartnerFinder" />
+
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values-night/colors.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· colors.xml  (values-night/  â†’  DARK tokens)
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Night-mode overrides for the semantic / brand color names kept for code
+  compatibility. Material 3 role colors are in values-night/themes.xml.
+  ============================================================================
+-->
+<resources>
+    <color name="primary">#A8C7FA</color>
+    <color name="primary_dark">#0842A0</color>
+    <color name="primary_container">#0842A0</color>
+    <color name="accent">#E2BADA</color>
+
+    <color name="background">#111318</color>
+    <color name="text_primary">#E2E2E9</color>
+    <color name="text_secondary">#C4C6CF</color>
+
+    <color name="gender_male">#8AB4F8</color>
+    <color name="gender_female">#FF8BC0</color>
+    <color name="gender_unknown">#9AA0A6</color>
+
+    <color name="brand_grad_start">#062E6F</color>
+    <color name="brand_grad_end">#0842A0</color>
+    <color name="login_banner_start">#330842A0</color>
+    <color name="login_banner_end">#000842A0</color>
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/values-night/themes.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER Â· MODERN UI Â· themes.xml  (values-night/  â†’  DARK)
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Dark tonal twin of values/themes.xml (same seed #0B57D0). Applied
+  automatically by Theme.Material3.DayNight when the system is in dark mode.
+  ============================================================================
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PartnerFinder" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- ================= Primary ================= -->
+        <item name="colorPrimary">#A8C7FA</item>
+        <item name="colorOnPrimary">#062E6F</item>
+        <item name="colorPrimaryContainer">#0842A0</item>
+        <item name="colorOnPrimaryContainer">#D3E3FD</item>
+        <item name="colorPrimaryInverse">#0B57D0</item>
+
+        <!-- ================= Secondary ================= -->
+        <item name="colorSecondary">#BEC6DC</item>
+        <item name="colorOnSecondary">#283141</item>
+        <item name="colorSecondaryContainer">#3E4759</item>
+        <item name="colorOnSecondaryContainer">#DAE2F9</item>
+
+        <!-- ================= Tertiary ================= -->
+        <item name="colorTertiary">#E2BADA</item>
+        <item name="colorOnTertiary">#42273F</item>
+        <item name="colorTertiaryContainer">#5A3D57</item>
+        <item name="colorOnTertiaryContainer">#FFD7F1</item>
+
+        <!-- ================= Error ================= -->
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+
+        <!-- ================= Surfaces (tonal) ================= -->
+        <item name="android:colorBackground">#111318</item>
+        <item name="colorOnBackground">#E2E2E9</item>
+        <item name="colorSurface">#111318</item>
+        <item name="colorOnSurface">#E2E2E9</item>
+        <item name="colorSurfaceVariant">#44474E</item>
+        <item name="colorOnSurfaceVariant">#C4C6CF</item>
+        <item name="colorSurfaceInverse">#E2E2E9</item>
+        <item name="colorOnSurfaceInverse">#2E3036</item>
+        <item name="colorSurfaceDim">#111318</item>
+        <item name="colorSurfaceBright">#37393F</item>
+        <item name="colorSurfaceContainerLowest">#0C0E13</item>
+        <item name="colorSurfaceContainerLow">#191C20</item>
+        <item name="colorSurfaceContainer">#1D2024</item>
+        <item name="colorSurfaceContainerHigh">#282A2F</item>
+        <item name="colorSurfaceContainerHighest">#33353A</item>
+        <!-- colorSurfaceTint intentionally omitted: library defaults it to
+             colorPrimary, and omitting keeps compatibility with more versions -->
+
+        <!-- ================= Outline / misc ================= -->
+        <item name="colorOutline">#8E9099</item>
+        <item name="colorOutlineVariant">#44474E</item>
+        <item name="colorControlHighlight">#33A8C7FA</item>
+        <item name="android:textColorLink">#A8C7FA</item>
+
+        <!-- ================= Edge-to-edge window ================= -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+
+        <!-- ================= Type / shape defaults ================= -->
+        <item name="materialButtonStyle">@style/Widget.PartnerFinder.Button</item>
+    </style>
+
+</resources>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/xml/backup_rules.xml
+=>
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample backup rules file; uncomment and customize as necessary.
+   See https://developer.android.com/guide/topics/data/autobackup
+   for details.
+   Note: This file is ignored for devices older than API 31
+   See https://developer.android.com/about/versions/12/backup-restore
+-->
+<full-backup-content>
+    <!--
+   <include domain="sharedpref" path="."/>
+   <exclude domain="sharedpref" path="device.xml"/>
+-->
+</full-backup-content>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/xml/data_extraction_rules.xml
+=>
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample data extraction rules file; uncomment and customize as necessary.
+   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   for details.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- TODO: Use <include> and <exclude> to control what is backed up.
+        <include .../>
+        <exclude .../>
+        -->
+    </cloud-backup>
+    <!--
+    <device-transfer>
+        <include .../>
+        <exclude .../>
+    </device-transfer>
+    -->
+</data-extraction-rules>
+
+--------------------------------------------------------------------------------
+
+app/src/main/res/xml/network_security_config.xml
+=>
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTPS is always allowed. Plain http:// is allowed ONLY for the Android
+  emulator's alias to your development machine (10.0.2.2) and localhost,
+  so local testing works without weakening security for the real backend.
+  If you test on a physical device over Wi-Fi, add another <domain> line
+  with your PC's LAN IP (e.g. 192.168.1.20).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>
+
+--------------------------------------------------------------------------------
+
+app/src/test/java/com/partnerfinder/app/ExampleUnitTest.java
+=>
+package com.partnerfinder.app;
+
+import org.junit.Test;
+
+import static org.junit.Assert.*;
+
+/**
+ * Example local unit test, which will execute on the development machine (host).
+ *
+ * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
+ */
+public class ExampleUnitTest {
+    @Test
+    public void addition_isCorrect() {
+        assertEquals(4, 2 + 2);
+    }
+}
+
+--------------------------------------------------------------------------------
+
+build.gradle
+=>
+// Top-level build file. Plugin versions for the whole project.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
+
+--------------------------------------------------------------------------------
+
+gradle.properties
+=>
+# Project-wide Gradle settings.
+# IDE (e.g. Android Studio) users:
+# Gradle settings configured through the IDE *will override*
+# any settings specified in this file.
+# For more details on how to configure your build environment visit
+# http://www.gradle.org/docs/current/userguide/build_environment.html
+# Specifies the JVM arguments used for the daemon process.
+# The setting is particularly useful for tweaking memory settings.
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+# When configured, Gradle will run in incubating parallel mode.
+# This option should only be used with decoupled projects. For more details, visit
+# https://developer.android.com/r/tools/gradle-multi-project-decoupled-projects
+# org.gradle.parallel=true
+# When enabled, the Configuration Cache allows Gradle to skip the configuration
+# phase entirely if nothing that affects the build configuration (such as build scripts)
+# has changed. Additionally, Gradle applies performance optimizations to task execution.
+org.gradle.configuration-cache=true
+android.useAndroidX=true
+
+--------------------------------------------------------------------------------
+
+gradle/gradle-daemon-jvm.properties
+=>
+#This file is generated by updateDaemonJvm
+toolchainUrl.FREE_BSD.AARCH64=https\://api.foojay.io/disco/v3.0/ids/cf726b4a1c84b50457225f9bba6d7650/redirect
+toolchainUrl.FREE_BSD.X86_64=https\://api.foojay.io/disco/v3.0/ids/fa1e318c287360478e3c83a9a3ef1007/redirect
+toolchainUrl.LINUX.AARCH64=https\://api.foojay.io/disco/v3.0/ids/cf726b4a1c84b50457225f9bba6d7650/redirect
+toolchainUrl.LINUX.X86_64=https\://api.foojay.io/disco/v3.0/ids/fa1e318c287360478e3c83a9a3ef1007/redirect
+toolchainUrl.MAC_OS.AARCH64=https\://api.foojay.io/disco/v3.0/ids/c2dd35c9d0aaf0ba6ad0791320f99dfc/redirect
+toolchainUrl.MAC_OS.X86_64=https\://api.foojay.io/disco/v3.0/ids/e5810bd7fd1f8a586644409d395a7e55/redirect
+toolchainUrl.UNIX.AARCH64=https\://api.foojay.io/disco/v3.0/ids/cf726b4a1c84b50457225f9bba6d7650/redirect
+toolchainUrl.UNIX.X86_64=https\://api.foojay.io/disco/v3.0/ids/fa1e318c287360478e3c83a9a3ef1007/redirect
+toolchainUrl.WINDOWS.AARCH64=https\://api.foojay.io/disco/v3.0/ids/7b3c4877c0749019e6805bb61e421497/redirect
+toolchainUrl.WINDOWS.X86_64=https\://api.foojay.io/disco/v3.0/ids/d76df094a9cbbabd3b08251f9e61444a/redirect
+toolchainVersion=25
+
+--------------------------------------------------------------------------------
+
+gradle/libs.versions.toml
+=>
+[versions]
+agp = "9.3.2"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.8.0"
+material = "1.14.0"
+activityKtx = "1.13.0"
+constraintlayout = "2.2.2"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+
+--------------------------------------------------------------------------------
+
+gradle/wrapper/gradle-wrapper.properties
+=>
+#Mon Aug 31 19:01:17 IST 2026
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionSha256Sum=553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-bin.zip
+networkTimeout=10000
+validateDistributionUrl=true
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+
+--------------------------------------------------------------------------------
+
+gradlew
+=>
+#!/bin/sh
+
+#
+# Copyright Â© 2015 the original authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+##############################################################################
+#
+#   Gradle start up script for POSIX generated by Gradle.
+#
+#   Important for running:
+#
+#   (1) You need a POSIX-compliant shell to run this script. If your /bin/sh is
+#       noncompliant, but you have some other compliant shell such as ksh or
+#       bash, then to run this script, type that shell name before the whole
+#       command line, like:
+#
+#           ksh Gradle
+#
+#       Busybox and similar reduced shells will NOT work, because this script
+#       requires all of these POSIX shell features:
+#         * functions;
+#         * expansions Â«$varÂ», Â«${var}Â», Â«${var:-default}Â», Â«${var+SET}Â»,
+#           Â«${var#prefix}Â», Â«${var%suffix}Â», and Â«$( cmd )Â»;
+#         * compound commands having a testable exit status, especially Â«caseÂ»;
+#         * various built-in commands including Â«commandÂ», Â«setÂ», and Â«ulimitÂ».
+#
+#   Important for patching:
+#
+#   (2) This script targets any POSIX shell, so it avoids extensions provided
+#       by Bash, Ksh, etc; in particular arrays are avoided.
+#
+#       The "traditional" practice of packing multiple parameters into a
+#       space-separated string is a well documented source of bugs and security
+#       problems, so this is (mostly) avoided, by progressively accumulating
+#       options in "$@", and eventually passing that to Java.
+#
+#       Where the inherited environment variables (DEFAULT_JVM_OPTS, JAVA_OPTS,
+#       and GRADLE_OPTS) rely on word-splitting, this is performed explicitly;
+#       see the in-line comments for details.
+#
+#       There are tweaks for specific operating systems such as AIX, CygWin,
+#       Darwin, MinGW, and NonStop.
+#
+#   (3) This script is generated from the Groovy template
+#       https://github.com/gradle/gradle/blob/HEAD/platforms/jvm/plugins-application/src/main/resources/org/gradle/api/internal/plugins/unixStartScript.txt
+#       within the Gradle project.
+#
+#       You can find Gradle at https://github.com/gradle/gradle/.
+#
+##############################################################################
+
+# Attempt to set APP_HOME
+
+# Resolve links: $0 may be a link
+app_path=$0
+
+# Need this for daisy-chained symlinks.
+while
+    APP_HOME=${app_path%"${app_path##*/}"}  # leaves a trailing /; empty if no leading path
+    [ -h "$app_path" ]
+do
+    ls=$( ls -ld "$app_path" )
+    link=${ls#*' -> '}
+    case $link in             #(
+      /*)   app_path=$link ;; #(
+      *)    app_path=$APP_HOME$link ;;
+    esac
+done
+
+# This is normally unused
+# shellcheck disable=SC2034
+APP_BASE_NAME=${0##*/}
+# Discard cd standard output in case $CDPATH is set (https://github.com/gradle/gradle/issues/25036)
+APP_HOME=$( cd -P "${APP_HOME:-./}" > /dev/null && printf '%s\n' "$PWD" ) || exit
+
+# Use the maximum available, or set MAX_FD != -1 to use that value.
+MAX_FD=maximum
+
+warn () {
+    echo "$*"
+} >&2
+
+die () {
+    echo
+    echo "$*"
+    echo
+    exit 1
+} >&2
+
+# OS specific support (must be 'true' or 'false').
+cygwin=false
+msys=false
+darwin=false
+nonstop=false
+case "$( uname )" in                #(
+  CYGWIN* )         cygwin=true  ;; #(
+  Darwin* )         darwin=true  ;; #(
+  MSYS* | MINGW* )  msys=true    ;; #(
+  NONSTOP* )        nonstop=true ;;
+esac
+
+CLASSPATH="\\\"\\\""
+
+
+# Determine the Java command to use to start the JVM.
+if [ -n "$JAVA_HOME" ] ; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
+        # IBM's JDK on AIX uses strange locations for the executables
+        JAVACMD=$JAVA_HOME/jre/sh/java
+    else
+        JAVACMD=$JAVA_HOME/bin/java
+    fi
+    if [ ! -x "$JAVACMD" ] ; then
+        die "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+    fi
+else
+    JAVACMD=java
+    if ! command -v java >/dev/null 2>&1
+    then
+        die "ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+Please set the JAVA_HOME variable in your environment to match the
+location of your Java installation."
+    fi
+fi
+
+# Increase the maximum file descriptors if we can.
+if ! "$cygwin" && ! "$darwin" && ! "$nonstop" ; then
+    case $MAX_FD in #(
+      max*)
+        # In POSIX sh, ulimit -H is undefined. That's why the result is checked to see if it worked.
+        # shellcheck disable=SC2039,SC3045
+        MAX_FD=$( ulimit -H -n ) ||
+            warn "Could not query maximum file descriptor limit"
+    esac
+    case $MAX_FD in  #(
+      '' | soft) :;; #(
+      *)
+        # In POSIX sh, ulimit -n is undefined. That's why the result is checked to see if it worked.
+        # shellcheck disable=SC2039,SC3045
+        ulimit -n "$MAX_FD" ||
+            warn "Could not set maximum file descriptor limit to $MAX_FD"
+    esac
+fi
+
+# Collect all arguments for the java command, stacking in reverse order:
+#   * args from the command line
+#   * the main class name
+#   * -classpath
+#   * -D...appname settings
+#   * --module-path (only if needed)
+#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and GRADLE_OPTS environment variables.
+
+# For Cygwin or MSYS, switch paths to Windows format before running java
+if "$cygwin" || "$msys" ; then
+    APP_HOME=$( cygpath --path --mixed "$APP_HOME" )
+    CLASSPATH=$( cygpath --path --mixed "$CLASSPATH" )
+
+    JAVACMD=$( cygpath --unix "$JAVACMD" )
+
+    # Now convert the arguments - kludge to limit ourselves to /bin/sh
+    for arg do
+        if
+            case $arg in                                #(
+              -*)   false ;;                            # don't mess with options #(
+              /?*)  t=${arg#/} t=/${t%%/*}              # looks like a POSIX filepath
+                    [ -e "$t" ] ;;                      #(
+              *)    false ;;
+            esac
+        then
+            arg=$( cygpath --path --ignore --mixed "$arg" )
+        fi
+        # Roll the args list around exactly as many times as the number of
+        # args, so each arg winds up back in the position where it started, but
+        # possibly modified.
+        #
+        # NB: a `for` loop captures its iteration list before it begins, so
+        # changing the positional parameters here affects neither the number of
+        # iterations, nor the values presented in `arg`.
+        shift                   # remove old arg
+        set -- "$@" "$arg"      # push replacement arg
+    done
+fi
+
+
+# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+
+# Collect all arguments for the java command:
+#   * DEFAULT_JVM_OPTS, JAVA_OPTS, and optsEnvironmentVar are not allowed to contain shell fragments,
+#     and any embedded shellness will be escaped.
+#   * For example: A user cannot expect ${Hostname} to be expanded, as it is an environment variable and will be
+#     treated as '${Hostname}' itself on the command line.
+
+set -- \
+        "-Dorg.gradle.appname=$APP_BASE_NAME" \
+        -classpath "$CLASSPATH" \
+        -jar "$APP_HOME/gradle/wrapper/gradle-wrapper.jar" \
+        "$@"
+
+# Stop when "xargs" is not available.
+if ! command -v xargs >/dev/null 2>&1
+then
+    die "xargs is not available"
+fi
+
+# Use "xargs" to parse quoted args.
+#
+# With -n1 it outputs one arg per line, with the quotes and backslashes removed.
+#
+# In Bash we could simply go:
+#
+#   readarray ARGS < <( xargs -n1 <<<"$var" ) &&
+#   set -- "${ARGS[@]}" "$@"
+#
+# but POSIX shell has neither arrays nor command substitution, so instead we
+# post-process each arg (as a line of input to sed) to backslash-escape any
+# character that might be a shell metacharacter, then use eval to reverse
+# that process (while maintaining the separation between arguments), and wrap
+# the whole thing up as a single "set" statement.
+#
+# This will of course break if any of these variables contains a newline or
+# an unmatched quote.
+#
+
+eval "set -- $(
+        printf '%s\n' "$DEFAULT_JVM_OPTS $JAVA_OPTS $GRADLE_OPTS" |
+        xargs -n1 |
+        sed ' s~[^-[:alnum:]+,./:=@_]~\\&~g; ' |
+        tr '\n' ' '
+    )" '"$@"'
+
+exec "$JAVACMD" "$@"
+
+--------------------------------------------------------------------------------
+
+gradlew.bat
+=>
+@rem
+@rem Copyright 2015 the original author or authors.
+@rem
+@rem Licensed under the Apache License, Version 2.0 (the "License");
+@rem you may not use this file except in compliance with the License.
+@rem You may obtain a copy of the License at
+@rem
+@rem      https://www.apache.org/licenses/LICENSE-2.0
+@rem
+@rem Unless required by applicable law or agreed to in writing, software
+@rem distributed under the License is distributed on an "AS IS" BASIS,
+@rem WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+@rem See the License for the specific language governing permissions and
+@rem limitations under the License.
+@rem
+@rem SPDX-License-Identifier: Apache-2.0
+@rem
+
+@if "%DEBUG%"=="" @echo off
+@rem ##########################################################################
+@rem
+@rem  Gradle startup script for Windows
+@rem
+@rem ##########################################################################
+
+@rem Set local scope for the variables with windows NT shell
+if "%OS%"=="Windows_NT" setlocal
+
+set DIRNAME=%~dp0
+if "%DIRNAME%"=="" set DIRNAME=.
+@rem This is normally unused
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Resolve any "." and ".." in APP_HOME to make it shorter.
+for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if %ERRORLEVEL% equ 0 goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH. 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+goto fail
+
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto execute
+
+echo. 1>&2
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME% 1>&2
+echo. 1>&2
+echo Please set the JAVA_HOME variable in your environment to match the 1>&2
+echo location of your Java installation. 1>&2
+
+goto fail
+
+:execute
+@rem Setup the command line
+
+set CLASSPATH=
+
+
+@rem Execute Gradle
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
+
+:end
+@rem End local scope for the variables with windows NT shell
+if %ERRORLEVEL% equ 0 goto mainEnd
+
+:fail
+rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of
+rem the _cmd.exe /c_ return code!
+set EXIT_CODE=%ERRORLEVEL%
+if %EXIT_CODE% equ 0 set EXIT_CODE=1
+if not ""=="%GRADLE_EXIT_CONSOLE%" exit %EXIT_CODE%
+exit /b %EXIT_CODE%
+
+:mainEnd
+if "%OS%"=="Windows_NT" endlocal
+
+:omega
+
+--------------------------------------------------------------------------------
+
+local.properties
+=>
+## This file is automatically generated by Android Studio.
+# Do not modify this file -- YOUR CHANGES WILL BE ERASED!
+#
+# This file should *NOT* be checked into Version Control Systems,
+# as it contains information specific to your local configuration.
+#
+# Location of the SDK. This is only used by Gradle.
+# For customization when using a Version Control System, please read the
+# header note.
+sdk.dir=C\:\\Users\\tatha\\AppData\\Local\\Android\\Sdk
+
+--------------------------------------------------------------------------------
+
+settings.gradle
+=>
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "PartnerFinder"
+include ':app'
+
+--------------------------------------------------------------------------------

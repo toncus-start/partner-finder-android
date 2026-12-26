@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER · MODERN UI · styles.xml
+  ────────────────────────────────────────────────────────────────────────────
+  The component kit: shapes, type ramps and widget styles used by the layouts.
+  Old style names (TextAppearance.PartnerFinder.Title / .Subtitle and
+  Widget.PartnerFinder.Button) are kept so existing code keeps compiling.
+  ============================================================================
+-->
+<resources>
+
+    <!-- ═══════════════════ SHAPE SYSTEM ═══════════════════ -->
+    <style name="ShapeAppearance.PartnerFinder.Field" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_field</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.SearchBar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_search_bar</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_button</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.CardLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_card_l</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.CardMedium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_card_m</item>
+    </style>
+
+    <style name="ShapeAppearance.PartnerFinder.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ═══════════════════ TYPE SYSTEM ═══════════════════ -->
+    <!-- Kept name: big screen headlines -->
+    <style name="TextAppearance.PartnerFinder.Title" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Kept name: supporting copy -->
+    <style name="TextAppearance.PartnerFinder.Subtitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.CardTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.CardMeta" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.DetailRow" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="TextAppearance.PartnerFinder.ChipLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <!-- ═══════════════════ BUTTONS ═══════════════════ -->
+    <!-- Kept name -->
+    <style name="Widget.PartnerFinder.Button" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Button</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="elevation">2dp</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Button</item>
+        <item name="iconTint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.IconButton" parent="Widget.Material3.Button.IconButton">
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="iconSize">22dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Full</item>
+        <item name="rippleColor">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <!-- ═══════════════════ TEXT FIELDS ═══════════════════ -->
+    <!-- Standard rounded outlined field (login + dropdowns) -->
+    <style name="Widget.PartnerFinder.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Field</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLowest</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="errorTextColor">?attr/colorError</item>
+    </style>
+
+    <!-- Pill "search bar" field -->
+    <style name="Widget.PartnerFinder.SearchBar" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.SearchBar</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Exposed dropdown menus inside the filter sheet -->
+    <style name="Widget.PartnerFinder.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.Field</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLowest</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- ═══════════════════ CHIPS ═══════════════════ -->
+    <style name="Widget.PartnerFinder.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textAppearance">@style/TextAppearance.PartnerFinder.ChipLabel</item>
+        <item name="chipMinHeight">36dp</item>
+        <item name="checkedIconTint">?attr/colorOnSecondaryContainer</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="rippleColor">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <!-- ═══════════════════ CARDS ═══════════════════ -->
+    <!-- Filled tonal card – no harsh shadows, M3 list style -->
+    <style name="Widget.PartnerFinder.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.CardLarge</item>
+        <item name="rippleColor">?attr/colorSurfaceContainerHighest</item>
+    </style>
+
+    <style name="Widget.PartnerFinder.Card.History" parent="Widget.PartnerFinder.Card">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PartnerFinder.CardMedium</item>
+    </style>
+
+    <!-- ═══════════════════ APP BARS ═══════════════════ -->
+    <style name="Widget.PartnerFinder.TopAppBar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+        <item name="titleCentered">false</item>
+    </style>
+
+</resources>

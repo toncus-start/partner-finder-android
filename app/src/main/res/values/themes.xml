@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  PARTNER FINDER · MODERN UI · themes.xml  (values/  →  LIGHT)
+  ────────────────────────────────────────────────────────────────────────────
+  Full Material 3 tonal palette generated around the brand seed #0B57D0.
+  Layouts reference roles through ?attr/colorX so every screen automatically
+  follows light/dark mode. Edge-to-edge (transparent system bars +
+  fitsSystemWindows roots) is enabled here for the whole app.
+  ============================================================================
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PartnerFinder" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- ================= Primary ================= -->
+        <item name="colorPrimary">#0B57D0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D3E3FD</item>
+        <item name="colorOnPrimaryContainer">#041E49</item>
+        <item name="colorPrimaryInverse">#A8C7FA</item>
+
+        <!-- ================= Secondary ================= -->
+        <item name="colorSecondary">#565E71</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#DAE2F9</item>
+        <item name="colorOnSecondaryContainer">#131C2B</item>
+
+        <!-- ================= Tertiary ================= -->
+        <item name="colorTertiary">#745470</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+        <item name="colorTertiaryContainer">#FFD7F1</item>
+        <item name="colorOnTertiaryContainer">#2B122B</item>
+
+        <!-- ================= Error ================= -->
+        <item name="colorError">#BA1A1A</item>
+        <item name="colorOnError">#FFFFFF</item>
+        <item name="colorErrorContainer">#FFDAD6</item>
+        <item name="colorOnErrorContainer">#410002</item>
+
+        <!-- ================= Surfaces (tonal) ================= -->
+        <item name="android:colorBackground">#F8F9FE</item>
+        <item name="colorOnBackground">#191C20</item>
+        <item name="colorSurface">#F8F9FE</item>
+        <item name="colorOnSurface">#191C20</item>
+        <item name="colorSurfaceVariant">#E1E2E8</item>
+        <item name="colorOnSurfaceVariant">#44474E</item>
+        <item name="colorSurfaceInverse">#2E3036</item>
+        <item name="colorOnSurfaceInverse">#F0F0F7</item>
+        <item name="colorSurfaceDim">#D9DAE0</item>
+        <item name="colorSurfaceBright">#F8F9FE</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F3F4FA</item>
+        <item name="colorSurfaceContainer">#EDEEF4</item>
+        <item name="colorSurfaceContainerHigh">#E7E8EE</item>
+        <item name="colorSurfaceContainerHighest">#E1E2E8</item>
+        <!-- colorSurfaceTint intentionally omitted: library defaults it to
+             colorPrimary, and omitting keeps compatibility with more versions -->
+
+        <!-- ================= Outline / misc ================= -->
+        <item name="colorOutline">#74777F</item>
+        <item name="colorOutlineVariant">#C4C6CF</item>
+        <item name="colorControlHighlight">#1F0B57D0</item>
+        <item name="android:textColorLink">#0B57D0</item>
+
+        <!-- ================= Edge-to-edge window ================= -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+
+        <!-- ================= Type / shape defaults ================= -->
+        <item name="materialButtonStyle">@style/Widget.PartnerFinder.Button</item>
+    </style>
+
+    <!-- Manifest references this name – keep it. -->
+    <style name="Theme.PartnerFinder" parent="Base.Theme.PartnerFinder" />
+
+</resources>
