@@ -52,6 +52,57 @@ public final class FormatUtils {
         return out;
     }
 
+    /**
+     * Previous display names of a partner, derived from the backend's
+     * {@code search_names} index (which contains the current name plus every
+     * alias). The current name is filtered out, so the result is only the
+     * aliases worth showing ("also known as").
+     */
+    public static List<String> aliasesOf(String searchNames, String currentName) {
+        List<String> aliases = new ArrayList<>();
+        if (searchNames == null || searchNames.trim().isEmpty()) {
+            return aliases;
+        }
+        String current = currentName == null ? "" : currentName.trim();
+        for (String tag : splitInterests(searchNames)) {
+            if (!tag.equalsIgnoreCase(current) && !containsIgnoreCase(aliases, tag)) {
+                aliases.add(tag);
+            }
+        }
+        return aliases;
+    }
+
+    /** Case-insensitive "does {@code value} contain {@code query}". */
+    public static boolean matchesQuery(String value, String query) {
+        if (value == null || query == null) {
+            return false;
+        }
+        String q = query.trim();
+        return !q.isEmpty() && value.toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT));
+    }
+
+    /** First alias that matches the query, or null when none does. */
+    public static String firstMatchingAlias(List<String> aliases, String query) {
+        if (aliases == null) {
+            return null;
+        }
+        for (String alias : aliases) {
+            if (matchesQuery(alias, query)) {
+                return alias;
+            }
+        }
+        return null;
+    }
+
+    private static boolean containsIgnoreCase(List<String> values, String value) {
+        for (String existing : values) {
+            if (existing.equalsIgnoreCase(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Joins selected interest tags into the backend's comma-separated form. */
     public static String joinInterests(Collection<String> interests) {
         if (interests == null || interests.isEmpty()) {

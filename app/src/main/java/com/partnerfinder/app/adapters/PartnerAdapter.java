@@ -220,10 +220,10 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     class PartnerViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid,
-                tvGender, tvAgeRow, tvInterests;
+                tvGender, tvAgeRow, tvInterests, tvAliases;
         private final ImageView btnFavourite, btnExpand, btnCopyEmail, ivAvatar;
         private final View btnCopy, rowAge, rowInterests, rowEmail, rowLocation, rowBilling,
-                rowUid, rowGender, avatarContainer;
+                rowUid, rowGender, rowAliases, avatarContainer;
         private final LinearLayout headerInfo, detailsContainer;
 
         PartnerViewHolder(@NonNull View itemView) {
@@ -237,6 +237,7 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             tvGender         = itemView.findViewById(R.id.tvGender);
             tvAgeRow         = itemView.findViewById(R.id.tvAgeRow);
             tvInterests      = itemView.findViewById(R.id.tvInterests);
+            tvAliases        = itemView.findViewById(R.id.tvAliases);
             btnFavourite     = itemView.findViewById(R.id.btnFavourite);
             btnExpand        = itemView.findViewById(R.id.btnExpand);
             btnCopyEmail     = itemView.findViewById(R.id.btnCopyEmail);
@@ -248,6 +249,7 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             rowBilling       = itemView.findViewById(R.id.rowBilling);
             rowUid           = itemView.findViewById(R.id.rowUid);
             rowGender        = itemView.findViewById(R.id.rowGender);
+            rowAliases       = itemView.findViewById(R.id.rowAliases);
             avatarContainer  = itemView.findViewById(R.id.avatarContainer);
             ivAvatar         = itemView.findViewById(R.id.ivAvatar);
             headerInfo       = itemView.findViewById(R.id.headerInfo);
@@ -259,10 +261,36 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             tvName.setText(emailHighlight ? partner.getName() : highlight(partner.getName(), query));
 
-            // "Private No: 7849 · 32 yrs" — age shown inline when available.
+            // Previous names (backend search_names index, from the nightly
+            // OpenTalk sync). Name searches match these, so a partner stays
+            // findable after a rename.
+            List<String> aliases = FormatUtils.aliasesOf(
+                    partner.getSearchNames(), partner.getName());
+            String matchingAlias = FormatUtils.firstMatchingAlias(aliases, query);
+            boolean matchedViaAlias = matchingAlias != null
+                    && !FormatUtils.matchesQuery(partner.getName(), query);
+
+            // "Private No: 7849 · 32 yrs" — age inline, plus the previous name
+            // that matched the current search so the row explains itself.
             String privateNo = context.getString(R.string.private_no_label, partner.getPrivateNo());
             String age = FormatUtils.ageLabel(partner.getAge());
-            tvPrivateNo.setText(age.isEmpty() ? privateNo : privateNo + " · " + age);
+            StringBuilder meta = new StringBuilder(privateNo);
+            if (!age.isEmpty()) meta.append(" · ").append(age);
+            if (matchedViaAlias) {
+                meta.append(" · ").append(
+                        context.getString(R.string.was_known_as, matchingAlias));
+            }
+            tvPrivateNo.setText(meta.toString());
+
+            // Full alias list in the expanded details.
+            if (aliases.isEmpty()) {
+                rowAliases.setVisibility(View.GONE);
+            } else {
+                rowAliases.setVisibility(View.VISIBLE);
+                String joined = TextUtils.join(", ", aliases);
+                tvAliases.setText(highlight(
+                        context.getString(R.string.aliases_label, joined), query));
+            }
 
             bindRow(rowLocation, tvLocation,
                     buildLocation(partner.getCountry(), partner.getState()));
