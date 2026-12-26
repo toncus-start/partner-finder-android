@@ -45,4 +45,9 @@ public final class SearchModes {
         }
         return 0;
     }
+
+    /** Human-readable label for a backend value (used in history rows). */
+    public static String labelOf(String value) {
+        return LABELS[indexOf(value)];
+    }
 }

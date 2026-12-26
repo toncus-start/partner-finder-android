@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ============================================================================
-  HISTORY ROW · Material 3 refresh
+  HISTORY ROW · Material 3
   ────────────────────────────────────────────────────────────────────────────
-  Filled tonal card with a circular tonal leading icon and a trailing
-  chevron hinting "tap to re-run". Original view IDs unchanged.
+  Filled tonal card: leading history icon, query, meta line (search field ·
+  mode · results · relative time) and a trailing delete icon. Tapping the row
+  re-runs the search. Original view IDs unchanged; new ID: btnDelete.
   ============================================================================
 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
@@ -22,7 +23,10 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/gap_l">
+        android:paddingStart="@dimen/gap_l"
+        android:paddingTop="@dimen/gap_m"
+        android:paddingEnd="@dimen/gap_s"
+        android:paddingBottom="@dimen/gap_m">
 
         <!-- Circular tonal leading icon -->
         <FrameLayout
@@ -61,14 +65,27 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
                 android:textSize="12sp"
-                tools:text="Mode: contains · 4 result(s)" />
+                tools:text="Mode: contains · 4 result(s) · 2 hr ago" />
         </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnDelete"
+            android:layout_width="@dimen/icon_button_size"
+            android:layout_height="@dimen/icon_button_size"
+            android:layout_marginStart="@dimen/gap_xs"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_delete_history"
+            android:padding="10dp"
+            android:src="@drawable/ic_delete"
+            app:tint="?attr/colorOnSurfaceVariant" />
 
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:layout_marginStart="@dimen/gap_s"
+            android:layout_marginEnd="@dimen/gap_s"
             android:importantForAccessibility="no"
             android:rotation="-90"
             android:src="@drawable/ic_expand_more"

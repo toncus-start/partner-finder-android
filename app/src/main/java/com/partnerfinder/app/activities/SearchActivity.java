@@ -1,5 +1,6 @@
 package com.partnerfinder.app.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -14,6 +15,8 @@ import android.text.style.ForegroundColorSpan;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.LinearLayout;
@@ -22,6 +25,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -30,7 +34,9 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.textfield.TextInputLayout;
 import com.partnerfinder.app.R;
 import com.partnerfinder.app.adapters.PartnerAdapter;
@@ -41,13 +47,15 @@ import com.partnerfinder.app.models.Partner;
 import com.partnerfinder.app.models.SaveHistoryRequest;
 import com.partnerfinder.app.models.SearchHistory;
 import com.partnerfinder.app.utils.ActiveUsersHelper;
+import com.partnerfinder.app.utils.AuthHelper;
+import com.partnerfinder.app.utils.FormatUtils;
 import com.partnerfinder.app.utils.GenderFilter;
 import com.partnerfinder.app.utils.SearchBy;
 import com.partnerfinder.app.utils.SearchModes;
 import com.partnerfinder.app.utils.SessionManager;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -55,23 +63,46 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+/**
+ * Main screen: search + filters + results.
+ *
+ * Aligned with the latest backend:
+ *  · {@code minAge}/{@code maxAge} driven by the age RangeSlider, whose bounds
+ *    come from GET /api/partners/ages;
+ *  · {@code interests} driven by multi-select chips built from
+ *    GET /api/partners/interests;
+ *  · every filter is optional, so an empty query browses the whole directory.
+ */
 public class SearchActivity extends AppCompatActivity {
 
     private static final int REQUEST_HISTORY = 101;
     private static final int PAGE_SIZE = 20;
     private static final long DEBOUNCE_MS = 300L;
+    private static final long FILTER_DEBOUNCE_MS = 250L;
     private static final int MIN_CHARS = 2;
     private static final long ACTIVE_USERS_REFRESH_MS = 60_000L;
 
+    private static final String STATE_PANEL_OPEN = "panel_open";
+    private static final String STATE_GENDER_ID = "gender_id";
+    private static final String STATE_MODE = "mode_index";
+    private static final String STATE_SEARCH_BY = "search_by_index";
+    private static final String STATE_COUNTRY = "country";
+    private static final String STATE_STATE = "state";
+    private static final String STATE_MIN_AGE = "min_age";
+    private static final String STATE_MAX_AGE = "max_age";
+    private static final String STATE_INTERESTS = "interests";
+
     private MaterialToolbar toolbar;
-    private TextInputLayout tilSearch;
-    private AutoCompleteTextView etSearch;
-    private AutoCompleteTextView etMode, etSearchBy, etCountry, etState;
-    private MaterialButton btnSearch, btnHistory, btnFiltersToggle;
-    private ChipGroup genderGroup;
+    private TextInputLayout tilSearch, tilSearchBy, tilMode, tilCountry, tilState;
+    private AutoCompleteTextView etSearch, etMode, etSearchBy, etCountry, etState;
+    private MaterialButton btnSearch, btnHistory, btnFiltersToggle, btnClearAllFilters,
+            btnClearFilters, btnRetry;
+    private ChipGroup genderGroup, chipGroupInterests;
     private LinearLayout filtersPanel;
+    private View emptyState;
+    private RangeSlider sliderAge;
+    private TextView tvEmpty, tvEmptyHint, tvResultsHeader, tvAgeRange, tvInterestsStatus;
     private RecyclerView rvPartners;
-    private TextView tvEmpty;
     private ProgressBar pbSearch;
     private SwipeRefreshLayout swipeRefresh;
     private PartnerAdapter adapter;
@@ -80,14 +111,23 @@ public class SearchActivity extends AppCompatActivity {
 
     private int selectedModeIndex = 0;
     private int selectedSearchByIndex = 0;
+    private Integer selectedGenderId = null;          // chip id, null = all
     private String selectedGender = null;
     private String selectedCountry = null;
     private String selectedState = null;
+    private Integer selectedMinAge = null;
+    private Integer selectedMaxAge = null;
+    private final Set<String> selectedInterests = new LinkedHashSet<>();
+
+    private int ageBoundMin = 18;
+    private int ageBoundMax = 60;
+    private boolean suppressCallbacks = false;
 
     private int currentPage = 0;
     private boolean hasNext = false;
     private boolean isLoading = false;
     private int requestSeq = 0;
+    private int totalElements = 0;
 
     private final Handler debounceHandler = new Handler(Looper.getMainLooper());
     private Runnable debounceRunnable;
@@ -106,7 +146,9 @@ public class SearchActivity extends AppCompatActivity {
     private ArrayAdapter<String> countryAdapter;
     private ArrayAdapter<String> stateAdapter;
 
-    private final Set<Integer> favouriteIds = new HashSet<>();
+    private final Set<Integer> favouriteIds = new java.util.HashSet<>();
+
+    // ═══════════════════════════ LIFECYCLE ═══════════════════════════
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,12 +173,27 @@ public class SearchActivity extends AppCompatActivity {
         setupGenderChips();
         setupCountryStateDropdowns();
         setupFiltersToggle();
+        setupAgeSlider();
         setupRecycler();
         setupSwipeRefresh();
+        setupEmptyState();
+
+        suppressCallbacks = true;
+        restoreState(savedInstanceState);
+        suppressCallbacks = false;
+
+        updateFilterSummary();
 
         loadCountries();
+        loadAges();
+        loadInterests();
         loadSuggestions();
-        handleIntentExtras();
+
+        if (savedInstanceState == null) {
+            handleIntentExtras();
+        } else {
+            triggerSearchNow();
+        }
     }
 
     @Override
@@ -152,23 +209,106 @@ public class SearchActivity extends AppCompatActivity {
         activeUsersHandler.removeCallbacks(activeUsersRunnable);
     }
 
-    private void bindViews() {
-        tilSearch        = findViewById(R.id.tilSearch);
-        etSearch         = findViewById(R.id.etSearch);
-        etMode           = findViewById(R.id.etMode);
-        etSearchBy       = findViewById(R.id.etSearchBy);
-        etCountry        = findViewById(R.id.etCountry);
-        etState          = findViewById(R.id.etState);
-        btnSearch        = findViewById(R.id.btnSearch);
-        btnHistory       = findViewById(R.id.btnHistory);
-        btnFiltersToggle = findViewById(R.id.btnFiltersToggle);
-        genderGroup      = findViewById(R.id.genderGroup);
-        filtersPanel     = findViewById(R.id.filtersPanel);
-        rvPartners       = findViewById(R.id.rvPartners);
-        tvEmpty          = findViewById(R.id.tvEmpty);
-        pbSearch         = findViewById(R.id.pbSearch);
-        swipeRefresh     = findViewById(R.id.swipeRefresh);
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (filtersPanel == null) return;
+        outState.putBoolean(STATE_PANEL_OPEN, filtersPanel.getVisibility() == View.VISIBLE);
+        if (selectedGenderId != null) outState.putInt(STATE_GENDER_ID, selectedGenderId);
+        outState.putInt(STATE_MODE, selectedModeIndex);
+        outState.putInt(STATE_SEARCH_BY, selectedSearchByIndex);
+        outState.putString(STATE_COUNTRY, selectedCountry);
+        outState.putString(STATE_STATE, selectedState);
+        if (selectedMinAge != null) outState.putInt(STATE_MIN_AGE, selectedMinAge);
+        if (selectedMaxAge != null) outState.putInt(STATE_MAX_AGE, selectedMaxAge);
+        outState.putStringArrayList(STATE_INTERESTS, new ArrayList<>(selectedInterests));
+        if (etSearch != null && etSearch.getText() != null) {
+            outState.putString("query", etSearch.getText().toString());
+        }
     }
+
+    private void bindViews() {
+        tilSearch            = findViewById(R.id.tilSearch);
+        tilSearchBy          = findViewById(R.id.tilSearchBy);
+        tilMode              = findViewById(R.id.tilMode);
+        tilCountry           = findViewById(R.id.tilCountry);
+        tilState             = findViewById(R.id.tilState);
+        etSearch             = findViewById(R.id.etSearch);
+        etMode               = findViewById(R.id.etMode);
+        etSearchBy           = findViewById(R.id.etSearchBy);
+        etCountry            = findViewById(R.id.etCountry);
+        etState              = findViewById(R.id.etState);
+        btnSearch            = findViewById(R.id.btnSearch);
+        btnHistory           = findViewById(R.id.btnHistory);
+        btnFiltersToggle     = findViewById(R.id.btnFiltersToggle);
+        btnClearAllFilters   = findViewById(R.id.btnClearAllFilters);
+        btnClearFilters      = findViewById(R.id.btnClearFilters);
+        btnRetry             = findViewById(R.id.btnRetry);
+        genderGroup          = findViewById(R.id.genderGroup);
+        chipGroupInterests   = findViewById(R.id.chipGroupInterests);
+        filtersPanel         = findViewById(R.id.filtersPanel);
+        emptyState           = findViewById(R.id.emptyState);
+        sliderAge            = findViewById(R.id.sliderAge);
+        tvEmpty              = findViewById(R.id.tvEmpty);
+        tvEmptyHint          = findViewById(R.id.tvEmptyHint);
+        tvResultsHeader      = findViewById(R.id.tvResultsHeader);
+        tvAgeRange           = findViewById(R.id.tvAgeRange);
+        tvInterestsStatus    = findViewById(R.id.tvInterestsStatus);
+        rvPartners           = findViewById(R.id.rvPartners);
+        pbSearch             = findViewById(R.id.pbSearch);
+        swipeRefresh         = findViewById(R.id.swipeRefresh);
+    }
+
+    /** Restores filters after a configuration change (rotation). */
+    private void restoreState(@Nullable Bundle state) {
+        if (state == null) return;
+
+        int genderId = state.getInt(STATE_GENDER_ID, View.NO_ID);
+        if (genderId != View.NO_ID) {
+            genderGroup.check(genderId);
+        }
+
+        selectedModeIndex = state.getInt(STATE_MODE, 0);
+        etMode.setText(SearchModes.LABELS[selectedModeIndex], false);
+
+        selectedSearchByIndex = state.getInt(STATE_SEARCH_BY, 0);
+        etSearchBy.setText(SearchBy.LABELS[selectedSearchByIndex], false);
+        applyKeyboardForSearchBy(selectedSearchByIndex);
+
+        selectedCountry = state.getString(STATE_COUNTRY);
+        if (selectedCountry != null) {
+            etCountry.setText(selectedCountry, false);
+            loadStates(selectedCountry);
+        }
+        selectedState = state.getString(STATE_STATE);
+        if (selectedState != null) {
+            etState.setText(selectedState, false);
+        }
+        updateLocationClearIcons();
+
+        if (state.containsKey(STATE_MIN_AGE) && state.containsKey(STATE_MAX_AGE)) {
+            selectedMinAge = state.getInt(STATE_MIN_AGE);
+            selectedMaxAge = state.getInt(STATE_MAX_AGE);
+            setSliderRange(ageBoundMin, ageBoundMax, selectedMinAge, selectedMaxAge);
+        }
+
+        ArrayList<String> interests = state.getStringArrayList(STATE_INTERESTS);
+        if (interests != null) {
+            selectedInterests.addAll(interests);
+        }
+
+        if (state.getBoolean(STATE_PANEL_OPEN, false)) {
+            filtersPanel.setVisibility(View.VISIBLE);
+        }
+
+        String query = state.getString("query");
+        if (query != null) {
+            etSearch.setText(query);
+            etSearch.setSelection(query.length());
+        }
+    }
+
+    // ═══════════════════════════ SEARCH FIELD ═══════════════════════════
 
     private void setupSearchField() {
         etSearch.setAdapter(new ArrayAdapter<>(
@@ -177,12 +317,41 @@ public class SearchActivity extends AppCompatActivity {
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
-            @Override public void afterTextChanged(Editable s) { triggerDebouncedSearch(false); }
+            @Override public void afterTextChanged(Editable s) {
+                if (suppressCallbacks) return;
+                triggerDebouncedSearch();
+            }
         });
 
-        btnSearch.setOnClickListener(v -> triggerSearchNow());
+        etSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                etSearch.dismissDropDown();
+                hideKeyboard();
+                triggerSearchNow();
+                return true;
+            }
+            return false;
+        });
+
+        btnSearch.setOnClickListener(v -> {
+            etSearch.dismissDropDown();
+            hideKeyboard();
+            triggerSearchNow();
+        });
+
         btnHistory.setOnClickListener(v ->
                 startActivityForResult(new Intent(this, HistoryActivity.class), REQUEST_HISTORY));
+    }
+
+    /** Collapses the keyboard so the results are immediately visible. */
+    private void hideKeyboard() {
+        View focus = getCurrentFocus() != null ? getCurrentFocus() : etSearch;
+        InputMethodManager imm =
+                (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (imm != null && focus != null) {
+            imm.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        }
+        if (etSearch != null) etSearch.clearFocus();
     }
 
     private void setupModeDropdown() {
@@ -192,6 +361,7 @@ public class SearchActivity extends AppCompatActivity {
         etMode.setText(SearchModes.LABELS[0], false);
         etMode.setOnItemClickListener((parent, view, position, id) -> {
             selectedModeIndex = position;
+            if (suppressCallbacks) return;
             triggerSearchNow();
         });
     }
@@ -204,20 +374,30 @@ public class SearchActivity extends AppCompatActivity {
         etSearchBy.setOnItemClickListener((parent, view, position, id) -> {
             selectedSearchByIndex = position;
             applyKeyboardForSearchBy(position);
+            if (suppressCallbacks) return;
             triggerSearchNow();
         });
     }
 
+    /** Keeps the search hint and keyboard type in sync with "Search by". */
     private void applyKeyboardForSearchBy(int index) {
-        etSearch.setInputType(SearchBy.isNumeric(index)
-                ? InputType.TYPE_CLASS_NUMBER
-                : InputType.TYPE_CLASS_TEXT);
+        boolean numeric = SearchBy.isNumeric(index);
+        etSearch.setInputType(numeric ? InputType.TYPE_CLASS_NUMBER : InputType.TYPE_CLASS_TEXT);
+        int hint = numeric ? R.string.hint_search_private
+                : ("EMAIL".equals(SearchBy.valueOf(index))
+                        ? R.string.hint_search_email
+                        : R.string.hint_search_name);
+        tilSearch.setHint(getString(hint));
+        tilSearch.setStartIconDrawable(R.drawable.ic_search);
     }
+
+    // ═══════════════════════════ FILTERS ═══════════════════════════
 
     private void setupGenderChips() {
         genderGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
             if (checkedIds.isEmpty()) return;
             int id = checkedIds.get(0);
+            selectedGenderId = id;
             if (id == R.id.genderAll) {
                 selectedGender = null;
             } else if (id == R.id.genderMale) {
@@ -227,6 +407,8 @@ public class SearchActivity extends AppCompatActivity {
             } else if (id == R.id.genderUnknown) {
                 selectedGender = GenderFilter.UNKNOWN;
             }
+            updateFilterSummary();
+            if (suppressCallbacks) return;
             triggerSearchNow();
         });
     }
@@ -239,7 +421,10 @@ public class SearchActivity extends AppCompatActivity {
             selectedCountry = countryList.get(position);
             selectedState = null;
             etState.setText("", false);
+            updateLocationClearIcons();
             loadStates(selectedCountry);
+            updateFilterSummary();
+            if (suppressCallbacks) return;
             triggerSearchNow();
         });
 
@@ -248,17 +433,173 @@ public class SearchActivity extends AppCompatActivity {
         etState.setAdapter(stateAdapter);
         etState.setOnItemClickListener((parent, view, position, id) -> {
             selectedState = stateList.get(position);
+            updateLocationClearIcons();
+            updateFilterSummary();
+            if (suppressCallbacks) return;
             triggerSearchNow();
         });
+
+        tilCountry.setEndIconOnClickListener(v -> {
+            selectedCountry = null;
+            selectedState = null;
+            etCountry.setText("", false);
+            etState.setText("", false);
+            stateList.clear();
+            if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
+            updateLocationClearIcons();
+            updateFilterSummary();
+            triggerSearchNow();
+        });
+
+        tilState.setEndIconOnClickListener(v -> {
+            selectedState = null;
+            etState.setText("", false);
+            updateLocationClearIcons();
+            updateFilterSummary();
+            triggerSearchNow();
+        });
+
+        updateLocationClearIcons();
+    }
+
+    private void updateLocationClearIcons() {
+        if (tilCountry == null) return;
+        tilCountry.setEndIconVisible(selectedCountry != null);
+        tilState.setEndIconVisible(selectedState != null);
     }
 
     private void setupFiltersToggle() {
         btnFiltersToggle.setOnClickListener(v -> {
             boolean showing = filtersPanel.getVisibility() == View.VISIBLE;
             filtersPanel.setVisibility(showing ? View.GONE : View.VISIBLE);
-            btnFiltersToggle.setText(showing ? R.string.filters_show : R.string.filters_hide);
+            updateFilterSummary();
+        });
+        if (btnClearAllFilters != null) {
+            btnClearAllFilters.setOnClickListener(v -> clearAllFilters());
+        }
+        btnClearFilters.setOnClickListener(v -> clearAllFilters());
+    }
+
+    private void setupAgeSlider() {
+        ageBoundMin = Math.round(sliderAge.getValueFrom());
+        ageBoundMax = Math.round(sliderAge.getValueTo());
+        updateAgeLabel();
+
+        sliderAge.addOnChangeListener((slider, value, fromUser) -> {
+            List<Float> values = sliderAge.getValues();
+            if (values.size() < 2) return;
+            int min = Math.round(values.get(0));
+            int max = Math.round(values.get(1));
+
+            boolean active = !(min <= ageBoundMin && max >= ageBoundMax);
+            selectedMinAge = active ? min : null;
+            selectedMaxAge = active ? max : null;
+            updateAgeLabel();
+            updateFilterSummary();
+
+            if (fromUser && !suppressCallbacks) {
+                triggerDebounced(FILTER_DEBOUNCE_MS);
+            }
         });
     }
+
+    /**
+     * Moves the slider to a new [min,max] window and thumb values without ever
+     * passing through an invalid (value outside bounds) state, which would make
+     * RangeSlider throw during the next layout pass:
+     * widen → set values → narrow.
+     */
+    private void setSliderRange(int min, int max, int valueLow, int valueHigh) {
+        if (min >= max) return;
+        suppressCallbacks = true;
+
+        float currentFrom = sliderAge.getValueFrom();
+        float currentTo = sliderAge.getValueTo();
+        sliderAge.setValueFrom(Math.min(currentFrom, min));
+        sliderAge.setValueTo(Math.max(currentTo, max));
+
+        float low = Math.max(min, Math.min(max, Math.min(valueLow, valueHigh)));
+        float high = Math.max(low, Math.min(max, Math.max(valueLow, valueHigh)));
+        sliderAge.setValues(low, high);
+
+        sliderAge.setValueFrom(min);
+        sliderAge.setValueTo(max);
+
+        suppressCallbacks = false;
+        updateAgeLabel();
+        updateFilterSummary();
+    }
+
+    private void updateAgeLabel() {
+        if (tvAgeRange == null) return;
+        if (selectedMinAge == null || selectedMaxAge == null) {
+            tvAgeRange.setText(R.string.age_any);
+        } else {
+            tvAgeRange.setText(getString(R.string.age_range_label, selectedMinAge, selectedMaxAge));
+        }
+    }
+
+    /** Number of active filters, shown on the Filters button and header. */
+    private int activeFilterCount() {
+        int count = 0;
+        if (selectedGender != null) count++;
+        if (selectedCountry != null || selectedState != null) count++;
+        if (selectedMinAge != null || selectedMaxAge != null) count++;
+        count += selectedInterests.size();
+        return count;
+    }
+
+    /** Refreshes the Filters button label, header action and age label. */
+    private void updateFilterSummary() {
+        if (btnFiltersToggle == null) return;
+        boolean open = filtersPanel.getVisibility() == View.VISIBLE;
+        int active = activeFilterCount();
+
+        if (open) {
+            btnFiltersToggle.setText(R.string.filters_hide);
+        } else if (active > 0) {
+            btnFiltersToggle.setText(getString(R.string.filters_count, active));
+        } else {
+            btnFiltersToggle.setText(R.string.filters_show);
+        }
+        btnClearFilters.setVisibility(active > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private void clearAllFilters() {
+        suppressCallbacks = true;
+
+        selectedGender = null;
+        selectedGenderId = R.id.genderAll;
+        genderGroup.check(R.id.genderAll);
+
+        selectedCountry = null;
+        selectedState = null;
+        etCountry.setText("", false);
+        etState.setText("", false);
+        stateList.clear();
+        if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
+        updateLocationClearIcons();
+
+        selectedMinAge = null;
+        selectedMaxAge = null;
+        sliderAge.setValues((float) ageBoundMin, (float) ageBoundMax);
+        updateAgeLabel();
+
+        selectedInterests.clear();
+        for (int i = 0; i < chipGroupInterests.getChildCount(); i++) {
+            View child = chipGroupInterests.getChildAt(i);
+            if (child instanceof Chip) {
+                ((Chip) child).setChecked(false);
+            }
+        }
+
+        suppressCallbacks = false;
+        updateInterestsStatus();
+        updateFilterSummary();
+        triggerSearchNow();
+    }
+
+    // ═══════════════════════════ LIST ═══════════════════════════
 
     private void setupRecycler() {
         adapter = new PartnerAdapter();
@@ -291,6 +632,10 @@ public class SearchActivity extends AppCompatActivity {
         swipeRefresh.setOnRefreshListener(this::onPullToRefresh);
     }
 
+    private void setupEmptyState() {
+        btnRetry.setOnClickListener(v -> triggerSearchNow());
+    }
+
     private void onPullToRefresh() {
         triggerSearchNow();
         fetchActiveUsers();
@@ -317,7 +662,11 @@ public class SearchActivity extends AppCompatActivity {
         etMode.setText(SearchModes.LABELS[index], false);
     }
 
-    private void triggerDebouncedSearch(boolean immediate) {
+    private void triggerDebouncedSearch() {
+        triggerDebounced(DEBOUNCE_MS);
+    }
+
+    private void triggerDebounced(long delayMs) {
         if (debounceRunnable != null) {
             debounceHandler.removeCallbacks(debounceRunnable);
         }
@@ -326,7 +675,7 @@ public class SearchActivity extends AppCompatActivity {
             return;
         }
         debounceRunnable = () -> loadPage(0, true);
-        debounceHandler.postDelayed(debounceRunnable, immediate ? 0L : DEBOUNCE_MS);
+        debounceHandler.postDelayed(debounceRunnable, delayMs);
     }
 
     private void triggerSearchNow() {
@@ -339,6 +688,8 @@ public class SearchActivity extends AppCompatActivity {
     private String currentQuery() {
         return etSearch.getText() != null ? etSearch.getText().toString().trim() : "";
     }
+
+    // ═══════════════════════════ DATA ═══════════════════════════
 
     private void loadPage(int page, boolean resetList) {
         String token = sessionManager.getToken();
@@ -353,17 +704,26 @@ public class SearchActivity extends AppCompatActivity {
         String gender   = selectedGender;
         String country  = selectedCountry;
         String state    = selectedState;
+        Integer minAge  = selectedMinAge;
+        Integer maxAge  = selectedMaxAge;
+        String interests = FormatUtils.joinInterests(selectedInterests);
 
+        // The "name" parameter is only meaningful for name/email/private-no
+        // searches; it is simply omitted when the field is empty.
         String nameParam = query.isEmpty() ? null : query;
         final int seq = ++requestSeq;
 
         isLoading = true;
         if (resetList) {
             pbSearch.setVisibility(View.VISIBLE);
+            emptyState.setVisibility(View.GONE);
+            tvResultsHeader.setText(R.string.results_loading);
+        } else {
+            adapter.setFooterState(true, false, totalElements);
         }
 
         apiService.searchPartners(nameParam, mode, searchBy, gender, country, state,
-                        page, PAGE_SIZE, "Bearer " + token)
+                        minAge, maxAge, interests, page, PAGE_SIZE, "Bearer " + token)
                 .enqueue(new Callback<PageResponse<Partner>>() {
                     @Override
                     public void onResponse(Call<PageResponse<Partner>> call,
@@ -380,15 +740,14 @@ public class SearchActivity extends AppCompatActivity {
                             return;
                         }
                         if (!response.isSuccessful() || response.body() == null) {
-                            Toast.makeText(SearchActivity.this,
-                                    getString(R.string.search_failed, response.code()),
-                                    Toast.LENGTH_SHORT).show();
+                            showLoadError(response.code());
                             return;
                         }
 
                         PageResponse<Partner> body = response.body();
                         currentPage = body.getPage();
                         hasNext = body.isHasNext();
+                        totalElements = (int) body.getTotalElements();
 
                         if (resetList) {
                             adapter.setHighlight(query, "EMAIL".equals(searchBy));
@@ -396,10 +755,13 @@ public class SearchActivity extends AppCompatActivity {
                         } else {
                             adapter.appendPartners(body.getContent());
                         }
-                        tvEmpty.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+                        adapter.setFooterState(false, !hasNext, totalElements);
+
+                        updateResultsHeader(query);
+                        showContent(adapter.getItemCount() > 0, query);
 
                         if (resetList && !query.isEmpty()) {
-                            saveHistoryToBackend(query, mode, (int) body.getTotalElements());
+                            saveHistoryToBackend(query, mode, totalElements);
                         }
                     }
 
@@ -409,23 +771,177 @@ public class SearchActivity extends AppCompatActivity {
                         isLoading = false;
                         pbSearch.setVisibility(View.GONE);
                         swipeRefresh.setRefreshing(false);
-                        if (resetList) {
-                            tvEmpty.setVisibility(View.VISIBLE);
-                        }
-                        Toast.makeText(SearchActivity.this,
-                                getString(R.string.network_error, t.getMessage()),
-                                Toast.LENGTH_LONG).show();
+                        adapter.setFooterState(false, false, totalElements);
+                        showLoadError(-1);
                     }
                 });
     }
 
+    /** Results-count line: "All partners · 48 results" / "3 results for “ani”". */
+    private void updateResultsHeader(String query) {
+        if (query.isEmpty()) {
+            if (activeFilterCount() > 0) {
+                tvResultsHeader.setText(getString(R.string.results_count, totalElements));
+            } else {
+                tvResultsHeader.setText(getString(R.string.results_all_partners, totalElements));
+            }
+        } else {
+            tvResultsHeader.setText(getString(R.string.results_count_for, totalElements, query));
+        }
+    }
+
+    private void showContent(boolean hasItems, String query) {
+        if (hasItems) {
+            emptyState.setVisibility(View.GONE);
+            rvPartners.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        rvPartners.setVisibility(View.VISIBLE);
+        emptyState.setVisibility(View.VISIBLE);
+        btnRetry.setVisibility(View.GONE);
+        tvEmpty.setText(query.isEmpty() ? R.string.no_partners_yet : R.string.no_partners_found);
+        tvEmptyHint.setText(query.isEmpty() ? R.string.browse_hint : R.string.no_matches_hint);
+    }
+
+    private void showLoadError(int code) {
+        boolean hasItems = adapter != null && adapter.getItemCount() > 0;
+        tvResultsHeader.setText(hasItems ? getString(R.string.results_count, totalElements)
+                : getString(R.string.load_error_title));
+        if (!hasItems) {
+            emptyState.setVisibility(View.VISIBLE);
+            btnRetry.setVisibility(View.VISIBLE);
+            tvEmpty.setText(R.string.load_error_title);
+            tvEmptyHint.setText(R.string.check_connection);
+        }
+        if (code > 0) {
+            Toast.makeText(this, getString(R.string.search_failed, code), Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, R.string.network_error_short, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // ═══════════════════════════ FACETS ═══════════════════════════
+
+    /** GET /api/partners/ages — bounds for the age range slider. */
+    private void loadAges() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.getAges(auth).enqueue(new Callback<List<Integer>>() {
+            @Override
+            public void onResponse(Call<List<Integer>> call, Response<List<Integer>> response) {
+                if (!response.isSuccessful() || response.body() == null || response.body().isEmpty()) {
+                    return;
+                }
+                List<Integer> ages = response.body();
+                int min = Integer.MAX_VALUE;
+                int max = Integer.MIN_VALUE;
+                for (Integer age : ages) {
+                    if (age == null) continue;
+                    min = Math.min(min, age);
+                    max = Math.max(max, age);
+                }
+                if (min == Integer.MAX_VALUE || max == Integer.MIN_VALUE || min >= max) {
+                    return;
+                }
+                ageBoundMin = min;
+                ageBoundMax = max;
+
+                if (selectedMinAge != null && selectedMaxAge != null) {
+                    setSliderRange(min, max, selectedMinAge, selectedMaxAge);
+                } else {
+                    setSliderRange(min, max, min, max);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<Integer>> call, Throwable t) { }
+        });
+    }
+
+    /** GET /api/partners/interests — builds the multi-select interest chips. */
+    private void loadInterests() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.getInterests(auth).enqueue(new Callback<List<String>>() {
+            @Override
+            public void onResponse(Call<List<String>> call, Response<List<String>> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    return;
+                }
+                buildInterestChips(response.body());
+            }
+
+            @Override
+            public void onFailure(Call<List<String>> call, Throwable t) {
+                tvInterestsStatus.setText(R.string.interests_hint);
+            }
+        });
+    }
+
+    private void buildInterestChips(List<String> interests) {
+        suppressCallbacks = true;
+        chipGroupInterests.removeAllViews();
+
+        if (interests.isEmpty()) {
+            suppressCallbacks = false;
+            updateInterestsStatus();
+            return;
+        }
+
+        for (final String interest : interests) {
+            if (interest == null || interest.trim().isEmpty()) continue;
+            Chip chip = (Chip) getLayoutInflater()
+                    .inflate(R.layout.item_interest_chip, chipGroupInterests, false);
+            chip.setId(View.generateViewId());
+            chip.setChecked(selectedInterests.contains(interest));
+            chip.setText(capitalize(interest));
+            chip.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                if (isChecked) {
+                    selectedInterests.add(interest);
+                } else {
+                    selectedInterests.remove(interest);
+                }
+                updateInterestsStatus();
+                if (suppressCallbacks) return;
+                updateFilterSummary();
+                triggerDebounced(FILTER_DEBOUNCE_MS);
+            });
+            chipGroupInterests.addView(chip);
+        }
+
+        // Restored selections may reference tags that no longer exist.
+        suppressCallbacks = false;
+        updateInterestsStatus();
+        updateFilterSummary();
+    }
+
+    /** "2 selected · tap again to remove" vs. the neutral hint. */
+    private void updateInterestsStatus() {
+        if (tvInterestsStatus == null) return;
+        if (selectedInterests.isEmpty()) {
+            tvInterestsStatus.setText(R.string.interests_hint);
+        } else {
+            tvInterestsStatus.setText(
+                    getString(R.string.interests_selected, selectedInterests.size()));
+        }
+    }
+
+    private static String capitalize(String value) {
+        if (value == null || value.isEmpty()) return "";
+        String trimmed = value.trim();
+        return Character.toUpperCase(trimmed.charAt(0)) + trimmed.substring(1);
+    }
+
+    // ═══════════════════════════ FAVOURITES & LOADERS ═══════════════════════════
+
     private void onFavouriteToggled(int privateNo, boolean wasFavourite, boolean nowFavourite) {
-        String token = sessionManager.getToken();
-        if (token == null) return;
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
 
         if (nowFavourite) {
             favouriteIds.add(privateNo);
-            apiService.addFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+            apiService.addFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) { }
 
@@ -439,7 +955,7 @@ public class SearchActivity extends AppCompatActivity {
             });
         } else {
             favouriteIds.remove(privateNo);
-            apiService.removeFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+            apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) { }
 
@@ -455,10 +971,10 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void loadFavouriteIds() {
-        String token = sessionManager.getToken();
-        if (token == null) return;
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
 
-        apiService.getFavouriteIds("Bearer " + token).enqueue(new Callback<List<Integer>>() {
+        apiService.getFavouriteIds(auth).enqueue(new Callback<List<Integer>>() {
             @Override
             public void onResponse(Call<List<Integer>> call, Response<List<Integer>> response) {
                 if (response.isSuccessful() && response.body() != null) {
@@ -488,15 +1004,15 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void loadCountries() {
-        String token = sessionManager.getToken();
-        if (token == null) return;
-        apiService.getCountries("Bearer " + token).enqueue(new Callback<List<String>>() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.getCountries(auth).enqueue(new Callback<List<String>>() {
             @Override
             public void onResponse(Call<List<String>> call, Response<List<String>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     countryList.clear();
                     countryList.addAll(response.body());
-                    countryAdapter.notifyDataSetChanged();
+                    if (countryAdapter != null) countryAdapter.notifyDataSetChanged();
                 }
             }
 
@@ -506,16 +1022,16 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void loadStates(String country) {
-        String token = sessionManager.getToken();
-        if (token == null) return;
-        apiService.getStates(country, "Bearer " + token).enqueue(new Callback<List<String>>() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.getStates(country, auth).enqueue(new Callback<List<String>>() {
             @Override
             public void onResponse(Call<List<String>> call, Response<List<String>> response) {
                 stateList.clear();
                 if (response.isSuccessful() && response.body() != null) {
                     stateList.addAll(response.body());
                 }
-                stateAdapter.notifyDataSetChanged();
+                if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
             }
 
             @Override
@@ -524,9 +1040,9 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void loadSuggestions() {
-        String token = sessionManager.getToken();
-        if (token == null) return;
-        apiService.getHistory("Bearer " + token).enqueue(new Callback<List<SearchHistory>>() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.getHistory(auth).enqueue(new Callback<List<SearchHistory>>() {
             @SuppressWarnings("unchecked")
             @Override
             public void onResponse(Call<List<SearchHistory>> call,
@@ -534,7 +1050,9 @@ public class SearchActivity extends AppCompatActivity {
                 if (!response.isSuccessful() || response.body() == null) return;
                 List<String> queries = new ArrayList<>();
                 for (SearchHistory h : response.body()) {
-                    queries.add(h.getQuery());
+                    if (h.getQuery() != null && !queries.contains(h.getQuery())) {
+                        queries.add(h.getQuery());
+                    }
                 }
                 ArrayAdapter<String> a = (ArrayAdapter<String>) etSearch.getAdapter();
                 if (a != null) {
@@ -550,9 +1068,9 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void saveHistoryToBackend(String query, String mode, int resultCount) {
-        String token = sessionManager.getToken();
-        if (token == null) return;
-        apiService.saveHistory(new SaveHistoryRequest(query, mode, resultCount), "Bearer " + token)
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        apiService.saveHistory(new SaveHistoryRequest(query, mode, resultCount), auth)
                 .enqueue(new Callback<SearchHistory>() {
                     @Override
                     public void onResponse(Call<SearchHistory> call, Response<SearchHistory> response) {
@@ -601,14 +1119,12 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void logout() {
-        sessionManager.logout();
-        backToLogin();
+        AuthHelper.logoutAndGoToLogin(this, sessionManager, apiService);
+        finish();
     }
 
     private void backToLogin() {
-        Intent intent = new Intent(this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        AuthHelper.goToLogin(this);
         finish();
     }
 }

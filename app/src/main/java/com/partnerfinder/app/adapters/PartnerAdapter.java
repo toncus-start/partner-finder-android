@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.partnerfinder.app.R;
 import com.partnerfinder.app.models.Partner;
+import com.partnerfinder.app.utils.FormatUtils;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -29,7 +31,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerViewHolder> {
+/**
+ * Partner cards plus a pagination footer.
+ *
+ * The footer (item_footer) shows a spinner while the next page loads and
+ * "End of results · N total" once the directory is exhausted, so users can
+ * always tell whether more results exist (the previous build had no such
+ * signal).
+ */
+public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public interface OnLoadMoreListener {
         void onLoadMore();
@@ -38,6 +48,9 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
     public interface OnFavouriteToggleListener {
         void onFavouriteChanged(int privateNo, boolean wasFavourite, boolean nowFavourite);
     }
+
+    private static final int TYPE_PARTNER = 0;
+    private static final int TYPE_FOOTER = 1;
 
     private final List<Partner> partners = new ArrayList<>();
     private final List<Boolean> expanded = new ArrayList<>();
@@ -48,6 +61,10 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
     private boolean removeOnUnfavourite = false;
     private String highlightQuery = "";
     private boolean highlightEmail = false;
+
+    private boolean loadingMore = false;
+    private boolean endReached = false;
+    private int totalCount = 0;
 
     public void setOnLoadMoreListener(OnLoadMoreListener listener) {
         this.loadMoreListener = listener;
@@ -94,6 +111,17 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
         notifyItemRangeInserted(start, more.size());
     }
 
+    /** Drives the footer: loading spinner, "end of results" or nothing yet. */
+    public void setFooterState(boolean loading, boolean end, int total) {
+        boolean changed = loadingMore != loading || endReached != end || totalCount != total;
+        loadingMore = loading;
+        endReached = end;
+        totalCount = total;
+        if (changed && !partners.isEmpty()) {
+            notifyItemChanged(partners.size());
+        }
+    }
+
     public void revertFavourite(int privateNo, boolean wasFavourite) {
         if (wasFavourite) {
             favouriteIds.add(privateNo);
@@ -108,32 +136,76 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
         }
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        return position < partners.size() ? TYPE_PARTNER : TYPE_FOOTER;
+    }
+
     @NonNull
     @Override
-    public PartnerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_partner, parent, false);
-        return new PartnerViewHolder(view);
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        if (viewType == TYPE_FOOTER) {
+            return new FooterViewHolder(inflater.inflate(R.layout.item_footer, parent, false));
+        }
+        return new PartnerViewHolder(inflater.inflate(R.layout.item_partner, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull PartnerViewHolder holder, int position) {
-        holder.bind(partners.get(position), expanded.get(position), highlightQuery, highlightEmail);
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+        if (holder instanceof PartnerViewHolder) {
+            ((PartnerViewHolder) holder).bind(
+                    partners.get(position), expanded.get(position), highlightQuery, highlightEmail);
 
-        if (position == partners.size() - 1 && loadMoreListener != null) {
-            loadMoreListener.onLoadMore();
+            if (position == partners.size() - 1 && loadMoreListener != null) {
+                loadMoreListener.onLoadMore();
+            }
+        } else if (holder instanceof FooterViewHolder) {
+            ((FooterViewHolder) holder).bind(loadingMore, endReached, totalCount);
         }
     }
 
     @Override
     public int getItemCount() {
-        return partners.size();
+        return partners.size() + (partners.isEmpty() ? 0 : 1);
     }
+
+    // ════════════════════════════ FOOTER ════════════════════════════
+
+    static class FooterViewHolder extends RecyclerView.ViewHolder {
+
+        private final ProgressBar progressBar;
+        private final TextView label;
+
+        FooterViewHolder(@NonNull View itemView) {
+            super(itemView);
+            progressBar = itemView.findViewById(R.id.pbFooter);
+            label = itemView.findViewById(R.id.tvFooter);
+        }
+
+        void bind(boolean loading, boolean end, int total) {
+            progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
+            if (loading) {
+                label.setVisibility(View.VISIBLE);
+                label.setText(R.string.loading_more);
+            } else if (end && total > 0) {
+                label.setVisibility(View.VISIBLE);
+                label.setText(itemView.getContext().getString(R.string.end_of_results, total));
+            } else {
+                label.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    // ════════════════════════════ CARD ════════════════════════════
 
     class PartnerViewHolder extends RecyclerView.ViewHolder {
 
-        private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid, tvGender;
-        private final ImageView btnFavourite, btnCopy, btnExpand;
+        private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid,
+                tvGender, tvAgeRow, tvInterests;
+        private final ImageView btnFavourite, btnExpand, btnCopyEmail;
+        private final View btnCopy, rowAge, rowInterests, rowEmail, rowLocation, rowBilling,
+                rowUid;
         private final LinearLayout headerInfo, detailsContainer;
 
         PartnerViewHolder(@NonNull View itemView) {
@@ -145,37 +217,63 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
             tvNextBilling    = itemView.findViewById(R.id.tvNextBilling);
             tvUid            = itemView.findViewById(R.id.tvUid);
             tvGender         = itemView.findViewById(R.id.tvGender);
+            tvAgeRow         = itemView.findViewById(R.id.tvAgeRow);
+            tvInterests      = itemView.findViewById(R.id.tvInterests);
             btnFavourite     = itemView.findViewById(R.id.btnFavourite);
-            btnCopy          = itemView.findViewById(R.id.btnCopy);
             btnExpand        = itemView.findViewById(R.id.btnExpand);
+            btnCopyEmail     = itemView.findViewById(R.id.btnCopyEmail);
+            btnCopy          = itemView.findViewById(R.id.btnCopy);
+            rowAge           = itemView.findViewById(R.id.rowAge);
+            rowInterests     = itemView.findViewById(R.id.rowInterests);
+            rowEmail         = itemView.findViewById(R.id.rowEmail);
+            rowLocation      = itemView.findViewById(R.id.rowLocation);
+            rowBilling       = itemView.findViewById(R.id.rowBilling);
+            rowUid           = itemView.findViewById(R.id.rowUid);
             headerInfo       = itemView.findViewById(R.id.headerInfo);
             detailsContainer = itemView.findViewById(R.id.detailsContainer);
         }
 
         void bind(Partner partner, boolean isExpanded, String query, boolean emailHighlight) {
+            Context context = itemView.getContext();
+
             tvName.setText(emailHighlight ? partner.getName() : highlight(partner.getName(), query));
 
-            tvPrivateNo.setText(itemView.getContext()
-                    .getString(R.string.private_no_label, partner.getPrivateNo()));
+            // "Private No: 7849 · 32 yrs" — age shown inline when available.
+            String privateNo = context.getString(R.string.private_no_label, partner.getPrivateNo());
+            String age = FormatUtils.ageLabel(partner.getAge());
+            tvPrivateNo.setText(age.isEmpty() ? privateNo : privateNo + " · " + age);
 
-            bindOptional(tvLocation, buildLocation(partner.getCountry(), partner.getState()), null);
+            bindRow(rowLocation, tvLocation,
+                    buildLocation(partner.getCountry(), partner.getState()));
 
-            bindOptional(tvEmail,
-                    TextUtils.isEmpty(partner.getEmail()) ? null : partner.getEmail(),
-                    emailHighlight ? query : null);
+            String email = TextUtils.isEmpty(partner.getEmail()) ? null : partner.getEmail();
+            bindOptional(tvEmail, email, emailHighlight ? query : null);
+            rowEmail.setVisibility(email == null ? View.GONE : View.VISIBLE);
+            if (email != null) {
+                View.OnClickListener copyEmail = v -> copyToClipboard(
+                        context, "Email", email, context.getString(R.string.copied_email));
+                rowEmail.setOnClickListener(copyEmail);
+                btnCopyEmail.setOnClickListener(copyEmail);
+            }
+
+            bindRow(rowAge, tvAgeRow,
+                    age.isEmpty() ? null : context.getString(R.string.age_label, partner.getAge()));
+
+            String interests = FormatUtils.splitInterests(partner.getInterests()).isEmpty()
+                    ? null
+                    : context.getString(R.string.interests_label, formatInterests(partner.getInterests()));
+            bindRow(rowInterests, tvInterests, interests);
 
             String billing = formatNextBilling(partner.getNextBillingDate());
-            bindOptional(tvNextBilling,
+            bindRow(rowBilling, tvNextBilling,
                     billing == null
                             ? null
-                            : itemView.getContext().getString(R.string.next_billing_label, billing),
-                    null);
+                            : context.getString(R.string.next_billing_label, billing));
 
-            bindOptional(tvUid,
+            bindRow(rowUid, tvUid,
                     TextUtils.isEmpty(partner.getUid())
                             ? null
-                            : itemView.getContext().getString(R.string.uid_label, partner.getUid()),
-                    null);
+                            : context.getString(R.string.uid_label, partner.getUid()));
 
             tvGender.setText(partner.getGender());
             int colorRes;
@@ -186,18 +284,22 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
             } else {
                 colorRes = R.color.gender_unknown;
             }
-            tvGender.setTextColor(ContextCompat.getColor(itemView.getContext(), colorRes));
+            tvGender.setTextColor(ContextCompat.getColor(context, colorRes));
 
             boolean fav = favouriteIds.contains(partner.getPrivateNo());
             btnFavourite.setImageResource(fav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
+            btnFavourite.setContentDescription(context.getString(
+                    fav ? R.string.cd_remove_favourite : R.string.cd_add_favourite));
             btnFavourite.setOnClickListener(v -> onFavouriteClicked());
 
             detailsContainer.setVisibility(isExpanded ? View.VISIBLE : View.GONE);
             btnExpand.setImageResource(isExpanded ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
+            btnExpand.setContentDescription(context.getString(
+                    isExpanded ? R.string.cd_collapse : R.string.cd_expand));
 
             View.OnClickListener toggle = v -> {
                 int pos = getAdapterPosition();
-                if (pos == RecyclerView.NO_POSITION) return;
+                if (pos == RecyclerView.NO_POSITION || pos >= partners.size()) return;
                 boolean now = !expanded.get(pos);
                 expanded.set(pos, now);
                 notifyItemChanged(pos);
@@ -205,20 +307,25 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
             headerInfo.setOnClickListener(toggle);
             btnExpand.setOnClickListener(toggle);
 
-            btnCopy.setOnClickListener(v -> {
-                ClipboardManager cm = (ClipboardManager) itemView.getContext()
-                        .getSystemService(Context.CLIPBOARD_SERVICE);
-                cm.setPrimaryClip(ClipData.newPlainText(
-                        "Private No", String.valueOf(partner.getPrivateNo())));
-                Toast.makeText(itemView.getContext(),
-                        itemView.getContext().getString(R.string.copied, partner.getPrivateNo()),
-                        Toast.LENGTH_SHORT).show();
-            });
+            btnCopy.setOnClickListener(v -> copyToClipboard(
+                    context,
+                    "Private No",
+                    String.valueOf(partner.getPrivateNo()),
+                    context.getString(R.string.copied, partner.getPrivateNo())));
+        }
+
+        private void copyToClipboard(Context context, String label, String value, String toast) {
+            ClipboardManager cm = (ClipboardManager) context
+                    .getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(ClipData.newPlainText(label, value));
+            }
+            Toast.makeText(context, toast, Toast.LENGTH_SHORT).show();
         }
 
         private void onFavouriteClicked() {
             int pos = getAdapterPosition();
-            if (pos == RecyclerView.NO_POSITION) return;
+            if (pos == RecyclerView.NO_POSITION || pos >= partners.size()) return;
             Partner p = partners.get(pos);
             boolean wasFav = favouriteIds.contains(p.getPrivateNo());
             boolean nowFav = !wasFav;
@@ -242,6 +349,16 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
             }
         }
 
+        /** Binds a detail row, hiding the whole row (icon included) when empty. */
+        private void bindRow(View row, TextView tv, String text) {
+            if (TextUtils.isEmpty(text)) {
+                row.setVisibility(View.GONE);
+            } else {
+                row.setVisibility(View.VISIBLE);
+                tv.setText(text);
+            }
+        }
+
         private void bindOptional(TextView tv, String text, String highlightTerm) {
             if (TextUtils.isEmpty(text)) {
                 tv.setVisibility(View.GONE);
@@ -251,6 +368,18 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
                         ? highlight(text, highlightTerm)
                         : text);
             }
+        }
+
+        private static String formatInterests(String raw) {
+            List<String> tags = FormatUtils.splitInterests(raw);
+            StringBuilder sb = new StringBuilder();
+            for (String tag : tags) {
+                if (sb.length() > 0) sb.append(", ");
+                // Capitalise the first letter so tags read as labels.
+                sb.append(Character.toUpperCase(tag.charAt(0)))
+                        .append(tag.length() > 1 ? tag.substring(1) : "");
+            }
+            return sb.toString();
         }
 
         private static CharSequence highlight(String text, String query) {
@@ -272,6 +401,8 @@ public class PartnerAdapter extends RecyclerView.Adapter<PartnerAdapter.PartnerV
 
         private static String formatNextBilling(String iso) {
             if (TextUtils.isEmpty(iso)) return null;
+            String formatted = FormatUtils.formatDate(iso);
+            if (formatted != null) return formatted;
             int t = iso.indexOf('T');
             return t > 0 ? iso.substring(0, t) : iso;
         }

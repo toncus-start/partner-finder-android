@@ -18,4 +18,17 @@ public final class SearchBy {
     public static boolean isNumeric(int index) {
         return index >= 0 && index < VALUES.length && "PRIVATE_NO".equals(VALUES[index]);
     }
+
+    /** Human-readable label for a backend value. */
+    public static String labelOf(String value) {
+        if (value == null) {
+            return LABELS[0];
+        }
+        for (int i = 0; i < VALUES.length; i++) {
+            if (VALUES[i].equalsIgnoreCase(value)) {
+                return LABELS[i];
+            }
+        }
+        return LABELS[0];
+    }
 }

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Kept item IDs. Favourites is promoted to a toolbar action for visibility;
+     Logout stays in the overflow menu. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -6,7 +8,7 @@
         android:id="@+id/action_favourites"
         android:icon="@drawable/ic_star_filled"
         android:title="@string/menu_favourites"
-        app:showAsAction="never" />
+        app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_logout"

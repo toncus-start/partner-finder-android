@@ -6,6 +6,10 @@ package com.partnerfinder.app.models;
  *
  * Note: backend serializes LocalDateTime as an ISO-8601 string, e.g.
  *       "2024-12-31T23:59:59", so we keep it as a String on the client.
+ *
+ * Aligned with the latest backend (PartnerDTO): {@code age} (nullable) and
+ * {@code interests} (comma-separated, nullable) are the advanced-search
+ * fields added alongside the minAge/maxAge/interests filters.
  */
 public class Partner {
 
@@ -18,6 +22,8 @@ public class Partner {
     private String state;
     private String androidId;
     private String nextBillingDate;
+    private Integer age;
+    private String interests;
 
     public int getPrivateNo() {
         return privateNo;
@@ -53,5 +59,15 @@ public class Partner {
 
     public String getNextBillingDate() {
         return nextBillingDate;
+    }
+
+    /** Age in years, or null when the backend has no value. */
+    public Integer getAge() {
+        return age;
+    }
+
+    /** Comma-separated interest tags, e.g. "music, travel", or null. */
+    public String getInterests() {
+        return interests;
     }
 }

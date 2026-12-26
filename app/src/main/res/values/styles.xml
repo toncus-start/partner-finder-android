@@ -172,4 +172,30 @@
         <item name="titleCentered">false</item>
     </style>
 
+    <!-- ═══════════ NEW: filter sheet sections & results header ═══════════ -->
+    <!-- Small caps section label inside the filters card -->
+    <style name="TextAppearance.PartnerFinder.SectionLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <!-- Results count line above the list -->
+    <style name="TextAppearance.PartnerFinder.ResultsHeader" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Plain text button (Clear all filters, empty-state actions) -->
+    <style name="Widget.PartnerFinder.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+
+    <!-- Interest filter chips (multi-select, same look as gender chips) -->
+    <style name="Widget.PartnerFinder.Chip.Interest" parent="Widget.PartnerFinder.Chip.Filter">
+        <item name="chipMinHeight">36dp</item>
+    </style>
+
 </resources>

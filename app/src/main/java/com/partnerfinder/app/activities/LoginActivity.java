@@ -7,6 +7,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,6 +29,11 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+/**
+ * Sign-in screen. Failures are shown in an inline error banner (plus a toast)
+ * so the message stays on screen while the user corrects the fields, and
+ * pressing "Done" on the keyboard submits the form.
+ */
 public class LoginActivity extends AppCompatActivity {
 
     private TextInputLayout tilUsername, tilPassword;
@@ -35,6 +41,8 @@ public class LoginActivity extends AppCompatActivity {
     private MaterialButton btnLogin;
     private ProgressBar pbLogin;
     private TextView tvActiveUsers;
+    private View cardLoginError;
+    private TextView tvLoginError;
     private SessionManager sessionManager;
     private ApiService apiService;
 
@@ -58,8 +66,22 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin      = findViewById(R.id.btnLogin);
         pbLogin       = findViewById(R.id.pbLogin);
         tvActiveUsers = findViewById(R.id.tvActiveUsers);
+        cardLoginError = findViewById(R.id.cardLoginError);
+        tvLoginError  = findViewById(R.id.tvLoginError);
 
         btnLogin.setOnClickListener(v -> attemptLogin());
+
+        etPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                attemptLogin();
+                return true;
+            }
+            return false;
+        });
+
+        // Editing either field hides a previous error, keeping the form calm.
+        etUsername.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) hideError(); });
+        etPassword.setOnFocusChangeListener((v, hasFocus) -> { if (hasFocus) hideError(); });
 
         if (tvActiveUsers != null) {
             fetchActiveUsers();
@@ -84,13 +106,16 @@ public class LoginActivity extends AppCompatActivity {
 
         tilUsername.setError(null);
         tilPassword.setError(null);
+        hideError();
 
         if (username.isEmpty()) {
             tilUsername.setError(getString(R.string.error_username_required));
+            tilUsername.requestFocus();
             return;
         }
         if (password.isEmpty()) {
             tilPassword.setError(getString(R.string.error_password_required));
+            tilPassword.requestFocus();
             return;
         }
 
@@ -100,28 +125,44 @@ public class LoginActivity extends AppCompatActivity {
             public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
                 setLoading(false);
                 LoginResponse body = response.body();
-                if (response.isSuccessful() && body != null && body.isSuccess()) {
+                if (response.isSuccessful() && body != null && body.isSuccess()
+                        && body.getToken() != null) {
                     sessionManager.saveLogin(body.getToken(), body.getUsername());
                     openSearchScreen();
+                    return;
+                }
+                if (response.code() == 401 || response.code() == 403
+                        || (body != null && !body.isSuccess())) {
+                    showError(getString(R.string.invalid_credentials));
                 } else {
-                    Toast.makeText(LoginActivity.this,
-                            R.string.invalid_credentials, Toast.LENGTH_SHORT).show();
+                    showError(getString(R.string.login_failed, response.code()));
                 }
             }
 
             @Override
             public void onFailure(Call<LoginResponse> call, Throwable t) {
                 setLoading(false);
-                Toast.makeText(LoginActivity.this,
-                        getString(R.string.network_error, t.getMessage()), Toast.LENGTH_LONG).show();
+                showError(getString(R.string.login_network));
             }
         });
+    }
+
+    private void showError(String message) {
+        tvLoginError.setText(message);
+        cardLoginError.setVisibility(View.VISIBLE);
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void hideError() {
+        if (cardLoginError != null) cardLoginError.setVisibility(View.GONE);
     }
 
     private void setLoading(boolean loading) {
         pbLogin.setVisibility(loading ? View.VISIBLE : View.GONE);
         btnLogin.setEnabled(!loading);
         btnLogin.setText(loading ? R.string.signing_in : R.string.btn_login);
+        etUsername.setEnabled(!loading);
+        etPassword.setEnabled(!loading);
     }
 
     private void openSearchScreen() {

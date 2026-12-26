@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RangeSlider needs initial thumb values at inflation time; these are replaced
+  in code with the real min/max from GET /api/partners/ages.
+-->
+<resources>
+    <array name="age_range_default">
+        <item>18</item>
+        <item>60</item>
+    </array>
+</resources>

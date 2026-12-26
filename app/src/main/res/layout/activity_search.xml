@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  SEARCH · Material 3
+  ────────────────────────────────────────────────────────────────────────────
+  Layout, top to bottom:
+    1. Toolbar            title + live "active users" subtitle
+    2. Search row         pill search field (clearable) + Search + History
+    3. Filter bar         gender chips + Filters toggle (shows active count)
+    4. Filters card       search options · location · AGE RANGE · INTERESTS
+    5. Results header     "N results" + inline "Clear filters"
+    6. Partner list       swipe-to-refresh, pull-up pagination footer
+  Age range and interests map to the backend's minAge/maxAge/interests
+  parameters (facets from /ages and /interests).
+  ============================================================================
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
@@ -15,6 +31,7 @@
         android:layout_height="?attr/actionBarSize"
         app:title="@string/app_name" />
 
+    <!-- ═══════════════ 2 · SEARCH ROW ═══════════════ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -32,6 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/hint_search"
+            app:endIconMode="clear_text"
             app:startIconDrawable="@drawable/ic_search">
 
             <AutoCompleteTextView
@@ -63,6 +81,7 @@
             app:icon="@drawable/ic_history" />
     </LinearLayout>
 
+    <!-- ═══════════════ 3 · GENDER CHIPS + FILTERS TOGGLE ═══════════════ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -129,6 +148,7 @@
             app:iconSize="18dp" />
     </LinearLayout>
 
+    <!-- ═══════════════ 4 · FILTERS CARD ═══════════════ -->
     <LinearLayout
         android:id="@+id/filtersPanel"
         android:layout_width="match_parent"
@@ -145,78 +165,239 @@
             android:layout_height="wrap_content"
             app:cardBackgroundColor="?attr/colorSurfaceContainerHigh">
 
-            <LinearLayout
+            <com.partnerfinder.app.widget.MaxHeightNestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/gap_l">
+                android:scrollbars="vertical">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilSearchBy"
-                    style="@style/Widget.PartnerFinder.Dropdown"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_search_by">
+                    android:orientation="vertical"
+                    android:padding="@dimen/gap_l">
 
-                    <AutoCompleteTextView
-                        android:id="@+id/etSearchBy"
+                    <!-- ── Search options: field + mode, side by side ── -->
+                    <TextView
+                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_search_options" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="?attr/colorOnSurface" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/gap_s"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilMode"
-                    style="@style/Widget.PartnerFinder.Dropdown"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/gap_m"
-                    android:hint="@string/hint_mode">
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilSearchBy"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_search_by">
 
-                    <AutoCompleteTextView
-                        android:id="@+id/etMode"
+                            <AutoCompleteTextView
+                                android:id="@+id/etSearchBy"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilMode"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_m"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_mode">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/etMode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- ── Location: country + state ── -->
+                    <TextView
+                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/section_gap"
+                        android:text="@string/section_location" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="?attr/colorOnSurface" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/gap_s"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilCountry"
-                    style="@style/Widget.PartnerFinder.Dropdown"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/gap_m"
-                    android:hint="@string/hint_country">
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilCountry"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_country"
+                            app:endIconContentDescription="@string/cd_clear_country"
+                            app:endIconDrawable="@drawable/ic_close"
+                            app:endIconMode="custom">
 
-                    <AutoCompleteTextView
-                        android:id="@+id/etCountry"
+                            <AutoCompleteTextView
+                                android:id="@+id/etCountry"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilState"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_m"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_state"
+                            app:endIconContentDescription="@string/cd_clear_state"
+                            app:endIconDrawable="@drawable/ic_close"
+                            app:endIconMode="custom">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/etState"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- ── Age range (backend: minAge / maxAge) ── -->
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="?attr/colorOnSurface" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_marginTop="@dimen/section_gap"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilState"
-                    style="@style/Widget.PartnerFinder.Dropdown"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/gap_m"
-                    android:hint="@string/hint_state">
+                        <TextView
+                            style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/section_age" />
 
-                    <AutoCompleteTextView
-                        android:id="@+id/etState"
+                        <TextView
+                            android:id="@+id/tvAgeRange"
+                            style="@style/TextAppearance.PartnerFinder.CardTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/age_any"
+                            tools:text="19 – 48 yrs" />
+                    </LinearLayout>
+
+                    <com.google.android.material.slider.RangeSlider
+                        android:id="@+id/sliderAge"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/age_slider_height"
+                        android:layout_marginTop="@dimen/gap_xs"
+                        android:contentDescription="@string/cd_age"
+                        app:labelBehavior="gone"
+                        app:stepSize="1"
+                        app:valueFrom="18"
+                        app:valueTo="60"
+                        app:values="@array/age_range_default" />
+
+                    <!-- ── Interests (backend: interests) ── -->
+                    <TextView
+                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/section_gap"
+                        android:text="@string/section_interests" />
+
+                    <TextView
+                        android:id="@+id/tvInterestsStatus"
+                        style="@style/TextAppearance.PartnerFinder.CardMeta"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="?attr/colorOnSurface" />
-                </com.google.android.material.textfield.TextInputLayout>
-            </LinearLayout>
+                        android:layout_marginTop="@dimen/gap_xs"
+                        android:text="@string/interests_hint"
+                        android:textSize="12sp" />
+
+                    <!-- Single row that scrolls sideways keeps the panel short -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/gap_s"
+                        android:overScrollMode="never"
+                        android:scrollbars="none">
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipGroupInterests"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:chipSpacingHorizontal="@dimen/chip_group_spacing"
+                            app:singleLine="true"
+                            app:singleSelection="false" />
+                    </HorizontalScrollView>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearAllFilters"
+                        style="@style/Widget.PartnerFinder.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="@dimen/gap_xs"
+                        android:text="@string/clear_all_filters"
+                        app:icon="@drawable/ic_close"
+                        app:iconSize="16dp" />
+                </LinearLayout>
+            </com.partnerfinder.app.widget.MaxHeightNestedScrollView>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
+    <!-- ═══════════════ 5 · RESULTS HEADER ═══════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/screen_margin_h"
+        android:paddingEnd="@dimen/gap_s"
+        android:paddingBottom="@dimen/gap_xs">
+
+        <TextView
+            android:id="@+id/tvResultsHeader"
+            style="@style/TextAppearance.PartnerFinder.ResultsHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            tools:text="48 results" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearFilters"
+            style="@style/Widget.PartnerFinder.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/clear_filters_action"
+            android:visibility="gone"
+            app:icon="@drawable/ic_close"
+            app:iconSize="14dp"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- ═══════════════ 6 · PARTNER LIST ═══════════════ -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
@@ -236,19 +417,53 @@
                 android:paddingBottom="@dimen/list_bottom_padding"
                 android:scrollbars="vertical" />
 
-            <TextView
-                android:id="@+id/tvEmpty"
-                style="@style/TextAppearance.PartnerFinder.CardTitle"
-                android:layout_width="wrap_content"
+            <!-- Empty / error state -->
+            <LinearLayout
+                android:id="@+id/emptyState"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:drawableTop="@drawable/ic_empty_state"
-                android:drawablePadding="@dimen/gap_m"
-                android:gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:paddingStart="@dimen/gap_xl"
                 android:paddingEnd="@dimen/gap_xl"
-                android:text="@string/no_partners_found"
-                android:visibility="gone" />
+                android:visibility="gone"
+                tools:visibility="gone">
+
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_empty_state"
+                    app:tint="?attr/colorSurfaceContainerHighest" />
+
+                <TextView
+                    android:id="@+id/tvEmpty"
+                    style="@style/TextAppearance.PartnerFinder.CardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:gravity="center"
+                    android:text="@string/no_partners_found" />
+
+                <TextView
+                    android:id="@+id/tvEmptyHint"
+                    style="@style/TextAppearance.PartnerFinder.CardMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_xs"
+                    android:gravity="center"
+                    android:text="@string/no_matches_hint" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRetry"
+                    style="@style/Widget.PartnerFinder.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_l"
+                    android:text="@string/retry"
+                    android:visibility="gone" />
+            </LinearLayout>
 
             <ProgressBar
                 android:id="@+id/pbSearch"
