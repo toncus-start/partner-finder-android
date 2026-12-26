@@ -556,7 +556,9 @@ public class SearchActivity extends AppCompatActivity {
         int active = activeFilterCount();
 
         if (open) {
-            btnFiltersToggle.setText(R.string.filters_hide);
+            btnFiltersToggle.setText(active > 0
+                    ? getString(R.string.filters_hide_count, active)
+                    : getString(R.string.filters_hide));
         } else if (active > 0) {
             btnFiltersToggle.setText(getString(R.string.filters_count, active));
         } else {

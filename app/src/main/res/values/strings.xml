@@ -46,6 +46,7 @@
     <string name="filter_unknown">Unknown</string>
     <string name="filters_show">Filters</string>
     <string name="filters_hide">Hide</string>
+    <string name="filters_hide_count">Hide · %1$d</string>
 
     <!-- ═══════════ empty states, a11y & polish (kept) ═══════════ -->
     <string name="no_history_hint">Searches you run will show up here</string>
