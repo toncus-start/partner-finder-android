@@ -239,6 +239,11 @@
                             tools:text="19 – 48 yrs" />
                     </LinearLayout>
 
+                    <!-- Bounds, step and initial thumbs are configured in
+                         SearchActivity#setupAgeSlider(). Material declares
+                         valueFrom/valueTo/stepSize in the android: namespace, so
+                         keeping the slider attribute-free here means the layout
+                         cannot break on Material AAPT attribute changes. -->
                     <com.google.android.material.slider.RangeSlider
                         android:id="@+id/sliderAge"
                         android:layout_width="match_parent"
@@ -246,11 +251,7 @@
                         android:layout_marginStart="@dimen/gap_m"
                         android:layout_marginEnd="@dimen/gap_m"
                         android:contentDescription="@string/cd_age"
-                        app:labelBehavior="gone"
-                        app:stepSize="1"
-                        app:valueFrom="18"
-                        app:valueTo="60"
-                        app:values="@array/age_range_default" />
+                        app:labelBehavior="gone" />
 
                     <View
                         android:layout_width="match_parent"
