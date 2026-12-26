@@ -161,3 +161,26 @@ password, check the backend's `SecurityConfig`.
   system font sizes scale without clipping; the filter sheet is capped at 58 % of
   the window height and scrolls internally (landscape-safe).
 - Chips wrap onto a second line instead of being cut in half on narrow screens.
+
+---
+
+## 7. Follow-up pass — "previous names" (backend PR #2: nightly OpenTalk sync)
+
+Backend branch `arena/138894e0-partner-finder-backend` (PR #2, *nightly OpenTalk sync
+with rename-alias handling*) adds one contract field and changes one behaviour. The app
+is updated to use both **and stays compatible with the currently deployed backend**
+(the field is optional, so an older server simply yields no aliases).
+
+| Backend change | Android change |
+|---|---|
+| `PartnerDTO.searchNames` — comma-joined current name **+ every previous name** (denormalized `search_names` column) | `Partner.searchNames` parsed; aliases derived by filtering out the current name (`FormatUtils.aliasesOf`) |
+| Name search (`PATTERN`/`PREFIX`/`EXACT*`) now matches `search_names` as well, so **old names still find the partner** | The card explains the match: collapsed meta line shows `Private No: 7849 · 32 yrs · was "Akash"`; the expanded details add an "Also known as: …" row with the matching alias bolded |
+| `GET /api/favourites` now returns `age`, `interests` **and** `searchNames` (they were null before) | Nothing to change — favourites reuse the same card, so age/interests/aliases now appear there automatically |
+| Upsert keeps `age`/`interests` when the sync sends `NULL` | No client impact |
+| No endpoint or parameter changes (sync is server-side, `app.sync.enabled=false` by default) | `ApiService` unchanged |
+
+Empty-state copy now tells users that previous names are searched too
+(`no_matches_hint`), so a rename no longer looks like "partner disappeared".
+
+New resource: `drawable/ic_aliases.xml` (rename icon), strings `aliases_label`,
+`was_known_as`, `cd_aliases`; model helper `FormatUtils.aliasesOf/matchesQuery/firstMatchingAlias`.

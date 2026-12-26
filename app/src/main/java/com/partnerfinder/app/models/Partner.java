@@ -24,6 +24,12 @@ public class Partner {
     private String nextBillingDate;
     private Integer age;
     private String interests;
+    /**
+     * Denormalized index of the current name plus every previous name, as
+     * produced by the backend's nightly OpenTalk sync ({@code search_names}).
+     * Comma-separated; null for partners that were never synced.
+     */
+    private String searchNames;
 
     public int getPrivateNo() {
         return privateNo;
@@ -69,5 +75,13 @@ public class Partner {
     /** Comma-separated interest tags, e.g. "music, travel", or null. */
     public String getInterests() {
         return interests;
+    }
+
+    /**
+     * Comma-separated current name + previous names, e.g. "Suraj,Akash".
+     * Name searches match these, so a partner is still found after a rename.
+     */
+    public String getSearchNames() {
+        return searchNames;
     }
 }

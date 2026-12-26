@@ -152,6 +152,35 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/rowAliases"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal"
+                android:paddingTop="@dimen/gap_xs"
+                android:paddingBottom="@dimen/gap_xs"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginTop="2dp"
+                    android:contentDescription="@string/cd_aliases"
+                    android:src="@drawable/ic_aliases"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/tvAliases"
+                    style="@style/TextAppearance.PartnerFinder.DetailRow"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    tools:text="Also known as: Akash, Bunny" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/rowAge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

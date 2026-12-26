@@ -74,6 +74,9 @@
     <string name="age_range_label">%1$d – %2$d yrs</string>
     <string name="age_label">%1$d yrs</string>
     <string name="gender_label">Gender: %1$s</string>
+    <string name="aliases_label">Also known as: %1$s</string>
+    <string name="was_known_as">was “%1$s”</string>
+    <string name="cd_aliases">Previous names</string>
     <string name="gender_unspecified">Unknown</string>
     <string name="reset_filters">Reset</string>
     <string name="show_results">Show results</string>
@@ -101,7 +104,7 @@
     <string name="results_loading">Loading partners…</string>
     <string name="loading_more">Loading more…</string>
     <string name="end_of_results">End of results · %1$d total</string>
-    <string name="no_matches_hint">Try a different search or clear the filters</string>
+    <string name="no_matches_hint">Try another name or clear the filters — previous names are searched too</string>
     <string name="no_partners_yet">No partners yet</string>
     <string name="browse_hint">Start typing to search, or browse all partners below</string>
     <string name="load_error_title">Couldn’t load partners</string>
