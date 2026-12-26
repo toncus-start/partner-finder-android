@@ -4,12 +4,13 @@
   SEARCH · Material 3
   ────────────────────────────────────────────────────────────────────────────
   Layout, top to bottom:
-    1. Toolbar            title + live "active users" subtitle
-    2. Search row         pill search field (clearable) + Search + History
-    3. Filter bar         gender chips + Filters toggle (shows active count)
-    4. Filters card       search options · location · AGE RANGE · INTERESTS
-    5. Results header     "N results" + inline "Clear filters"
-    6. Partner list       swipe-to-refresh, pull-up pagination footer
+    1. Toolbar              title + live "active users" subtitle
+    2. Search row           pill search field (clearable) + Search + History
+    3. Gender segmented     All | Male | Female | Unknown  (no clipped chips)
+    4. Filter bar           Filters · n  ·  Clear  ·  result count
+    5. Filters card         Age range · Interests · Location · Search options
+                            with a Reset / Show results action bar
+    6. Partner list         swipe-to-refresh + pagination footer
   Age range and interests map to the backend's minAge/maxAge/interests
   parameters (facets from /ages and /interests).
   ============================================================================
@@ -66,8 +67,9 @@
             android:id="@+id/btnSearch"
             style="@style/Widget.PartnerFinder.Button"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/gap_s"
+            android:minHeight="48dp"
             android:minWidth="88dp"
             android:text="@string/btn_search" />
 
@@ -81,74 +83,101 @@
             app:icon="@drawable/ic_history" />
     </LinearLayout>
 
-    <!-- ═══════════════ 3 · GENDER CHIPS + FILTERS TOGGLE ═══════════════ -->
+    <!-- ═══════════════ 3 · GENDER · QUICK FILTER CHIPS ═══════════════
+         Own full-width row (was sharing space with the Filters button, which
+         clipped the last chip). Wraps instead of scrolling, so no chip is ever
+         cut in half on narrow screens or with large font sizes. -->
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/genderGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin_h"
+        android:layout_marginTop="@dimen/gap_xs"
+        android:layout_marginEnd="@dimen/screen_margin_h"
+        android:gravity="center"
+        app:chipSpacingHorizontal="8dp"
+        app:selectionRequired="true"
+        app:singleLine="false"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/genderAll"
+            style="@style/Widget.PartnerFinder.Chip.Segment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="@string/filter_all" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/genderMale"
+            style="@style/Widget.PartnerFinder.Chip.Segment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filter_male" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/genderFemale"
+            style="@style/Widget.PartnerFinder.Chip.Segment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filter_female" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/genderUnknown"
+            style="@style/Widget.PartnerFinder.Chip.Segment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filter_unknown" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <!-- ═══════════════ 4 · FILTER BAR ═══════════════ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/screen_margin_h"
-        android:paddingEnd="@dimen/screen_margin_h"
+        android:paddingTop="@dimen/gap_s"
+        android:paddingEnd="@dimen/gap_s"
         android:paddingBottom="@dimen/gap_s">
-
-        <HorizontalScrollView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/genderGroup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/genderAll"
-                    style="@style/Widget.PartnerFinder.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="@string/filter_all" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/genderMale"
-                    style="@style/Widget.PartnerFinder.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filter_male" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/genderFemale"
-                    style="@style/Widget.PartnerFinder.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filter_female" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/genderUnknown"
-                    style="@style/Widget.PartnerFinder.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/filter_unknown" />
-            </com.google.android.material.chip.ChipGroup>
-        </HorizontalScrollView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFiltersToggle"
             style="@style/Widget.PartnerFinder.Button.Tonal"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_marginStart="@dimen/gap_s"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
             android:text="@string/filters_show"
             app:icon="@drawable/ic_filter"
             app:iconSize="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearFilters"
+            style="@style/Widget.PartnerFinder.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_xs"
+            android:minHeight="40dp"
+            android:text="@string/clear_filters_action"
+            android:visibility="gone"
+            app:icon="@drawable/ic_close"
+            app:iconSize="14dp"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvResultsHeader"
+            style="@style/TextAppearance.PartnerFinder.ResultsHeader"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_s"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:maxLines="1"
+            tools:text="12 results" />
     </LinearLayout>
 
-    <!-- ═══════════════ 4 · FILTERS CARD ═══════════════ -->
+    <!-- ═══════════════ 5 · FILTERS CARD ═══════════════ -->
     <LinearLayout
         android:id="@+id/filtersPanel"
         android:layout_width="match_parent"
@@ -173,71 +202,154 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/gap_l">
+                    android:orientation="vertical">
 
-                    <!-- ── Search options: field + mode, side by side ── -->
-                    <TextView
-                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/section_search_options" />
-
+                    <!-- ─────────── AGE RANGE ─────────── -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/gap_s"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_m"
+                        android:paddingEnd="@dimen/gap_l">
 
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/tilSearchBy"
-                            style="@style/Widget.PartnerFinder.Dropdown"
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_cake"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            style="@style/TextAppearance.PartnerFinder.SectionLabel"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_s"
                             android:layout_weight="1"
-                            android:hint="@string/hint_search_by">
+                            android:text="@string/section_age" />
 
-                            <AutoCompleteTextView
-                                android:id="@+id/etSearchBy"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="none"
-                                android:textColor="?attr/colorOnSurface" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/tilMode"
-                            style="@style/Widget.PartnerFinder.Dropdown"
-                            android:layout_width="0dp"
+                        <TextView
+                            android:id="@+id/tvAgeRange"
+                            style="@style/TextAppearance.PartnerFinder.CardTitle"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/gap_m"
-                            android:layout_weight="1"
-                            android:hint="@string/hint_mode">
-
-                            <AutoCompleteTextView
-                                android:id="@+id/etMode"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="none"
-                                android:textColor="?attr/colorOnSurface" />
-                        </com.google.android.material.textfield.TextInputLayout>
+                            android:text="@string/age_any"
+                            android:textSize="14sp"
+                            tools:text="19 – 48 yrs" />
                     </LinearLayout>
 
-                    <!-- ── Location: country + state ── -->
-                    <TextView
-                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
-                        android:layout_width="wrap_content"
+                    <com.google.android.material.slider.RangeSlider
+                        android:id="@+id/sliderAge"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/age_slider_height"
+                        android:layout_marginStart="@dimen/gap_m"
+                        android:layout_marginEnd="@dimen/gap_m"
+                        android:contentDescription="@string/cd_age"
+                        app:labelBehavior="gone"
+                        app:stepSize="1"
+                        app:valueFrom="18"
+                        app:valueTo="60"
+                        app:values="@array/age_range_default" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="@dimen/gap_l"
+                        android:layout_marginTop="@dimen/gap_s"
+                        android:layout_marginEnd="@dimen/gap_l"
+                        android:background="?attr/colorOutlineVariant" />
+
+                    <!-- ─────────── INTERESTS ─────────── -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/section_gap"
-                        android:text="@string/section_location" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_m"
+                        android:paddingEnd="@dimen/gap_l">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_interests"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_s"
+                            android:layout_weight="1"
+                            android:text="@string/section_interests" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvInterestsStatus"
+                        style="@style/TextAppearance.PartnerFinder.CardMeta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingEnd="@dimen/gap_l"
+                        android:text="@string/interests_hint"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupInterests"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_s"
+                        android:paddingEnd="@dimen/gap_l"
+                        app:chipSpacingHorizontal="@dimen/chip_group_spacing"
+                        app:chipSpacingVertical="@dimen/chip_group_spacing"
+                        app:singleLine="false"
+                        app:singleSelection="false" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="@dimen/gap_l"
+                        android:layout_marginTop="@dimen/gap_m"
+                        android:layout_marginEnd="@dimen/gap_l"
+                        android:background="?attr/colorOutlineVariant" />
+
+                    <!-- ─────────── LOCATION ─────────── -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_m"
+                        android:paddingEnd="@dimen/gap_l">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_location"
+                            app:tint="?attr/colorPrimary" />
+
+                        <TextView
+                            style="@style/TextAppearance.PartnerFinder.SectionLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_s"
+                            android:layout_weight="1"
+                            android:text="@string/section_location" />
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/gap_s"
                         android:baselineAligned="false"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingEnd="@dimen/gap_l">
 
                         <com.google.android.material.textfield.TextInputLayout
                             android:id="@+id/tilCountry"
@@ -279,122 +391,120 @@
                         </com.google.android.material.textfield.TextInputLayout>
                     </LinearLayout>
 
-                    <!-- ── Age range (backend: minAge / maxAge) ── -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="@dimen/gap_l"
+                        android:layout_marginTop="@dimen/gap_m"
+                        android:layout_marginEnd="@dimen/gap_l"
+                        android:background="?attr/colorOutlineVariant" />
+
+                    <!-- ─────────── SEARCH OPTIONS ─────────── -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/section_gap"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_m"
+                        android:paddingEnd="@dimen/gap_l">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_search"
+                            app:tint="?attr/colorPrimary" />
 
                         <TextView
                             style="@style/TextAppearance.PartnerFinder.SectionLabel"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_s"
                             android:layout_weight="1"
-                            android:text="@string/section_age" />
-
-                        <TextView
-                            android:id="@+id/tvAgeRange"
-                            style="@style/TextAppearance.PartnerFinder.CardTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/age_any"
-                            tools:text="19 – 48 yrs" />
+                            android:text="@string/section_search_options" />
                     </LinearLayout>
 
-                    <com.google.android.material.slider.RangeSlider
-                        android:id="@+id/sliderAge"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/age_slider_height"
-                        android:layout_marginTop="@dimen/gap_xs"
-                        android:contentDescription="@string/cd_age"
-                        app:labelBehavior="gone"
-                        app:stepSize="1"
-                        app:valueFrom="18"
-                        app:valueTo="60"
-                        app:values="@array/age_range_default" />
-
-                    <!-- ── Interests (backend: interests) ── -->
-                    <TextView
-                        style="@style/TextAppearance.PartnerFinder.SectionLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/section_gap"
-                        android:text="@string/section_interests" />
-
-                    <TextView
-                        android:id="@+id/tvInterestsStatus"
-                        style="@style/TextAppearance.PartnerFinder.CardMeta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/gap_xs"
-                        android:text="@string/interests_hint"
-                        android:textSize="12sp" />
-
-                    <!-- Single row that scrolls sideways keeps the panel short -->
-                    <HorizontalScrollView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/gap_s"
-                        android:overScrollMode="never"
-                        android:scrollbars="none">
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingEnd="@dimen/gap_l">
 
-                        <com.google.android.material.chip.ChipGroup
-                            android:id="@+id/chipGroupInterests"
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilSearchBy"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_search_by">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/etSearchBy"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilMode"
+                            style="@style/Widget.PartnerFinder.Dropdown"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/gap_m"
+                            android:layout_weight="1"
+                            android:hint="@string/hint_mode">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/etMode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:textColor="?attr/colorOnSurface" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+
+                    <!-- ─────────── ACTION BAR ─────────── -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/gap_l"
+                        android:paddingTop="@dimen/gap_s"
+                        android:paddingEnd="@dimen/gap_l"
+                        android:paddingBottom="@dimen/gap_s">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnClearAllFilters"
+                            style="@style/Widget.PartnerFinder.Button.Text"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:chipSpacingHorizontal="@dimen/chip_group_spacing"
-                            app:singleLine="true"
-                            app:singleSelection="false" />
-                    </HorizontalScrollView>
+                            android:text="@string/reset_filters"
+                            app:icon="@drawable/ic_close"
+                            app:iconSize="16dp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnClearAllFilters"
-                        style="@style/Widget.PartnerFinder.Button.Text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="@dimen/gap_xs"
-                        android:text="@string/clear_all_filters"
-                        app:icon="@drawable/ic_close"
-                        app:iconSize="16dp" />
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnApplyFilters"
+                            style="@style/Widget.PartnerFinder.Button.Tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/show_results"
+                            app:icon="@drawable/ic_expand_less"
+                            app:iconSize="18dp" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.partnerfinder.app.widget.MaxHeightNestedScrollView>
         </com.google.android.material.card.MaterialCardView>
-    </LinearLayout>
-
-    <!-- ═══════════════ 5 · RESULTS HEADER ═══════════════ -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:minHeight="36dp"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/screen_margin_h"
-        android:paddingEnd="@dimen/gap_s"
-        android:paddingBottom="@dimen/gap_xs">
-
-        <TextView
-            android:id="@+id/tvResultsHeader"
-            style="@style/TextAppearance.PartnerFinder.ResultsHeader"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            tools:text="48 results" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnClearFilters"
-            style="@style/Widget.PartnerFinder.Button.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/clear_filters_action"
-            android:visibility="gone"
-            app:icon="@drawable/ic_close"
-            app:iconSize="14dp"
-            tools:visibility="visible" />
     </LinearLayout>
 
     <!-- ═══════════════ 6 · PARTNER LIST ═══════════════ -->
@@ -427,8 +537,7 @@
                 android:orientation="vertical"
                 android:paddingStart="@dimen/gap_xl"
                 android:paddingEnd="@dimen/gap_xl"
-                android:visibility="gone"
-                tools:visibility="gone">
+                android:visibility="gone">
 
                 <ImageView
                     android:layout_width="96dp"

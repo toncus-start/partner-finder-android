@@ -21,6 +21,10 @@
     <color name="gender_female">#FF8BC0</color>
     <color name="gender_unknown">#9AA0A6</color>
 
+    <color name="gender_male_container">#1B3A6B</color>
+    <color name="gender_female_container">#5A2338</color>
+    <color name="gender_unknown_container">#33353B</color>
+
     <color name="brand_grad_start">#062E6F</color>
     <color name="brand_grad_end">#0842A0</color>
     <color name="login_banner_start">#330842A0</color>

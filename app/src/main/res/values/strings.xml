@@ -73,6 +73,11 @@
     <string name="age_any">Any age</string>
     <string name="age_range_label">%1$d – %2$d yrs</string>
     <string name="age_label">%1$d yrs</string>
+    <string name="gender_label">Gender: %1$s</string>
+    <string name="gender_unspecified">Unknown</string>
+    <string name="reset_filters">Reset</string>
+    <string name="show_results">Show results</string>
+    <string name="cd_close_filters">Close filters</string>
     <string name="interests_hint">Pick one or more · partners matching any interest</string>
     <string name="interests_label">Interests: %1$s</string>
     <string name="interests_selected">%1$d selected · tap again to remove</string>

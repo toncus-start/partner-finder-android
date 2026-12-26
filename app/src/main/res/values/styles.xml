@@ -193,6 +193,16 @@
         <item name="android:minHeight">44dp</item>
     </style>
 
+    <!-- Quick gender chips: outlined, compact, single-select -->
+    <style name="Widget.PartnerFinder.Chip.Segment" parent="Widget.PartnerFinder.Chip.Filter">
+        <item name="chipMinHeight">40dp</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipStrokeColor">?attr/colorOutline</item>
+        <item name="android:textSize">13sp</item>
+        <item name="chipStartPadding">10dp</item>
+        <item name="chipEndPadding">10dp</item>
+    </style>
+
     <!-- Interest filter chips (multi-select, same look as gender chips) -->
     <style name="Widget.PartnerFinder.Chip.Interest" parent="Widget.PartnerFinder.Chip.Filter">
         <item name="chipMinHeight">36dp</item>

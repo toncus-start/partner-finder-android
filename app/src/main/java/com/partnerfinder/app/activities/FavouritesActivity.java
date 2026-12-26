@@ -9,7 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -65,10 +65,20 @@ public class FavouritesActivity extends AppCompatActivity {
 
         adapter = new PartnerAdapter();
         adapter.setRemoveOnUnfavourite(true);
+        adapter.setFooterEnabled(false);
         adapter.setOnFavouriteToggleListener((privateNo, wasFav, nowFav) ->
                 onFavouriteRemoved(privateNo));
 
-        rvFavourites.setLayoutManager(new LinearLayoutManager(this));
+        // Same responsive column count as the search results.
+        final int columns = Math.max(1, getResources().getInteger(R.integer.partner_columns));
+        GridLayoutManager grid = new GridLayoutManager(this, columns);
+        grid.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getSpanSize(position, columns);
+            }
+        });
+        rvFavourites.setLayoutManager(grid);
         rvFavourites.setAdapter(adapter);
 
         swipeRefresh.setOnChildScrollUpCallback((parent, child) -> rvFavourites.canScrollVertically(-1));

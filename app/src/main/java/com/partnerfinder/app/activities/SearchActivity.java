@@ -28,7 +28,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -96,7 +96,7 @@ public class SearchActivity extends AppCompatActivity {
     private TextInputLayout tilSearch, tilSearchBy, tilMode, tilCountry, tilState;
     private AutoCompleteTextView etSearch, etMode, etSearchBy, etCountry, etState;
     private MaterialButton btnSearch, btnHistory, btnFiltersToggle, btnClearAllFilters,
-            btnClearFilters, btnRetry;
+            btnClearFilters, btnRetry, btnApplyFilters;
     private ChipGroup genderGroup, chipGroupInterests;
     private LinearLayout filtersPanel;
     private View emptyState;
@@ -244,6 +244,7 @@ public class SearchActivity extends AppCompatActivity {
         btnClearAllFilters   = findViewById(R.id.btnClearAllFilters);
         btnClearFilters      = findViewById(R.id.btnClearFilters);
         btnRetry             = findViewById(R.id.btnRetry);
+        btnApplyFilters      = findViewById(R.id.btnApplyFilters);
         genderGroup          = findViewById(R.id.genderGroup);
         chipGroupInterests   = findViewById(R.id.chipGroupInterests);
         filtersPanel         = findViewById(R.id.filtersPanel);
@@ -478,6 +479,11 @@ public class SearchActivity extends AppCompatActivity {
             btnClearAllFilters.setOnClickListener(v -> clearAllFilters());
         }
         btnClearFilters.setOnClickListener(v -> clearAllFilters());
+        btnApplyFilters.setOnClickListener(v -> {
+            filtersPanel.setVisibility(View.GONE);
+            updateFilterSummary();
+            rvPartners.scrollToPosition(0);
+        });
     }
 
     private void setupAgeSlider() {
@@ -612,9 +618,18 @@ public class SearchActivity extends AppCompatActivity {
         });
         adapter.setOnFavouriteToggleListener(this::onFavouriteToggled);
 
-        LinearLayoutManager lm = new LinearLayoutManager(this);
+        // Responsive: one column on phones, two on tablets (values-sw600dp).
+        final int columns = Math.max(1, getResources().getInteger(R.integer.partner_columns));
+        GridLayoutManager lm = new GridLayoutManager(this, columns);
+        lm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getSpanSize(position, columns);
+            }
+        });
         rvPartners.setLayoutManager(lm);
         rvPartners.setAdapter(adapter);
+        adapter.setFooterEnabled(true);
 
         rvPartners.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -754,6 +769,8 @@ public class SearchActivity extends AppCompatActivity {
                         if (resetList) {
                             adapter.setHighlight(query, "EMAIL".equals(searchBy));
                             adapter.setPartners(body.getContent());
+                            // A new filter/query means new results: start at the top.
+                            rvPartners.scrollToPosition(0);
                         } else {
                             adapter.appendPartners(body.getContent());
                         }
@@ -781,15 +798,9 @@ public class SearchActivity extends AppCompatActivity {
 
     /** Results-count line: "All partners · 48 results" / "3 results for “ani”". */
     private void updateResultsHeader(String query) {
-        if (query.isEmpty()) {
-            if (activeFilterCount() > 0) {
-                tvResultsHeader.setText(getString(R.string.results_count, totalElements));
-            } else {
-                tvResultsHeader.setText(getString(R.string.results_all_partners, totalElements));
-            }
-        } else {
-            tvResultsHeader.setText(getString(R.string.results_count_for, totalElements, query));
-        }
+        tvResultsHeader.setText(query.isEmpty()
+                ? getString(R.string.results_count, totalElements)
+                : getString(R.string.results_count_for, totalElements, query));
     }
 
     private void showContent(boolean hasItems, String query) {

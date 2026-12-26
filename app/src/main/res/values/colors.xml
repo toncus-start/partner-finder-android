@@ -35,6 +35,11 @@
     <color name="gender_female">#D93075</color>
     <color name="gender_unknown">#5F6368</color>
 
+    <!-- Soft avatar backdrops so gender reads at a glance without a badge -->
+    <color name="gender_male_container">#D3E3FD</color>
+    <color name="gender_female_container">#FFD9E2</color>
+    <color name="gender_unknown_container">#E3E3E9</color>
+
     <!-- ============ Brand gradients (logo tile / launcher) ============ -->
     <color name="brand_grad_start">#0B57D0</color>
     <color name="brand_grad_end">#4C8DF6</color>

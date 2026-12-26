@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Number of partner cards per row (see values-sw600dp for tablets). -->
+<resources>
+    <integer name="partner_columns">1</integer>
+</resources>

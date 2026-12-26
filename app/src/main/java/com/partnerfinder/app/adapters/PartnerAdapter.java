@@ -1,6 +1,7 @@
 package com.partnerfinder.app.adapters;
 
 import android.content.ClipData;
+import android.content.res.ColorStateList;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -19,6 +20,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.partnerfinder.app.R;
@@ -65,6 +67,7 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private boolean loadingMore = false;
     private boolean endReached = false;
     private int totalCount = 0;
+    private boolean footerEnabled = true;
 
     public void setOnLoadMoreListener(OnLoadMoreListener listener) {
         this.loadMoreListener = listener;
@@ -109,6 +112,21 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             expanded.add(false);
         }
         notifyItemRangeInserted(start, more.size());
+    }
+
+    /**
+     * Favourites are a complete, non-paginated list, so the footer is hidden
+     * there; the search list keeps it to explain pagination state.
+     */
+    public void setFooterEnabled(boolean enabled) {
+        if (footerEnabled == enabled) return;
+        footerEnabled = enabled;
+        notifyDataSetChanged();
+    }
+
+    /** GridLayoutManager helper: the footer always spans the full row. */
+    public int getSpanSize(int position, int spanCount) {
+        return position < partners.size() ? 1 : spanCount;
     }
 
     /** Drives the footer: loading spinner, "end of results" or nothing yet. */
@@ -167,7 +185,7 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     @Override
     public int getItemCount() {
-        return partners.size() + (partners.isEmpty() ? 0 : 1);
+        return partners.size() + (partners.isEmpty() || !footerEnabled ? 0 : 1);
     }
 
     // ════════════════════════════ FOOTER ════════════════════════════
@@ -203,9 +221,9 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid,
                 tvGender, tvAgeRow, tvInterests;
-        private final ImageView btnFavourite, btnExpand, btnCopyEmail;
+        private final ImageView btnFavourite, btnExpand, btnCopyEmail, ivAvatar;
         private final View btnCopy, rowAge, rowInterests, rowEmail, rowLocation, rowBilling,
-                rowUid;
+                rowUid, rowGender, avatarContainer;
         private final LinearLayout headerInfo, detailsContainer;
 
         PartnerViewHolder(@NonNull View itemView) {
@@ -229,6 +247,9 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             rowLocation      = itemView.findViewById(R.id.rowLocation);
             rowBilling       = itemView.findViewById(R.id.rowBilling);
             rowUid           = itemView.findViewById(R.id.rowUid);
+            rowGender        = itemView.findViewById(R.id.rowGender);
+            avatarContainer  = itemView.findViewById(R.id.avatarContainer);
+            ivAvatar         = itemView.findViewById(R.id.ivAvatar);
             headerInfo       = itemView.findViewById(R.id.headerInfo);
             detailsContainer = itemView.findViewById(R.id.detailsContainer);
         }
@@ -275,16 +296,26 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                             ? null
                             : context.getString(R.string.uid_label, partner.getUid()));
 
-            tvGender.setText(partner.getGender());
-            int colorRes;
-            if ("Male".equalsIgnoreCase(partner.getGender())) {
-                colorRes = R.color.gender_male;
-            } else if ("Female".equalsIgnoreCase(partner.getGender())) {
-                colorRes = R.color.gender_female;
-            } else {
-                colorRes = R.color.gender_unknown;
-            }
-            tvGender.setTextColor(ContextCompat.getColor(context, colorRes));
+            // Gender: avatar tint for instant scanning + spelled out in details.
+            boolean male = "Male".equalsIgnoreCase(partner.getGender());
+            boolean female = "Female".equalsIgnoreCase(partner.getGender());
+            int accentRes = male ? R.color.gender_male
+                    : female ? R.color.gender_female
+                    : R.color.gender_unknown;
+            int containerRes = male ? R.color.gender_male_container
+                    : female ? R.color.gender_female_container
+                    : R.color.gender_unknown_container;
+            int accent = ContextCompat.getColor(context, accentRes);
+
+            ViewCompat.setBackgroundTintList(avatarContainer, ColorStateList.valueOf(
+                    ContextCompat.getColor(context, containerRes)));
+            ivAvatar.setImageTintList(ColorStateList.valueOf(accent));
+
+            String genderText = TextUtils.isEmpty(partner.getGender())
+                    ? context.getString(R.string.gender_unspecified)
+                    : partner.getGender();
+            bindRow(rowGender, tvGender, context.getString(R.string.gender_label, genderText));
+            tvGender.setTextColor(accent);
 
             boolean fav = favouriteIds.contains(partner.getPrivateNo());
             btnFavourite.setImageResource(fav ? R.drawable.ic_star_filled : R.drawable.ic_star_outline);
@@ -307,11 +338,17 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             headerInfo.setOnClickListener(toggle);
             btnExpand.setOnClickListener(toggle);
 
-            btnCopy.setOnClickListener(v -> copyToClipboard(
+            View.OnClickListener copyPrivateNo = v -> copyToClipboard(
                     context,
                     "Private No",
                     String.valueOf(partner.getPrivateNo()),
-                    context.getString(R.string.copied, partner.getPrivateNo())));
+                    context.getString(R.string.copied, partner.getPrivateNo()));
+            btnCopy.setOnClickListener(copyPrivateNo);
+            // Power-user shortcut: long-press anywhere on the card copies it.
+            itemView.setOnLongClickListener(v -> {
+                copyPrivateNo.onClick(v);
+                return true;
+            });
         }
 
         private void copyToClipboard(Context context, String label, String value, String toast) {

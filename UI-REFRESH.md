@@ -118,3 +118,46 @@ The backend's `README.md` says the in-memory user is `admin` / `admin123`, but
 `SecurityConfig` actually registers `{noop}123456` (the `admin123` line is in a comment).
 The app does not hardcode credentials, so if signing in fails with a correct-looking
 password, check the backend's `SecurityConfig`.
+
+---
+
+## 6. Follow-up pass — long names, clipped chips, professional filters, responsive layout
+
+**Long names / unreadable cards (your screenshot)**
+- The card header now holds only two trailing actions (star, expand). The gender
+  pill moved out of the header, so the text column is ~165 dp instead of ~120 dp
+  on a 360 dp phone — that was the real cause of `Ramya Krish…`.
+- The name may take **two lines** before it ellipsises (`maxLines="2"`), so
+  "Ramya Krishnan Subramanian" is shown in full.
+- The meta line is `singleLine` + ellipsised, so `Private No: 7889` can never wrap
+  onto a second line again.
+- Gender is now communicated by the **avatar tint** (blue / pink / grey, with
+  matching icon colour, tuned separately for dark mode) plus a spelled-out
+  `Gender: …` row inside the details. Nothing in the header competes with the name.
+- Long-press anywhere on a card copies the private number (the copy icon used to
+  take header space; it still exists in the details as *Copy Private No*).
+
+**Filter arrangement**
+- The gender chips no longer share a row with the Filters button — that is what
+  clipped the last chip (`U…`) in your screenshot. They now get their own
+  full-width row, are outlined, wrap instead of scrolling, and are centred.
+- A dedicated **filter bar** replaces the old crowded row:
+  `[Filters · n]  [Clear]  ………  12 results` — filters, reset and the result count
+  in one predictable place.
+- The filters card is a sectioned sheet with leading icons and hairline dividers:
+  *Age range* (slider + live value) · *Interests* (wrapping chips) ·
+  *Location* (country + state) · *Search options* (field + mode), and a sticky
+  action bar with **Reset** and **Show results**.
+- Filters still apply live (debounced), and "Show results" closes the sheet and
+  jumps the list back to the top.
+
+**Responsive**
+- Result grids use a responsive column count: 1 column on phones, **2 columns on
+  tablets** (`values-sw600dp`), via `GridLayoutManager` + a `SpanSizeLookup`
+  (the pagination footer spans the full row; Favourites hides the footer).
+- `values-sw600dp/dimens.xml` adds wider screen margins and card padding so cards
+  do not stretch edge-to-edge on big screens.
+- Buttons use `wrap_content` + `minHeight` instead of fixed heights, so large
+  system font sizes scale without clipping; the filter sheet is capped at 58 % of
+  the window height and scrolls internally (landscape-safe).
+- Chips wrap onto a second line instead of being cut in half on narrow screens.
