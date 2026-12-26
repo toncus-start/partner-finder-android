@@ -53,6 +53,7 @@
     <string name="nav_up">Navigate up</string>
     <string name="cd_app_logo">Partner Finder logo</string>
     <string name="cd_partner_avatar">Partner avatar</string>
+    <string name="cd_partner_photo">Partner photo</string>
     <string name="cd_expand">Show details</string>
     <string name="cd_collapse">Hide details</string>
 

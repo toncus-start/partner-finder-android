@@ -30,6 +30,13 @@ public class Partner {
      * Comma-separated; null for partners that were never synced.
      */
     private String searchNames;
+    /**
+     * The partner's avatar, as stored by the backend's nightly OpenTalk sync
+     * from the profile endpoint's {@code photo_url} ({@code partners.photo_url}).
+     * An absolute URL (Google usercontent / OpenTalk CDN); null when the user
+     * has no photo, in which case the card falls back to an initial.
+     */
+    private String photoUrl;
 
     public int getPrivateNo() {
         return privateNo;
@@ -83,5 +90,18 @@ public class Partner {
      */
     public String getSearchNames() {
         return searchNames;
+    }
+
+    /**
+     * Avatar URL, e.g. {@code https://lh3.googleusercontent.com/a/…=s96-c},
+     * or null when the backend has no photo for this partner.
+     */
+    public String getPhotoUrl() {
+        return photoUrl;
+    }
+
+    /** True when the backend sent an avatar for this partner. */
+    public boolean hasPhotoUrl() {
+        return photoUrl != null && !photoUrl.trim().isEmpty();
     }
 }

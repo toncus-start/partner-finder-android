@@ -23,9 +23,12 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.imageview.ShapeableImageView;
+
 import com.partnerfinder.app.R;
 import com.partnerfinder.app.models.Partner;
 import com.partnerfinder.app.utils.FormatUtils;
+import com.partnerfinder.app.utils.PhotoLoader;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -53,6 +56,9 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     private static final int TYPE_PARTNER = 0;
     private static final int TYPE_FOOTER = 1;
+
+    /** Gender ring drawn around a real photo, in dp. */
+    private static final float AVATAR_RING_DP = 2f;
 
     private final List<Partner> partners = new ArrayList<>();
     private final List<Boolean> expanded = new ArrayList<>();
@@ -222,6 +228,8 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         private final TextView tvName, tvPrivateNo, tvLocation, tvEmail, tvNextBilling, tvUid,
                 tvGender, tvAgeRow, tvInterests, tvAliases;
         private final ImageView btnFavourite, btnExpand, btnCopyEmail, ivAvatar;
+        private final ShapeableImageView ivPhoto;
+        private final TextView tvAvatarInitial;
         private final View btnCopy, rowAge, rowInterests, rowEmail, rowLocation, rowBilling,
                 rowUid, rowGender, rowAliases, avatarContainer;
         private final LinearLayout headerInfo, detailsContainer;
@@ -252,6 +260,8 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             rowAliases       = itemView.findViewById(R.id.rowAliases);
             avatarContainer  = itemView.findViewById(R.id.avatarContainer);
             ivAvatar         = itemView.findViewById(R.id.ivAvatar);
+            ivPhoto          = itemView.findViewById(R.id.ivPhoto);
+            tvAvatarInitial  = itemView.findViewById(R.id.tvAvatarInitial);
             headerInfo       = itemView.findViewById(R.id.headerInfo);
             detailsContainer = itemView.findViewById(R.id.detailsContainer);
         }
@@ -338,6 +348,35 @@ public class PartnerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             ViewCompat.setBackgroundTintList(avatarContainer, ColorStateList.valueOf(
                     ContextCompat.getColor(context, containerRes)));
             ivAvatar.setImageTintList(ColorStateList.valueOf(accent));
+            tvAvatarInitial.setTextColor(accent);
+
+            // Avatar, in order of preference:
+            //   1. the real photo the backend stored from OpenTalk (photoUrl),
+            //   2. the partner's initial in the gender-accent colour,
+            //   3. the generic person icon.
+            // The photo is loaded on top of the two fallbacks, so it simply
+            // covers them once it arrives — and a recycled row can never keep
+            // the previous partner's face (PhotoLoader tags each request).
+            String initial = FormatUtils.initialsOf(partner.getName());
+            if (initial.isEmpty()) {
+                tvAvatarInitial.setVisibility(View.GONE);
+                ivAvatar.setVisibility(View.VISIBLE);
+            } else {
+                tvAvatarInitial.setText(initial);
+                tvAvatarInitial.setVisibility(View.VISIBLE);
+                ivAvatar.setVisibility(View.GONE);
+            }
+
+            String photoUrl = FormatUtils.photoUrlOf(partner.getPhotoUrl());
+            if (photoUrl == null) {
+                PhotoLoader.get(context).clear(ivPhoto);
+            } else {
+                // A 2dp gender-coloured ring keeps gender readable with a photo.
+                ivPhoto.setStrokeColor(ColorStateList.valueOf(accent));
+                ivPhoto.setStrokeWidth(AVATAR_RING_DP
+                        * context.getResources().getDisplayMetrics().density);
+                PhotoLoader.get(context).load(photoUrl, ivPhoto);
+            }
 
             String genderText = TextUtils.isEmpty(partner.getGender())
                     ? context.getString(R.string.gender_unspecified)

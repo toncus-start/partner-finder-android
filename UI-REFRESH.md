@@ -184,3 +184,59 @@ Empty-state copy now tells users that previous names are searched too
 
 New resource: `drawable/ic_aliases.xml` (rename icon), strings `aliases_label`,
 `was_known_as`, `cd_aliases`; model helper `FormatUtils.aliasesOf/matchesQuery/firstMatchingAlias`.
+
+---
+
+## 8. Follow-up pass — partner avatars (`photoUrl`, backend PR #3)
+
+The backend now stores each user's OpenTalk avatar (`partners.photo_url`, filled by the
+nightly sync from `/sendGetOtherUserProfile`'s `photo_url`) and exposes it as
+`photoUrl` in **both** `/api/partners/search` and `/api/favourites`. The app renders the
+image straight from that URL — the same "browser loads the CDN image directly, no proxy"
+approach as the web frontend.
+
+| Backend change | Android change |
+|---|---|
+| `PartnerDTO.photoUrl` (`partners.photo_url VARCHAR(1000)`, nullable) | `Partner.photoUrl` + `getPhotoUrl()` / `hasPhotoUrl()`; parsed automatically by Gson |
+| Same field on the favourites payload (`FavouriteRepository` now selects `photo_url`) | Nothing extra — favourites reuse the same card, so avatars appear there too |
+| Nightly sync / `SYNC_BACKFILL=true` populate the column over time | No client impact; rows without a photo keep the initial/icon fallback |
+| No endpoint, parameter or DTO-shape change | `ApiService` unchanged |
+
+**Rendering.** The avatar is now a three-step cascade inside the same 48dp circle, in this
+order of preference:
+
+1. **Real photo** — `ShapeableImageView` (`app:shapeAppearance="@style/ShapeAppearance.PartnerFinder.Full"`)
+   is drawn on top of the fallbacks with `centerCrop`, so the circular clip comes free from
+   Material and the fallbacks are simply covered once the bitmap arrives. A 2dp ring tinted
+   with the **gender accent** (blue / pink / grey) keeps gender readable at a glance even
+   when a face is showing.
+2. **Initial** — the partner's first letter in the gender accent colour (new
+   `tvAvatarInitial`), which reads far better than a generic silhouette on a list of names.
+3. **Person icon** — unchanged, used only when the name is missing/unusable.
+
+**Loading.** No new Gradle dependency (no Glide/Picasso, no annotation processor): the new
+`utils/PhotoLoader` does the job with the OkHttp client that already ships with Retrofit —
+
+- memory `LruCache` (≈1/16 of the heap) **plus** a small disk cache in `cacheDir/avatars`,
+  keyed by a SHA-1 of the URL, so scrolling never re-downloads a face;
+- `inSampleSize` decoding against the view's pixel width, so a 1024px CDN image does not
+  become a full-size bitmap in a 48dp circle;
+- **request tagging**: `ImageView#setTag(url)` is the request token and the callback only
+  paints when the tag still matches, so a recycled row can never flash someone else's photo;
+- every network/decode failure is swallowed → the fallback stays visible (offline, missing
+  photo, or a CDN hiccup), which is why no error UI is needed.
+
+**URL hygiene** (`FormatUtils.photoUrlOf`): trims, turns protocol-relative `//host/…` into
+`https://…`, rejects non-http(s) schemes, and upgrades Google avatars from `=s96-c` to
+`=s256-c` so the circle is sharp on high-density screens instead of upscaling a 96px thumb.
+
+New resources: `cd_partner_photo`, `tvAvatarInitial` / `ivPhoto` ids; new class
+`utils/PhotoLoader.java`; new helpers `FormatUtils.photoUrlOf` / `initialsOf`.
+
+**Deploy order is irrelevant** — `photoUrl` is optional on the wire. Against today's server
+the app shows initials; as soon as the backend build with `photo_url` is deployed (and the
+sync/backfill fills rows), the photos appear with no app change.
+
+> Note: the same backend release also added `POST /api/sync/run` (a manual on-demand sync
+> trigger for `forward`/`backfill`). That is an ops/debug endpoint with no end-user surface,
+> so the app intentionally does not call it.
