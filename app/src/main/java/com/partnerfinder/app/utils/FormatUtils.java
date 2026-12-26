@@ -11,6 +11,8 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Small, dependency-free formatting helpers shared by the adapters and
@@ -92,6 +94,76 @@ public final class FormatUtils {
             }
         }
         return null;
+    }
+
+    /**
+     * Google avatars carry the requested size in the URL ({"=s96-c"}).
+     * Asking for a slightly larger square keeps the 48dp circle crisp on
+     * high-density screens instead of upscaling a 96px thumbnail.
+     */
+    private static final int AVATAR_REQUEST_PX = 256;
+
+    private static final Pattern GOOGLE_AVATAR_SIZE =
+            Pattern.compile("=s(\\d+)(-c)?$");
+
+    /**
+     * Normalizes the backend's {@code photoUrl} ({@code partners.photo_url},
+     * filled by the nightly OpenTalk sync) into something an ImageView can
+     * load, or null when there is nothing usable.
+     *
+     * <p>Handles protocol-relative URLs ({@code //host/path}) that some CDNs
+     * return, rejects non-http(s) schemes, and bumps Google avatar URLs to a
+     * 256px square so the circle is sharp. Anything else is returned as-is.
+     */
+    public static String photoUrlOf(String rawUrl) {
+        if (rawUrl == null) {
+            return null;
+        }
+        String url = rawUrl.trim();
+        if (url.isEmpty()) {
+            return null;
+        }
+        if (url.startsWith("//")) {
+            url = "https:" + url;
+        }
+        String lower = url.toLowerCase(Locale.ROOT);
+        if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
+            return null;
+        }
+        Matcher m = GOOGLE_AVATAR_SIZE.matcher(url);
+        if (m.find()) {
+            try {
+                int size = Integer.parseInt(m.group(1));
+                if (size < AVATAR_REQUEST_PX) {
+                    url = url.substring(0, m.start())
+                            + "=s" + AVATAR_REQUEST_PX
+                            + (m.group(2) == null ? "" : m.group(2));
+                }
+            } catch (NumberFormatException ignored) {
+                // Absurdly long size parameter: keep the URL untouched.
+            }
+        }
+        return url;
+    }
+
+    /**
+     * Single-letter avatar placeholder: the first letter of the name, upper
+     * case. Returns "" when there is no usable name (caller then shows the
+     * generic person icon), so the circle is never blank.
+     */
+    public static String initialsOf(String name) {
+        if (name == null) {
+            return "";
+        }
+        String trimmed = name.trim();
+        if (trimmed.isEmpty()) {
+            return "";
+        }
+        int first = trimmed.codePointAt(0);
+        if (!Character.isLetter(first)) {
+            return "";
+        }
+        return new String(Character.toChars(first)).toUpperCase(Locale.ROOT);
     }
 
     private static boolean containsIgnoreCase(List<String> values, String value) {
