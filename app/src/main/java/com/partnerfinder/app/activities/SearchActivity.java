@@ -119,8 +119,11 @@ public class SearchActivity extends AppCompatActivity {
     private Integer selectedMaxAge = null;
     private final Set<String> selectedInterests = new LinkedHashSet<>();
 
-    private int ageBoundMin = 18;
-    private int ageBoundMax = 60;
+    private static final int DEFAULT_AGE_MIN = 18;
+    private static final int DEFAULT_AGE_MAX = 60;
+
+    private int ageBoundMin = DEFAULT_AGE_MIN;
+    private int ageBoundMax = DEFAULT_AGE_MAX;
     private boolean suppressCallbacks = false;
 
     private int currentPage = 0;
@@ -487,6 +490,19 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void setupAgeSlider() {
+        // The slider is configured entirely in code: Material declares
+        // valueFrom/valueTo/stepSize in the *android:* namespace, and mixing the
+        // namespaces up is a hard AAPT error. Keeping the layout attribute-free
+        // avoids that class of breakage completely.
+        // Order matters — widen, set thumbs, then narrow, so the slider is never
+        // in an invalid (value outside bounds) state when it is laid out.
+        if (sliderAge.getStepSize() <= 0f) {
+            sliderAge.setStepSize(1f);
+        }
+        sliderAge.setValueTo(DEFAULT_AGE_MAX);
+        sliderAge.setValues((float) DEFAULT_AGE_MIN, (float) DEFAULT_AGE_MAX);
+        sliderAge.setValueFrom(DEFAULT_AGE_MIN);
+
         ageBoundMin = Math.round(sliderAge.getValueFrom());
         ageBoundMax = Math.round(sliderAge.getValueTo());
         updateAgeLabel();
