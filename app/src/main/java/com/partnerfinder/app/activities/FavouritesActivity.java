@@ -9,7 +9,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
@@ -19,6 +19,7 @@ import com.partnerfinder.app.adapters.PartnerAdapter;
 import com.partnerfinder.app.api.ApiClient;
 import com.partnerfinder.app.api.ApiService;
 import com.partnerfinder.app.models.Partner;
+import com.partnerfinder.app.utils.AuthHelper;
 import com.partnerfinder.app.utils.SessionManager;
 
 import java.util.HashSet;
@@ -29,14 +30,20 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+/**
+ * Saved partners (GET /api/favourites). Un-starring a card removes it from the
+ * list and from the backend; the star state is shared with the search screen.
+ */
 public class FavouritesActivity extends AppCompatActivity {
 
     private SwipeRefreshLayout swipeRefresh;
     private RecyclerView rvFavourites;
     private TextView tvEmpty;
+    private View emptyState;
     private PartnerAdapter adapter;
     private SessionManager sessionManager;
     private ApiService apiService;
+    private ActionBar actionBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,19 +55,30 @@ public class FavouritesActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
-        ActionBar ab = getSupportActionBar();
-        if (ab != null) ab.setDisplayHomeAsUpEnabled(true);
+        actionBar = getSupportActionBar();
+        if (actionBar != null) actionBar.setDisplayHomeAsUpEnabled(true);
 
         swipeRefresh  = findViewById(R.id.swipeRefresh);
         rvFavourites  = findViewById(R.id.rvFavourites);
         tvEmpty       = findViewById(R.id.tvEmpty);
+        emptyState    = findViewById(R.id.emptyState);
 
         adapter = new PartnerAdapter();
         adapter.setRemoveOnUnfavourite(true);
+        adapter.setFooterEnabled(false);
         adapter.setOnFavouriteToggleListener((privateNo, wasFav, nowFav) ->
                 onFavouriteRemoved(privateNo));
 
-        rvFavourites.setLayoutManager(new LinearLayoutManager(this));
+        // Same responsive column count as the search results.
+        final int columns = Math.max(1, getResources().getInteger(R.integer.partner_columns));
+        GridLayoutManager grid = new GridLayoutManager(this, columns);
+        grid.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                return adapter.getSpanSize(position, columns);
+            }
+        });
+        rvFavourites.setLayoutManager(grid);
         rvFavourites.setAdapter(adapter);
 
         swipeRefresh.setOnChildScrollUpCallback((parent, child) -> rvFavourites.canScrollVertically(-1));
@@ -70,17 +88,25 @@ public class FavouritesActivity extends AppCompatActivity {
     }
 
     private void loadFavourites() {
-        String token = sessionManager.getToken();
-        if (token == null) {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) {
             swipeRefresh.setRefreshing(false);
+            AuthHelper.goToLogin(this);
+            finish();
             return;
         }
 
         swipeRefresh.setRefreshing(true);
-        apiService.getFavourites("Bearer " + token).enqueue(new Callback<List<Partner>>() {
+        apiService.getFavourites(auth).enqueue(new Callback<List<Partner>>() {
             @Override
             public void onResponse(Call<List<Partner>> call, Response<List<Partner>> response) {
                 swipeRefresh.setRefreshing(false);
+                if (response.code() == 401) {
+                    sessionManager.logout();
+                    AuthHelper.goToLogin(FavouritesActivity.this);
+                    finish();
+                    return;
+                }
                 if (response.isSuccessful() && response.body() != null) {
                     List<Partner> list = response.body();
                     Set<Integer> ids = new HashSet<>();
@@ -89,7 +115,7 @@ public class FavouritesActivity extends AppCompatActivity {
                     }
                     adapter.setFavouriteIds(ids);
                     adapter.setPartners(list);
-                    tvEmpty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
+                    updateEmptyView();
                 } else {
                     Toast.makeText(FavouritesActivity.this,
                             getString(R.string.search_failed, response.code()),
@@ -101,19 +127,19 @@ public class FavouritesActivity extends AppCompatActivity {
             public void onFailure(Call<List<Partner>> call, Throwable t) {
                 swipeRefresh.setRefreshing(false);
                 Toast.makeText(FavouritesActivity.this,
-                        getString(R.string.network_error, t.getMessage()),
-                        Toast.LENGTH_LONG).show();
+                        R.string.network_error_short, Toast.LENGTH_SHORT).show();
             }
         });
     }
 
     private void onFavouriteRemoved(int privateNo) {
-        String token = sessionManager.getToken();
-        if (token == null) return;
-        apiService.removeFavourite(privateNo, "Bearer " + token).enqueue(new Callback<Void>() {
+        String auth = sessionManager.getAuthHeader();
+        if (auth == null) return;
+        updateEmptyView();
+        apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                tvEmpty.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+                updateEmptyView();
             }
 
             @Override
@@ -123,6 +149,15 @@ public class FavouritesActivity extends AppCompatActivity {
                 loadFavourites();
             }
         });
+    }
+
+    private void updateEmptyView() {
+        boolean empty = adapter.getItemCount() == 0;
+        emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+        if (actionBar != null) {
+            actionBar.setSubtitle(empty ? null
+                    : getString(R.string.favourites_count, adapter.getItemCount()));
+        }
     }
 
     @Override

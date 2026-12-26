@@ -28,6 +28,12 @@ public class SessionManager {
         return prefs.getString(KEY_TOKEN, null);
     }
 
+    /** Ready-to-send Authorization header value, or null when logged out. */
+    public String getAuthHeader() {
+        String token = getToken();
+        return token == null ? null : "Bearer " + token;
+    }
+
     public String getUsername() {
         return prefs.getString(KEY_USERNAME, null);
     }

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ============================================================================
-  PARTNER FINDER · MODERN UI · strings.xml
+  PARTNER FINDER · strings.xml
   ────────────────────────────────────────────────────────────────────────────
   Every original string name is preserved (code references them).
-  A few new strings were added for the refreshed empty-states & a11y labels.
+  New strings cover the advanced filters (age range + interests, aligned
+  with the latest backend), clearer empty/error states and accessibility.
   ============================================================================
 -->
 <resources>
@@ -45,21 +46,87 @@
     <string name="filter_unknown">Unknown</string>
     <string name="filters_show">Filters</string>
     <string name="filters_hide">Hide</string>
+    <string name="filters_hide_count">Hide · %1$d</string>
 
-    <!-- ═══════════ NEW: empty states, a11y & polish ═══════════ -->
-    <string name="no_partners_hint">Try a different name or adjust the filters</string>
+    <!-- ═══════════ empty states, a11y & polish (kept) ═══════════ -->
     <string name="no_history_hint">Searches you run will show up here</string>
     <string name="nav_up">Navigate up</string>
     <string name="cd_app_logo">Partner Finder logo</string>
     <string name="cd_partner_avatar">Partner avatar</string>
     <string name="cd_expand">Show details</string>
     <string name="cd_collapse">Hide details</string>
-    <string name="search_results_header">%1$d result(s) for “%2$s”</string>
 
     <string name="menu_favourites">Favourites</string>
     <string name="no_favourites">No favourites yet</string>
     <string name="no_favourites_hint">Tap the star on any partner to save it here</string>
     <string name="cd_favourite">Toggle favourite</string>
+    <string name="cd_add_favourite">Add to favourites</string>
+    <string name="cd_remove_favourite">Remove from favourites</string>
     <string name="active_users_suffix">active users</string>
     <string name="network_error_short">Network error, please retry</string>
+
+    <!-- ═══════════ NEW: advanced filters (age range + interests) ═══════════ -->
+    <string name="section_search_options">Search options</string>
+    <string name="section_location">Location</string>
+    <string name="section_age">Age range</string>
+    <string name="section_interests">Interests</string>
+    <string name="age_any">Any age</string>
+    <string name="age_range_label">%1$d – %2$d yrs</string>
+    <string name="age_label">%1$d yrs</string>
+    <string name="gender_label">Gender: %1$s</string>
+    <string name="gender_unspecified">Unknown</string>
+    <string name="reset_filters">Reset</string>
+    <string name="show_results">Show results</string>
+    <string name="cd_close_filters">Close filters</string>
+    <string name="interests_hint">Pick one or more · partners matching any interest</string>
+    <string name="interests_label">Interests: %1$s</string>
+    <string name="interests_selected">%1$d selected · tap again to remove</string>
+    <string name="filters_count">Filters · %1$d</string>
+    <string name="clear_all_filters">Clear all filters</string>
+    <string name="clear_filters_action">Clear filters</string>
+    <string name="cd_clear_country">Clear country</string>
+    <string name="cd_clear_state">Clear state</string>
+    <string name="cd_age">Age</string>
+    <string name="cd_interests">Interests</string>
+
+    <!-- Dynamic search hint per "Search by" field -->
+    <string name="hint_search_name">Search by name</string>
+    <string name="hint_search_email">Search by email</string>
+    <string name="hint_search_private">Enter Private No</string>
+
+    <!-- ═══════════ NEW: results header, pagination & empty states ═══════════ -->
+    <string name="results_count">%1$d results</string>
+    <string name="results_count_for">%1$d results for “%2$s”</string>
+    <string name="results_all_partners">All partners · %1$d results</string>
+    <string name="results_loading">Loading partners…</string>
+    <string name="loading_more">Loading more…</string>
+    <string name="end_of_results">End of results · %1$d total</string>
+    <string name="no_matches_hint">Try a different search or clear the filters</string>
+    <string name="no_partners_yet">No partners yet</string>
+    <string name="browse_hint">Start typing to search, or browse all partners below</string>
+    <string name="load_error_title">Couldn’t load partners</string>
+    <string name="check_connection">Check your connection and try again</string>
+    <string name="retry">Retry</string>
+
+    <!-- ═══════════ NEW: partner card actions ═══════════ -->
+    <string name="copy_email">Copy email</string>
+    <string name="copied_email">Email copied</string>
+
+    <!-- ═══════════ NEW: history (time, delete, undo, confirm) ═══════════ -->
+    <string name="history_count">%1$d searches</string>
+    <string name="cd_delete_history">Delete this search</string>
+    <string name="history_deleted">Search removed</string>
+    <string name="undo">Undo</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm_clear_history_title">Clear all history?</string>
+    <string name="confirm_clear_history_msg">This will remove all your saved searches. This can’t be undone.</string>
+    <string name="time_just_now">just now</string>
+    <string name="time_minutes">%1$d min ago</string>
+    <string name="time_hours">%1$d hr ago</string>
+    <string name="time_days">%1$d days ago</string>
+
+    <!-- ═══════════ NEW: favourites & login feedback ═══════════ -->
+    <string name="favourites_count">%1$d saved</string>
+    <string name="login_failed">Login failed (HTTP %1$d)</string>
+    <string name="login_network">Couldn’t reach the server. Check your connection and try again.</string>
 </resources>

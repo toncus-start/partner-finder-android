@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ============================================================================
-  HISTORY · Material 3 refresh
+  HISTORY · Material 3
   ────────────────────────────────────────────────────────────────────────────
-  Transparent top app bar with a modern back arrow, tonal list cards and an
-  illustrated empty state. Original view IDs unchanged.
+  Transparent top app bar (back arrow + live count subtitle), tonal list cards
+  with relative timestamps and per-row delete, plus an illustrated empty state.
+  Original view IDs unchanged.
   ============================================================================
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -40,18 +41,40 @@
             android:paddingBottom="@dimen/list_bottom_padding"
             android:scrollbars="vertical" />
 
-        <TextView
-            android:id="@+id/tvEmpty"
-            style="@style/TextAppearance.PartnerFinder.CardTitle"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:drawableTop="@drawable/ic_empty_state"
-            android:drawablePadding="@dimen/gap_m"
-            android:gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
             android:paddingStart="@dimen/gap_xl"
             android:paddingEnd="@dimen/gap_xl"
-            android:text="@string/no_history"
-            android:visibility="gone" />
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_history"
+                app:tint="?attr/colorSurfaceContainerHighest" />
+
+            <TextView
+                android:id="@+id/tvEmpty"
+                style="@style/TextAppearance.PartnerFinder.CardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m"
+                android:gravity="center"
+                android:text="@string/no_history" />
+
+            <TextView
+                style="@style/TextAppearance.PartnerFinder.CardMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xs"
+                android:gravity="center"
+                android:text="@string/no_history_hint" />
+        </LinearLayout>
     </FrameLayout>
 </LinearLayout>

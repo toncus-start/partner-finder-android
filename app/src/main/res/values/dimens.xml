@@ -28,8 +28,18 @@
 
     <!-- Components -->
     <dimen name="logo_tile_size">92dp</dimen>
-    <dimen name="avatar_size">44dp</dimen>
+    <dimen name="avatar_size">48dp</dimen>
     <dimen name="icon_button_size">40dp</dimen>
     <dimen name="button_height">56dp</dimen>
     <dimen name="list_bottom_padding">16dp</dimen>
+
+    <!-- Card internals -->
+    <dimen name="card_padding_start">12dp</dimen>
+    <dimen name="card_padding_end">8dp</dimen>
+    <dimen name="card_action_size">40dp</dimen>
+
+    <!-- Advanced filters (age slider + interest chips) -->
+    <dimen name="age_slider_height">48dp</dimen>
+    <dimen name="chip_group_spacing">8dp</dimen>
+    <dimen name="section_gap">20dp</dimen>
 </resources>

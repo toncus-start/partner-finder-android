@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets get more breathing room so cards do not stretch edge to edge. -->
+<resources>
+    <dimen name="screen_margin_h">24dp</dimen>
+    <dimen name="screen_margin_h_login">32dp</dimen>
+    <dimen name="card_padding_start">16dp</dimen>
+    <dimen name="card_padding_end">12dp</dimen>
+    <dimen name="list_bottom_padding">24dp</dimen>
+</resources>

@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  FAVOURITES · Material 3
+  ────────────────────────────────────────────────────────────────────────────
+  Saved partners with pull-to-refresh and an illustrated empty state that
+  explains how to add favourites. Original view IDs unchanged.
+  ============================================================================
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,9 +20,9 @@
         style="@style/Widget.PartnerFinder.TopAppBar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="@string/menu_favourites"
-        app:titleTextColor="?attr/colorOnSurface" />
+        app:navigationContentDescription="@string/nav_up"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/menu_favourites" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeRefresh"
@@ -35,19 +43,41 @@
                 android:paddingBottom="@dimen/list_bottom_padding"
                 android:scrollbars="vertical" />
 
-            <TextView
-                android:id="@+id/tvEmpty"
-                style="@style/TextAppearance.PartnerFinder.CardTitle"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/emptyState"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:drawableTop="@drawable/ic_star_outline"
-                android:drawablePadding="@dimen/gap_m"
-                android:gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
                 android:paddingStart="@dimen/gap_xl"
                 android:paddingEnd="@dimen/gap_xl"
-                android:text="@string/no_favourites"
-                android:visibility="gone" />
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star_outline"
+                    app:tint="?attr/colorSurfaceContainerHighest" />
+
+                <TextView
+                    android:id="@+id/tvEmpty"
+                    style="@style/TextAppearance.PartnerFinder.CardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:gravity="center"
+                    android:text="@string/no_favourites" />
+
+                <TextView
+                    style="@style/TextAppearance.PartnerFinder.CardMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_xs"
+                    android:gravity="center"
+                    android:text="@string/no_favourites_hint" />
+            </LinearLayout>
         </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

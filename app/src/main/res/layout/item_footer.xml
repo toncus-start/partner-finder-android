@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ============================================================================
+  LIST FOOTER · pagination status row appended after the last partner card.
+  Shows a spinner while the next page loads, or "End of results · N total"
+  when the directory is exhausted. Inflated by PartnerAdapter (no ID clash:
+  these IDs only exist inside this layout).
+  ============================================================================
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_margin_h"
+    android:paddingTop="@dimen/gap_s"
+    android:paddingEnd="@dimen/screen_margin_h"
+    android:paddingBottom="@dimen/list_bottom_padding">
+
+    <ProgressBar
+        android:id="@+id/pbFooter"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:indeterminateTint="?attr/colorPrimary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvFooter"
+        style="@style/TextAppearance.PartnerFinder.CardMeta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/gap_s"
+        android:gravity="center" />
+</LinearLayout>
