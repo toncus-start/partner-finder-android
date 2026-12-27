@@ -102,7 +102,7 @@ public class HistoryActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<List<SearchHistory>> call,
                                    Response<List<SearchHistory>> response) {
-                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                if (AuthHelper.handleSessionExpired(HistoryActivity.this, response, sessionManager)) {
                     return;
                 }
                 if (response.isSuccessful() && response.body() != null) {
@@ -134,7 +134,7 @@ public class HistoryActivity extends AppCompatActivity {
         apiService.deleteHistory(entry.getId(), auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                if (AuthHelper.handleSessionExpired(HistoryActivity.this, response, sessionManager)) {
                     return;
                 }
                 if (!response.isSuccessful() && response.code() != 404) {
@@ -168,7 +168,7 @@ public class HistoryActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(Call<SearchHistory> call,
                                            Response<SearchHistory> response) {
-                        if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                        if (AuthHelper.handleSessionExpired(HistoryActivity.this, response, sessionManager)) {
                             return;
                         }
                         loadHistory();
@@ -197,7 +197,7 @@ public class HistoryActivity extends AppCompatActivity {
         apiService.clearHistory(auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                if (AuthHelper.handleSessionExpired(HistoryActivity.this, response, sessionManager)) {
                     return;
                 }
                 adapter.setHistory(null);

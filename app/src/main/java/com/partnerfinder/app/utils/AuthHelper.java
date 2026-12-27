@@ -67,8 +67,12 @@ public final class AuthHelper {
      * One-line guard for every API callback:
      *
      * <pre>
-     * if (AuthHelper.handleSessionExpired(this, response, session)) return;
+     * if (AuthHelper.handleSessionExpired(MyActivity.this, response, session)) return;
      * </pre>
+     *
+     * <p>Note the qualified {@code MyActivity.this}: the call almost always
+     * lives inside an anonymous {@code retrofit2.Callback}, where a bare
+     * {@code this} would be the callback, not the Activity.
      *
      * @return true when the response was a 401 and the caller must stop
      *         processing it (the session is already cleared and the login
