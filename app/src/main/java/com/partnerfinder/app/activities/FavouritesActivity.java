@@ -91,6 +91,7 @@ public class FavouritesActivity extends AppCompatActivity {
         String auth = sessionManager.getAuthHeader();
         if (auth == null) {
             swipeRefresh.setRefreshing(false);
+            sessionManager.logout();
             AuthHelper.goToLogin(this);
             finish();
             return;
@@ -101,10 +102,8 @@ public class FavouritesActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<List<Partner>> call, Response<List<Partner>> response) {
                 swipeRefresh.setRefreshing(false);
-                if (response.code() == 401) {
-                    sessionManager.logout();
-                    AuthHelper.goToLogin(FavouritesActivity.this);
-                    finish();
+                if (AuthHelper.handleSessionExpired(
+                        FavouritesActivity.this, response, sessionManager)) {
                     return;
                 }
                 if (response.isSuccessful() && response.body() != null) {
@@ -139,6 +138,10 @@ public class FavouritesActivity extends AppCompatActivity {
         apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
+                if (AuthHelper.handleSessionExpired(
+                        FavouritesActivity.this, response, sessionManager)) {
+                    return;
+                }
                 updateEmptyView();
             }
 

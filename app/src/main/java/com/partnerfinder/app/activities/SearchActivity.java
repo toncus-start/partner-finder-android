@@ -34,8 +34,8 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.textfield.TextInputLayout;
 import com.partnerfinder.app.R;
@@ -48,14 +48,12 @@ import com.partnerfinder.app.models.SaveHistoryRequest;
 import com.partnerfinder.app.models.SearchHistory;
 import com.partnerfinder.app.utils.ActiveUsersHelper;
 import com.partnerfinder.app.utils.AuthHelper;
-import com.partnerfinder.app.utils.FormatUtils;
 import com.partnerfinder.app.utils.GenderFilter;
 import com.partnerfinder.app.utils.SearchBy;
 import com.partnerfinder.app.utils.SearchModes;
 import com.partnerfinder.app.utils.SessionManager;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -69,9 +67,13 @@ import retrofit2.Response;
  * Aligned with the latest backend:
  *  · {@code minAge}/{@code maxAge} driven by the age RangeSlider, whose bounds
  *    come from GET /api/partners/ages;
- *  · {@code interests} driven by multi-select chips built from
- *    GET /api/partners/interests;
+ *  · {@code country}/{@code state} picked from GET /api/partners/countries and
+ *    GET /api/partners/states?country=… (the backend owns the valid values);
  *  · every filter is optional, so an empty query browses the whole directory.
+ *
+ * <p>The interests filter was removed from the UI on request. The backend
+ * still accepts {@code interests=} (it is optional and non-destructive), the
+ * app simply stops sending it.
  */
 public class SearchActivity extends AppCompatActivity {
 
@@ -90,18 +92,17 @@ public class SearchActivity extends AppCompatActivity {
     private static final String STATE_STATE = "state";
     private static final String STATE_MIN_AGE = "min_age";
     private static final String STATE_MAX_AGE = "max_age";
-    private static final String STATE_INTERESTS = "interests";
 
     private MaterialToolbar toolbar;
     private TextInputLayout tilSearch, tilSearchBy, tilMode, tilCountry, tilState;
     private AutoCompleteTextView etSearch, etMode, etSearchBy, etCountry, etState;
     private MaterialButton btnSearch, btnHistory, btnFiltersToggle, btnClearAllFilters,
             btnClearFilters, btnRetry, btnApplyFilters;
-    private ChipGroup genderGroup, chipGroupInterests;
+    private ChipGroup genderGroup;
     private LinearLayout filtersPanel;
     private View emptyState;
     private RangeSlider sliderAge;
-    private TextView tvEmpty, tvEmptyHint, tvResultsHeader, tvAgeRange, tvInterestsStatus;
+    private TextView tvEmpty, tvEmptyHint, tvResultsHeader, tvAgeRange;
     private RecyclerView rvPartners;
     private ProgressBar pbSearch;
     private SwipeRefreshLayout swipeRefresh;
@@ -117,7 +118,6 @@ public class SearchActivity extends AppCompatActivity {
     private String selectedState = null;
     private Integer selectedMinAge = null;
     private Integer selectedMaxAge = null;
-    private final Set<String> selectedInterests = new LinkedHashSet<>();
 
     private static final int DEFAULT_AGE_MIN = 18;
     private static final int DEFAULT_AGE_MAX = 60;
@@ -146,8 +146,17 @@ public class SearchActivity extends AppCompatActivity {
 
     private final List<String> countryList = new ArrayList<>();
     private final List<String> stateList = new ArrayList<>();
-    private ArrayAdapter<String> countryAdapter;
-    private ArrayAdapter<String> stateAdapter;
+
+    /** Facet loading bookkeeping — the source of the "empty dropdown" bug. */
+    private boolean countriesLoading = false;
+    private boolean countriesLoaded = false;
+    private boolean statesLoading = false;
+    private String statesLoadedFor = null;
+    private boolean openCountryPickerWhenLoaded = false;
+    private boolean openStatePickerWhenLoaded = false;
+
+    /** False until the views are inflated: stops onResume from touching them. */
+    private boolean uiReady = false;
 
     private final Set<Integer> favouriteIds = new java.util.HashSet<>();
 
@@ -189,8 +198,9 @@ public class SearchActivity extends AppCompatActivity {
 
         loadCountries();
         loadAges();
-        loadInterests();
         loadSuggestions();
+
+        uiReady = true;
 
         if (savedInstanceState == null) {
             handleIntentExtras();
@@ -202,6 +212,10 @@ public class SearchActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // createContentView/onCreate may have bailed out (no session), in which
+        // case none of the views or the API client exist yet. Touching them here
+        // used to crash the app right after "session expired" was handled.
+        if (!uiReady) return;
         loadFavouriteIds();
         activeUsersHandler.post(activeUsersRunnable);
     }
@@ -215,7 +229,7 @@ public class SearchActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (filtersPanel == null) return;
+        if (!uiReady || filtersPanel == null) return;
         outState.putBoolean(STATE_PANEL_OPEN, filtersPanel.getVisibility() == View.VISIBLE);
         if (selectedGenderId != null) outState.putInt(STATE_GENDER_ID, selectedGenderId);
         outState.putInt(STATE_MODE, selectedModeIndex);
@@ -224,7 +238,6 @@ public class SearchActivity extends AppCompatActivity {
         outState.putString(STATE_STATE, selectedState);
         if (selectedMinAge != null) outState.putInt(STATE_MIN_AGE, selectedMinAge);
         if (selectedMaxAge != null) outState.putInt(STATE_MAX_AGE, selectedMaxAge);
-        outState.putStringArrayList(STATE_INTERESTS, new ArrayList<>(selectedInterests));
         if (etSearch != null && etSearch.getText() != null) {
             outState.putString("query", etSearch.getText().toString());
         }
@@ -249,7 +262,6 @@ public class SearchActivity extends AppCompatActivity {
         btnRetry             = findViewById(R.id.btnRetry);
         btnApplyFilters      = findViewById(R.id.btnApplyFilters);
         genderGroup          = findViewById(R.id.genderGroup);
-        chipGroupInterests   = findViewById(R.id.chipGroupInterests);
         filtersPanel         = findViewById(R.id.filtersPanel);
         emptyState           = findViewById(R.id.emptyState);
         sliderAge            = findViewById(R.id.sliderAge);
@@ -257,7 +269,6 @@ public class SearchActivity extends AppCompatActivity {
         tvEmptyHint          = findViewById(R.id.tvEmptyHint);
         tvResultsHeader      = findViewById(R.id.tvResultsHeader);
         tvAgeRange           = findViewById(R.id.tvAgeRange);
-        tvInterestsStatus    = findViewById(R.id.tvInterestsStatus);
         rvPartners           = findViewById(R.id.rvPartners);
         pbSearch             = findViewById(R.id.pbSearch);
         swipeRefresh         = findViewById(R.id.swipeRefresh);
@@ -272,33 +283,29 @@ public class SearchActivity extends AppCompatActivity {
             genderGroup.check(genderId);
         }
 
-        selectedModeIndex = state.getInt(STATE_MODE, 0);
+        // Clamp: a stale bundle must never index past the label arrays.
+        selectedModeIndex = clampIndex(state.getInt(STATE_MODE, 0), SearchModes.LABELS.length);
         etMode.setText(SearchModes.LABELS[selectedModeIndex], false);
 
-        selectedSearchByIndex = state.getInt(STATE_SEARCH_BY, 0);
+        selectedSearchByIndex = clampIndex(state.getInt(STATE_SEARCH_BY, 0), SearchBy.LABELS.length);
         etSearchBy.setText(SearchBy.LABELS[selectedSearchByIndex], false);
         applyKeyboardForSearchBy(selectedSearchByIndex);
 
         selectedCountry = state.getString(STATE_COUNTRY);
         if (selectedCountry != null) {
             etCountry.setText(selectedCountry, false);
-            loadStates(selectedCountry);
+            loadStates(selectedCountry, false);
         }
         selectedState = state.getString(STATE_STATE);
         if (selectedState != null) {
             etState.setText(selectedState, false);
         }
-        updateLocationClearIcons();
+        updateLocationUi();
 
         if (state.containsKey(STATE_MIN_AGE) && state.containsKey(STATE_MAX_AGE)) {
             selectedMinAge = state.getInt(STATE_MIN_AGE);
             selectedMaxAge = state.getInt(STATE_MAX_AGE);
             setSliderRange(ageBoundMin, ageBoundMax, selectedMinAge, selectedMaxAge);
-        }
-
-        ArrayList<String> interests = state.getStringArrayList(STATE_INTERESTS);
-        if (interests != null) {
-            selectedInterests.addAll(interests);
         }
 
         if (state.getBoolean(STATE_PANEL_OPEN, false)) {
@@ -417,65 +424,222 @@ public class SearchActivity extends AppCompatActivity {
         });
     }
 
-    private void setupCountryStateDropdowns() {
-        countryAdapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_list_item_1, countryList);
-        etCountry.setAdapter(countryAdapter);
-        etCountry.setOnItemClickListener((parent, view, position, id) -> {
-            selectedCountry = countryList.get(position);
-            selectedState = null;
-            etState.setText("", false);
-            updateLocationClearIcons();
-            loadStates(selectedCountry);
-            updateFilterSummary();
-            if (suppressCallbacks) return;
-            triggerSearchNow();
-        });
+    // ═══════════════════════ LOCATION (country / state) ═══════════════════════
+    //
+    // The backend owns the only valid values:
+    //     GET /api/partners/countries
+    //     GET /api/partners/states?country=India
+    // so both fields are pickers (the layout makes them non-focusable) and the
+    // selection is sent back as country= / state= on /api/partners/search.
+    //
+    // This is why the location filter used to look "dead": the fields were
+    // AutoCompleteTextViews with inputType="none" *and* endIconMode="custom",
+    // so neither typing nor tapping the end icon could ever open the list, and
+    // the facets were fetched once at launch — a 401 or a cold Render instance
+    // left the list permanently empty. A tap on the field (or its chevron) now
+    // always opens a single-choice list, and the end icon becomes an X once a
+    // value is set so the filter can be cleared in place.
 
-        stateAdapter = new ArrayAdapter<>(
-                this, android.R.layout.simple_list_item_1, stateList);
-        etState.setAdapter(stateAdapter);
-        etState.setOnItemClickListener((parent, view, position, id) -> {
-            selectedState = stateList.get(position);
-            updateLocationClearIcons();
-            updateFilterSummary();
-            if (suppressCallbacks) return;
-            triggerSearchNow();
-        });
+    private void setupCountryStateDropdowns() {
+        etCountry.setOnClickListener(v -> showCountryPicker());
+        etState.setOnClickListener(v -> showStatePicker());
 
         tilCountry.setEndIconOnClickListener(v -> {
-            selectedCountry = null;
-            selectedState = null;
-            etCountry.setText("", false);
-            etState.setText("", false);
-            stateList.clear();
-            if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
-            updateLocationClearIcons();
-            updateFilterSummary();
-            triggerSearchNow();
+            if (selectedCountry == null) {
+                showCountryPicker();
+            } else {
+                clearCountry();
+            }
         });
-
         tilState.setEndIconOnClickListener(v -> {
-            selectedState = null;
-            etState.setText("", false);
-            updateLocationClearIcons();
-            updateFilterSummary();
-            triggerSearchNow();
+            if (selectedState == null) {
+                showStatePicker();
+            } else {
+                clearState();
+            }
         });
 
-        updateLocationClearIcons();
+        updateLocationUi();
     }
 
-    private void updateLocationClearIcons() {
-        if (tilCountry == null) return;
-        tilCountry.setEndIconVisible(selectedCountry != null);
-        tilState.setEndIconVisible(selectedState != null);
+    /** Single-choice list of the countries the backend knows about. */
+    private void showCountryPicker() {
+        if (countryList.isEmpty()) {
+            if (countriesLoading) {
+                Toast.makeText(this, R.string.countries_loading, Toast.LENGTH_SHORT).show();
+            } else if (countriesLoaded) {
+                // A previous attempt finished with nothing: retry for the user.
+                Toast.makeText(this, R.string.countries_load_failed, Toast.LENGTH_LONG).show();
+                ensureCountriesLoaded(true);
+            } else {
+                openCountryPickerWhenLoaded = true;
+                ensureCountriesLoaded(true);
+            }
+            return;
+        }
+
+        final List<String> options = new ArrayList<>();
+        options.add(getString(R.string.location_any_country));
+        options.addAll(countryList);
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.hint_country)
+                .setSingleChoiceItems(options.toArray(new String[0]),
+                        Math.max(0, indexOfIgnoreCase(countryList, selectedCountry) + 1),
+                        (dialog, which) -> {
+                            dialog.dismiss();
+                            if (which == 0) {
+                                clearCountry();
+                            } else {
+                                selectCountry(options.get(which));
+                            }
+                        })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** States of the selected country (the backend needs country= first). */
+    private void showStatePicker() {
+        if (selectedCountry == null) {
+            Toast.makeText(this, R.string.select_country_first, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (stateList.isEmpty()) {
+            if (statesLoading) {
+                Toast.makeText(this, R.string.states_loading, Toast.LENGTH_SHORT).show();
+            } else if (selectedCountry.equals(statesLoadedFor)) {
+                Toast.makeText(this, getString(R.string.no_states, selectedCountry),
+                        Toast.LENGTH_SHORT).show();
+            } else {
+                openStatePickerWhenLoaded = true;
+                loadStates(selectedCountry, true);
+            }
+            return;
+        }
+
+        final List<String> options = new ArrayList<>();
+        options.add(getString(R.string.location_any_state));
+        options.addAll(stateList);
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.hint_state)
+                .setSingleChoiceItems(options.toArray(new String[0]),
+                        Math.max(0, indexOfIgnoreCase(stateList, selectedState) + 1),
+                        (dialog, which) -> {
+                            dialog.dismiss();
+                            if (which == 0) {
+                                clearState();
+                            } else {
+                                selectState(options.get(which));
+                            }
+                        })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void selectCountry(String country) {
+        selectedCountry = country;
+        etCountry.setText(country, false);
+
+        // A state only ever belongs to one country: drop the old one.
+        selectedState = null;
+        etState.setText("", false);
+        stateList.clear();
+        statesLoadedFor = null;
+
+        updateLocationUi();
+        updateFilterSummary();
+        if (suppressCallbacks) return;
+
+        loadStates(country, false);
+        triggerSearchNow();
+    }
+
+    private void clearCountry() {
+        boolean hadSelection = selectedCountry != null || selectedState != null;
+        selectedCountry = null;
+        selectedState = null;
+        etCountry.setText("", false);
+        etState.setText("", false);
+        stateList.clear();
+        statesLoadedFor = null;
+        updateLocationUi();
+        updateFilterSummary();
+        if (hadSelection && !suppressCallbacks) {
+            triggerSearchNow();
+        }
+    }
+
+    private void selectState(String state) {
+        selectedState = state;
+        etState.setText(state, false);
+        updateLocationUi();
+        updateFilterSummary();
+        if (suppressCallbacks) return;
+        triggerSearchNow();
+    }
+
+    private void clearState() {
+        boolean hadSelection = selectedState != null;
+        selectedState = null;
+        etState.setText("", false);
+        updateLocationUi();
+        updateFilterSummary();
+        if (hadSelection && !suppressCallbacks) {
+            triggerSearchNow();
+        }
+    }
+
+    /**
+     * Keeps both location fields honest: State is only usable once a country is
+     * chosen, and each end icon is an X (clear) when a value is set or a
+     * chevron (open the list) when it is empty.
+     */
+    private void updateLocationUi() {
+        if (tilCountry == null || tilState == null) return;
+
+        boolean hasCountry = selectedCountry != null;
+        boolean hasState = selectedState != null;
+
+        tilCountry.setEndIconVisible(true);
+        tilCountry.setEndIconDrawable(hasCountry ? R.drawable.ic_close : R.drawable.ic_expand_more);
+        tilCountry.setEndIconContentDescription(getString(
+                hasCountry ? R.string.cd_clear_country : R.string.cd_open_country));
+
+        tilState.setEnabled(hasCountry);
+        etState.setEnabled(hasCountry);
+        tilState.setEndIconVisible(hasCountry);
+        if (hasCountry) {
+            tilState.setEndIconDrawable(hasState ? R.drawable.ic_close : R.drawable.ic_expand_more);
+            tilState.setEndIconContentDescription(getString(
+                    hasState ? R.string.cd_clear_state : R.string.cd_open_state));
+        }
+    }
+
+    /** Case-insensitive index of a value in a facet list, or -1. */
+    private static int indexOfIgnoreCase(List<String> list, String value) {
+        if (list == null || value == null) return -1;
+        for (int i = 0; i < list.size(); i++) {
+            String item = list.get(i);
+            if (item != null && item.equalsIgnoreCase(value.trim())) return i;
+        }
+        return -1;
+    }
+
+    private static int clampIndex(int index, int length) {
+        if (length <= 0) return 0;
+        return Math.max(0, Math.min(length - 1, index));
     }
 
     private void setupFiltersToggle() {
         btnFiltersToggle.setOnClickListener(v -> {
             boolean showing = filtersPanel.getVisibility() == View.VISIBLE;
             filtersPanel.setVisibility(showing ? View.GONE : View.VISIBLE);
+            // Opening the panel is the natural moment to (re)load the country
+            // list if the launch-time request failed or came back empty.
+            if (!showing && countryList.isEmpty()) {
+                ensureCountriesLoaded(false);
+            }
             updateFilterSummary();
         });
         if (btnClearAllFilters != null) {
@@ -567,7 +731,6 @@ public class SearchActivity extends AppCompatActivity {
         if (selectedGender != null) count++;
         if (selectedCountry != null || selectedState != null) count++;
         if (selectedMinAge != null || selectedMaxAge != null) count++;
-        count += selectedInterests.size();
         return count;
     }
 
@@ -601,24 +764,15 @@ public class SearchActivity extends AppCompatActivity {
         etCountry.setText("", false);
         etState.setText("", false);
         stateList.clear();
-        if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
-        updateLocationClearIcons();
+        statesLoadedFor = null;
+        updateLocationUi();
 
         selectedMinAge = null;
         selectedMaxAge = null;
         sliderAge.setValues((float) ageBoundMin, (float) ageBoundMax);
         updateAgeLabel();
 
-        selectedInterests.clear();
-        for (int i = 0; i < chipGroupInterests.getChildCount(); i++) {
-            View child = chipGroupInterests.getChildAt(i);
-            if (child instanceof Chip) {
-                ((Chip) child).setChecked(false);
-            }
-        }
-
         suppressCallbacks = false;
-        updateInterestsStatus();
         updateFilterSummary();
         triggerSearchNow();
     }
@@ -671,6 +825,11 @@ public class SearchActivity extends AppCompatActivity {
 
     private void onPullToRefresh() {
         triggerSearchNow();
+        // A fresh country list makes location filters recoverable after a
+        // network blip without leaving the screen.
+        if (countryList.isEmpty()) {
+            ensureCountriesLoaded(false);
+        }
         fetchActiveUsers();
     }
 
@@ -739,7 +898,6 @@ public class SearchActivity extends AppCompatActivity {
         String state    = selectedState;
         Integer minAge  = selectedMinAge;
         Integer maxAge  = selectedMaxAge;
-        String interests = FormatUtils.joinInterests(selectedInterests);
 
         // The "name" parameter is only meaningful for name/email/private-no
         // searches; it is simply omitted when the field is empty.
@@ -756,7 +914,7 @@ public class SearchActivity extends AppCompatActivity {
         }
 
         apiService.searchPartners(nameParam, mode, searchBy, gender, country, state,
-                        minAge, maxAge, interests, page, PAGE_SIZE, "Bearer " + token)
+                        minAge, maxAge, page, PAGE_SIZE, "Bearer " + token)
                 .enqueue(new Callback<PageResponse<Partner>>() {
                     @Override
                     public void onResponse(Call<PageResponse<Partner>> call,
@@ -766,10 +924,8 @@ public class SearchActivity extends AppCompatActivity {
                         pbSearch.setVisibility(View.GONE);
                         swipeRefresh.setRefreshing(false);
 
-                        if (response.code() == 401) {
-                            Toast.makeText(SearchActivity.this,
-                                    R.string.session_expired, Toast.LENGTH_SHORT).show();
-                            logout();
+                        if (AuthHelper.handleSessionExpired(
+                                SearchActivity.this, response, sessionManager)) {
                             return;
                         }
                         if (!response.isSuccessful() || response.body() == null) {
@@ -859,6 +1015,10 @@ public class SearchActivity extends AppCompatActivity {
         apiService.getAges(auth).enqueue(new Callback<List<Integer>>() {
             @Override
             public void onResponse(Call<List<Integer>> call, Response<List<Integer>> response) {
+                if (AuthHelper.handleSessionExpired(
+                        SearchActivity.this, response, sessionManager)) {
+                    return;
+                }
                 if (!response.isSuccessful() || response.body() == null || response.body().isEmpty()) {
                     return;
                 }
@@ -888,80 +1048,6 @@ public class SearchActivity extends AppCompatActivity {
         });
     }
 
-    /** GET /api/partners/interests — builds the multi-select interest chips. */
-    private void loadInterests() {
-        String auth = sessionManager.getAuthHeader();
-        if (auth == null) return;
-        apiService.getInterests(auth).enqueue(new Callback<List<String>>() {
-            @Override
-            public void onResponse(Call<List<String>> call, Response<List<String>> response) {
-                if (!response.isSuccessful() || response.body() == null) {
-                    return;
-                }
-                buildInterestChips(response.body());
-            }
-
-            @Override
-            public void onFailure(Call<List<String>> call, Throwable t) {
-                tvInterestsStatus.setText(R.string.interests_hint);
-            }
-        });
-    }
-
-    private void buildInterestChips(List<String> interests) {
-        suppressCallbacks = true;
-        chipGroupInterests.removeAllViews();
-
-        if (interests.isEmpty()) {
-            suppressCallbacks = false;
-            updateInterestsStatus();
-            return;
-        }
-
-        for (final String interest : interests) {
-            if (interest == null || interest.trim().isEmpty()) continue;
-            Chip chip = (Chip) getLayoutInflater()
-                    .inflate(R.layout.item_interest_chip, chipGroupInterests, false);
-            chip.setId(View.generateViewId());
-            chip.setChecked(selectedInterests.contains(interest));
-            chip.setText(capitalize(interest));
-            chip.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                if (isChecked) {
-                    selectedInterests.add(interest);
-                } else {
-                    selectedInterests.remove(interest);
-                }
-                updateInterestsStatus();
-                if (suppressCallbacks) return;
-                updateFilterSummary();
-                triggerDebounced(FILTER_DEBOUNCE_MS);
-            });
-            chipGroupInterests.addView(chip);
-        }
-
-        // Restored selections may reference tags that no longer exist.
-        suppressCallbacks = false;
-        updateInterestsStatus();
-        updateFilterSummary();
-    }
-
-    /** "2 selected · tap again to remove" vs. the neutral hint. */
-    private void updateInterestsStatus() {
-        if (tvInterestsStatus == null) return;
-        if (selectedInterests.isEmpty()) {
-            tvInterestsStatus.setText(R.string.interests_hint);
-        } else {
-            tvInterestsStatus.setText(
-                    getString(R.string.interests_selected, selectedInterests.size()));
-        }
-    }
-
-    private static String capitalize(String value) {
-        if (value == null || value.isEmpty()) return "";
-        String trimmed = value.trim();
-        return Character.toUpperCase(trimmed.charAt(0)) + trimmed.substring(1);
-    }
-
     // ═══════════════════════════ FAVOURITES & LOADERS ═══════════════════════════
 
     private void onFavouriteToggled(int privateNo, boolean wasFavourite, boolean nowFavourite) {
@@ -972,7 +1058,9 @@ public class SearchActivity extends AppCompatActivity {
             favouriteIds.add(privateNo);
             apiService.addFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<Void> call, Response<Void> response) { }
+                public void onResponse(Call<Void> call, Response<Void> response) {
+                    AuthHelper.handleSessionExpired(SearchActivity.this, response, sessionManager);
+                }
 
                 @Override
                 public void onFailure(Call<Void> call, Throwable t) {
@@ -986,7 +1074,9 @@ public class SearchActivity extends AppCompatActivity {
             favouriteIds.remove(privateNo);
             apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
-                public void onResponse(Call<Void> call, Response<Void> response) { }
+                public void onResponse(Call<Void> call, Response<Void> response) {
+                    AuthHelper.handleSessionExpired(SearchActivity.this, response, sessionManager);
+                }
 
                 @Override
                 public void onFailure(Call<Void> call, Throwable t) {
@@ -1006,6 +1096,10 @@ public class SearchActivity extends AppCompatActivity {
         apiService.getFavouriteIds(auth).enqueue(new Callback<List<Integer>>() {
             @Override
             public void onResponse(Call<List<Integer>> call, Response<List<Integer>> response) {
+                if (AuthHelper.handleSessionExpired(
+                        SearchActivity.this, response, sessionManager)) {
+                    return;
+                }
                 if (response.isSuccessful() && response.body() != null) {
                     favouriteIds.clear();
                     favouriteIds.addAll(response.body());
@@ -1019,7 +1113,9 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void fetchActiveUsers() {
-        ActiveUsersHelper.fetch(apiService, this::updateActiveUsersSubtitle);
+        if (apiService == null) return;
+        ActiveUsersHelper.fetch(apiService, this::updateActiveUsersSubtitle,
+                () -> AuthHelper.expireSession(this, sessionManager));
     }
 
     private void updateActiveUsersSubtitle(int count) {
@@ -1033,39 +1129,135 @@ public class SearchActivity extends AppCompatActivity {
     }
 
     private void loadCountries() {
+        ensureCountriesLoaded(false);
+    }
+
+    /**
+     * GET /api/partners/countries, retryable. The list used to be requested
+     * exactly once at launch: a 401 or a sleeping Render instance left the
+     * country dropdown permanently empty, which made the location filter look
+     * broken even though the backend was returning the right data.
+     */
+    private void ensureCountriesLoaded(boolean userInitiated) {
+        if (countriesLoading) return;
+
         String auth = sessionManager.getAuthHeader();
-        if (auth == null) return;
+        if (auth == null) {
+            onSessionExpired();
+            return;
+        }
+
+        countriesLoading = true;
         apiService.getCountries(auth).enqueue(new Callback<List<String>>() {
             @Override
             public void onResponse(Call<List<String>> call, Response<List<String>> response) {
+                countriesLoading = false;
+                if (AuthHelper.handleSessionExpired(
+                        SearchActivity.this, response, sessionManager)) {
+                    return;
+                }
+
                 if (response.isSuccessful() && response.body() != null) {
                     countryList.clear();
                     countryList.addAll(response.body());
-                    if (countryAdapter != null) countryAdapter.notifyDataSetChanged();
+                    countriesLoaded = true;
+                } else {
+                    countriesLoaded = true;      // tried; nothing usable came back
+                    if (userInitiated) {
+                        Toast.makeText(SearchActivity.this,
+                                R.string.countries_load_failed, Toast.LENGTH_LONG).show();
+                    }
+                }
+
+                if (openCountryPickerWhenLoaded && !countryList.isEmpty()) {
+                    openCountryPickerWhenLoaded = false;
+                    showCountryPicker();
                 }
             }
 
             @Override
-            public void onFailure(Call<List<String>> call, Throwable t) { }
+            public void onFailure(Call<List<String>> call, Throwable t) {
+                countriesLoading = false;
+                countriesLoaded = true;
+                openCountryPickerWhenLoaded = false;
+                if (userInitiated) {
+                    Toast.makeText(SearchActivity.this,
+                            R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                }
+            }
         });
     }
 
-    private void loadStates(String country) {
+    /**
+     * GET /api/partners/states?country=…, retryable and race-safe: a response
+     * for a country the user has already changed away from is dropped.
+     */
+    private void loadStates(String country, boolean userInitiated) {
+        if (country == null) return;
+
         String auth = sessionManager.getAuthHeader();
-        if (auth == null) return;
-        apiService.getStates(country, auth).enqueue(new Callback<List<String>>() {
+        if (auth == null) {
+            onSessionExpired();
+            return;
+        }
+
+        final String requested = country;
+        statesLoading = true;
+        stateList.clear();
+        updateLocationUi();
+
+        apiService.getStates(requested, auth).enqueue(new Callback<List<String>>() {
             @Override
             public void onResponse(Call<List<String>> call, Response<List<String>> response) {
+                statesLoading = false;
+                if (AuthHelper.handleSessionExpired(
+                        SearchActivity.this, response, sessionManager)) {
+                    return;
+                }
+                if (!requested.equals(selectedCountry)) {
+                    return;                      // the user moved on; ignore
+                }
+
                 stateList.clear();
                 if (response.isSuccessful() && response.body() != null) {
                     stateList.addAll(response.body());
+                    statesLoadedFor = requested;
+                    if (openStatePickerWhenLoaded && !stateList.isEmpty()) {
+                        openStatePickerWhenLoaded = false;
+                        showStatePicker();
+                    }
+                } else {
+                    statesLoadedFor = null;
+                    openStatePickerWhenLoaded = false;
+                    if (userInitiated) {
+                        Toast.makeText(SearchActivity.this,
+                                getString(R.string.states_load_failed, requested),
+                                Toast.LENGTH_SHORT).show();
+                    }
                 }
-                if (stateAdapter != null) stateAdapter.notifyDataSetChanged();
+                updateLocationUi();
             }
 
             @Override
-            public void onFailure(Call<List<String>> call, Throwable t) { }
+            public void onFailure(Call<List<String>> call, Throwable t) {
+                statesLoading = false;
+                openStatePickerWhenLoaded = false;
+                if (requested.equals(selectedCountry)) {
+                    stateList.clear();
+                    statesLoadedFor = null;
+                    updateLocationUi();
+                }
+                if (userInitiated) {
+                    Toast.makeText(SearchActivity.this,
+                            R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                }
+            }
         });
+    }
+
+    /** Shared reaction to an expired/invalid token: back to the login screen. */
+    private void onSessionExpired() {
+        AuthHelper.expireSession(this, sessionManager);
     }
 
     private void loadSuggestions() {
@@ -1076,6 +1268,10 @@ public class SearchActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<List<SearchHistory>> call,
                                    Response<List<SearchHistory>> response) {
+                if (AuthHelper.handleSessionExpired(
+                        SearchActivity.this, response, sessionManager)) {
+                    return;
+                }
                 if (!response.isSuccessful() || response.body() == null) return;
                 List<String> queries = new ArrayList<>();
                 for (SearchHistory h : response.body()) {
@@ -1103,6 +1299,10 @@ public class SearchActivity extends AppCompatActivity {
                 .enqueue(new Callback<SearchHistory>() {
                     @Override
                     public void onResponse(Call<SearchHistory> call, Response<SearchHistory> response) {
+                        if (AuthHelper.handleSessionExpired(
+                                SearchActivity.this, response, sessionManager)) {
+                            return;
+                        }
                         loadSuggestions();
                     }
 

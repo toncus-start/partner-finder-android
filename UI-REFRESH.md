@@ -240,3 +240,71 @@ sync/backfill fills rows), the photos appear with no app change.
 > Note: the same backend release also added `POST /api/sync/run` (a manual on-demand sync
 > trigger for `forward`/`backfill`). That is an ops/debug endpoint with no end-user surface,
 > so the app intentionally does not call it.
+
+---
+
+## 9. Follow-up pass — crash safety, interests filter removed, location filter fixed
+
+Feedback round covering three real issues (a fourth was a design question, see the end).
+
+### 9.1 Unexpected app closes (401 / session expiry, and a real NPE)
+
+An expired bearer token (or one invalidated by a backend restart) used to reach callbacks that only
+looked at `isSuccessful()`, leaving screens stuck or half-initialised. Two concrete fixes:
+
+| Problem | Fix |
+|---|---|
+| Every request handled 401 differently (or not at all: facets, favourites, history, active-users). | `AuthHelper.handleSessionExpired(activity, response, session)` — one line at the top of every callback. It clears the stored token, toasts `session_expired` **once** (3 s debounce), clears the task and shows the login screen. `AuthHelper.expireSession(...)` is the same path for non-Response triggers. |
+| **NPE crash:** if the app opened without a session, `SearchActivity#onCreate` returned *before* `setContentView`, yet `onResume()` still ran and called `loadFavouriteIds()` / `fetchActiveUsers()` on a null `apiService`. | New `uiReady` flag: `onResume`/`onPause`/`onSaveInstanceState` do nothing until the views and the API client exist. `ActiveUsersHelper` also null-guards its client. |
+| Stale `Bundle` could index past `SearchModes.LABELS` / `SearchBy.LABELS` (`ArrayIndexOutOfBoundsException`). | `clampIndex(...)` when restoring the dropdown selection. |
+
+Everything else stays fail-soft: network failures keep the current list and show a retry, no callback
+throws when a late response lands after the screen is gone.
+
+### 9.2 Interests filter removed from the UI
+
+- The "Interests" section (chips + hint) is gone from the filter panel; `ApiService.searchPartners`
+  no longer has the `interests` query parameter, `ApiService.getInterests()` and the chip layout
+  (`item_interest_chip.xml`) are deleted, and `FormatUtils.joinInterests` went with them.
+- **The backend is untouched and stays compatible**: `interests=` is optional there, so this app
+  simply stops sending it (any other client can keep using it).
+- Interests are still *displayed* on a partner card (`Interests: …` row) — only the filter was removed.
+
+### 9.3 Location filter (Country / State) now actually works
+
+The backend was never the problem (`country = ?` / `state = ?` were already correct). The wiring was:
+
+1. **The pickers could not be opened.** Both fields were `AutoCompleteTextView`s with
+   `android:inputType="none"` *and* `app:endIconMode="custom"` (a clear-X). The ExposedDropdownMenu
+   style's "tap to open" behaviour comes from `endIconMode="dropdown_menu"`, which the custom icon
+   replaced — so there was no way to see the list at all. They are now explicit pickers: tapping the
+   field (or its chevron) opens a `MaterialAlertDialog` single-choice list, and the end icon becomes an
+   **X** once a value is set (`updateLocationUi()`), so a filter can be cleared in place.
+2. **The facets were fetched exactly once at launch.** A 401, a sleeping Render instance or a blip left
+   `countryList` empty for the rest of the session. Now: `ensureCountriesLoaded()` is retryable (on
+   filter open, on pull-to-refresh, and on tap when empty), shows a clear message instead of doing
+   nothing, and re-opens the picker automatically once the list arrives
+   (`openCountryPickerWhenLoaded`).
+3. **States follow the country.** `loadStates(country, userInitiated)` drops stale responses (a reply
+   for a country the user already changed away from is ignored), distinguishes "loading" / "empty" /
+   "failed", and the State field is disabled until a country is chosen. Picking a new country clears
+   the old state (a state never belongs to two countries).
+4. Both lists include an **"All countries" / "All states"** first entry, so "no location filter" is an
+   explicit choice rather than an empty field.
+5. The values are sent to `GET /api/partners/search?country=…&state=…` exactly as before — verified
+   against `PartnerController` (`@RequestParam country`, `@RequestParam state`, plus
+   `/api/partners/countries` and `/api/partners/states?country=`).
+
+### 9.4 Collapsible filter panel — kept as is (no bug)
+
+Collapsible/expandable filters are a legitimate pattern and nothing was broken there; with the
+interests block removed the panel is also noticeably shorter, and it still caps at 58 % of the window
+height with an internal scroll plus Reset / Show results. A bottom-sheet or a dedicated filter screen
+would be a design change, not a fix — say the word and it can be done as its own pass.
+
+### New strings
+
+`cd_open_country`, `cd_open_state`, `location_any_country`, `location_any_state`,
+`select_country_first`, `countries_loading`, `countries_load_failed`, `states_loading`,
+`states_load_failed`, `no_states`. Removed: `interests_hint`, `interests_selected`,
+`section_interests` (`interests_label` and `cd_interests` stay — they label real data on a card).
