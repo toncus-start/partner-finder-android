@@ -7,7 +7,6 @@ import com.partnerfinder.app.R;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -173,24 +172,6 @@ public final class FormatUtils {
             }
         }
         return false;
-    }
-
-    /** Joins selected interest tags into the backend's comma-separated form. */
-    public static String joinInterests(Collection<String> interests) {
-        if (interests == null || interests.isEmpty()) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String tag : interests) {
-            if (tag == null || tag.trim().isEmpty()) {
-                continue;
-            }
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(tag.trim());
-        }
-        return sb.length() == 0 ? null : sb.toString();
     }
 
     /** "2024-12-31T23:59:59" -> "31 Dec 2024"; null/blank -> null. */

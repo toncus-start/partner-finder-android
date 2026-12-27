@@ -102,8 +102,7 @@ public class HistoryActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<List<SearchHistory>> call,
                                    Response<List<SearchHistory>> response) {
-                if (response.code() == 401) {
-                    sessionExpired();
+                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
                     return;
                 }
                 if (response.isSuccessful() && response.body() != null) {
@@ -135,6 +134,9 @@ public class HistoryActivity extends AppCompatActivity {
         apiService.deleteHistory(entry.getId(), auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
+                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                    return;
+                }
                 if (!response.isSuccessful() && response.code() != 404) {
                     adapter.restoreAt(position, entry);
                     updateEmptyView();
@@ -166,6 +168,9 @@ public class HistoryActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(Call<SearchHistory> call,
                                            Response<SearchHistory> response) {
+                        if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                            return;
+                        }
                         loadHistory();
                     }
 
@@ -192,6 +197,9 @@ public class HistoryActivity extends AppCompatActivity {
         apiService.clearHistory(auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
+                if (AuthHelper.handleSessionExpired(this, response, sessionManager)) {
+                    return;
+                }
                 adapter.setHistory(null);
                 updateEmptyView();
             }
@@ -212,13 +220,6 @@ public class HistoryActivity extends AppCompatActivity {
                     ? null
                     : getString(R.string.history_count, adapter.getItemCount()));
         }
-    }
-
-    private void sessionExpired() {
-        Toast.makeText(this, R.string.session_expired, Toast.LENGTH_SHORT).show();
-        sessionManager.logout();
-        AuthHelper.goToLogin(this);
-        finish();
     }
 
     @Override

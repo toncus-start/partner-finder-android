@@ -261,62 +261,6 @@
                         android:layout_marginEnd="@dimen/gap_l"
                         android:background="?attr/colorOutlineVariant" />
 
-                    <!-- ─────────── INTERESTS ─────────── -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:paddingStart="@dimen/gap_l"
-                        android:paddingTop="@dimen/gap_m"
-                        android:paddingEnd="@dimen/gap_l">
-
-                        <ImageView
-                            android:layout_width="18dp"
-                            android:layout_height="18dp"
-                            android:importantForAccessibility="no"
-                            android:src="@drawable/ic_interests"
-                            app:tint="?attr/colorPrimary" />
-
-                        <TextView
-                            style="@style/TextAppearance.PartnerFinder.SectionLabel"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/gap_s"
-                            android:layout_weight="1"
-                            android:text="@string/section_interests" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/tvInterestsStatus"
-                        style="@style/TextAppearance.PartnerFinder.CardMeta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="@dimen/gap_l"
-                        android:paddingEnd="@dimen/gap_l"
-                        android:text="@string/interests_hint"
-                        android:textSize="12sp" />
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/chipGroupInterests"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="@dimen/gap_l"
-                        android:paddingTop="@dimen/gap_s"
-                        android:paddingEnd="@dimen/gap_l"
-                        app:chipSpacingHorizontal="@dimen/chip_group_spacing"
-                        app:chipSpacingVertical="@dimen/chip_group_spacing"
-                        app:singleLine="false"
-                        app:singleSelection="false" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginStart="@dimen/gap_l"
-                        android:layout_marginTop="@dimen/gap_m"
-                        android:layout_marginEnd="@dimen/gap_l"
-                        android:background="?attr/colorOutlineVariant" />
-
                     <!-- ─────────── LOCATION ─────────── -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -363,11 +307,18 @@
                             app:endIconDrawable="@drawable/ic_close"
                             app:endIconMode="custom">
 
+                            <!-- Picker-only: tapping opens the country list
+                                 (non-focusable, so no keyboard and no typing). -->
                             <AutoCompleteTextView
                                 android:id="@+id/etCountry"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:cursorVisible="false"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
                                 android:inputType="none"
+                                android:longClickable="false"
                                 android:textColor="?attr/colorOnSurface" />
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -383,11 +334,17 @@
                             app:endIconDrawable="@drawable/ic_close"
                             app:endIconMode="custom">
 
+                            <!-- Picker-only: enabled once a country is chosen. -->
                             <AutoCompleteTextView
                                 android:id="@+id/etState"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:cursorVisible="false"
+                                android:focusable="false"
+                                android:focusableInTouchMode="false"
                                 android:inputType="none"
+                                android:longClickable="false"
                                 android:textColor="?attr/colorOnSurface" />
                         </com.google.android.material.textfield.TextInputLayout>
                     </LinearLayout>

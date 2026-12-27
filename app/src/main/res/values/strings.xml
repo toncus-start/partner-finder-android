@@ -66,11 +66,10 @@
     <string name="active_users_suffix">active users</string>
     <string name="network_error_short">Network error, please retry</string>
 
-    <!-- ═══════════ NEW: advanced filters (age range + interests) ═══════════ -->
+    <!-- ═══════════ NEW: advanced filters (age range + location) ═══════════ -->
     <string name="section_search_options">Search options</string>
     <string name="section_location">Location</string>
     <string name="section_age">Age range</string>
-    <string name="section_interests">Interests</string>
     <string name="age_any">Any age</string>
     <string name="age_range_label">%1$d – %2$d yrs</string>
     <string name="age_label">%1$d yrs</string>
@@ -82,16 +81,24 @@
     <string name="reset_filters">Reset</string>
     <string name="show_results">Show results</string>
     <string name="cd_close_filters">Close filters</string>
-    <string name="interests_hint">Pick one or more · partners matching any interest</string>
     <string name="interests_label">Interests: %1$s</string>
-    <string name="interests_selected">%1$d selected · tap again to remove</string>
     <string name="filters_count">Filters · %1$d</string>
     <string name="clear_all_filters">Clear all filters</string>
     <string name="clear_filters_action">Clear filters</string>
     <string name="cd_clear_country">Clear country</string>
     <string name="cd_clear_state">Clear state</string>
-    <string name="cd_age">Age</string>
+    <string name="cd_open_country">Choose a country</string>
+    <string name="cd_open_state">Choose a state</string>
+    <string name="location_any_country">All countries</string>
+    <string name="location_any_state">All states</string>
+    <string name="select_country_first">Choose a country first</string>
+    <string name="countries_loading">Loading countries…</string>
+    <string name="countries_load_failed">Couldn’t load the country list — check your connection</string>
+    <string name="states_loading">Loading states…</string>
+    <string name="states_load_failed">Couldn’t load states for %1$s</string>
+    <string name="no_states">No states listed for %1$s</string>
     <string name="cd_interests">Interests</string>
+    <string name="cd_age">Age</string>
 
     <!-- Dynamic search hint per "Search by" field -->
     <string name="hint_search_name">Search by name</string>

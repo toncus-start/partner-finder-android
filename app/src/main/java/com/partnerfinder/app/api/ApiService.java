@@ -33,8 +33,9 @@ public interface ApiService {
      * values are simply omitted by Retrofit. With no filters at all the
      * backend returns the full directory, paginated.
      *
-     * New in the latest backend: {@code minAge}/{@code maxAge} (inclusive
-     * age range) and {@code interests} (comma-separated keywords, ANY match).
+     * Age uses {@code minAge}/{@code maxAge} (inclusive). The backend still
+     * accepts {@code interests=}, but the app no longer offers that filter,
+     * so the parameter is deliberately not sent.
      */
     @GET("api/partners/search")
     Call<PageResponse<Partner>> searchPartners(
@@ -46,7 +47,6 @@ public interface ApiService {
             @Query("state") String state,
             @Query("minAge") Integer minAge,
             @Query("maxAge") Integer maxAge,
-            @Query("interests") String interests,
             @Query("page") int page,
             @Query("size") int size,
             @Header("Authorization") String bearerToken);
@@ -61,10 +61,6 @@ public interface ApiService {
     /** Distinct ages present in the table — bounds the age-range slider. */
     @GET("api/partners/ages")
     Call<List<Integer>> getAges(@Header("Authorization") String bearerToken);
-
-    /** Distinct interest tags present in the table — builds the filter chips. */
-    @GET("api/partners/interests")
-    Call<List<String>> getInterests(@Header("Authorization") String bearerToken);
 
     @POST("api/history")
     Call<SearchHistory> saveHistory(@Body SaveHistoryRequest request,
