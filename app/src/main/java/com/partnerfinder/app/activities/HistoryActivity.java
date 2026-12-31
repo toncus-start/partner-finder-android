@@ -62,7 +62,7 @@ public class HistoryActivity extends AppCompatActivity {
         }
 
         sessionManager = new SessionManager(this);
-        apiService = ApiClient.getApiService();
+        apiService = ApiClient.getApiService(this);
 
         tvEmpty = findViewById(R.id.tvEmpty);
         emptyState = findViewById(R.id.emptyState);
@@ -108,6 +108,10 @@ public class HistoryActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null) {
                     adapter.setHistory(response.body());
                     updateEmptyView();
+                } else if (AuthHelper.isTransientServerError(response.code())) {
+                    // Backend hiccup: stay signed in, keep the current entries.
+                    Toast.makeText(HistoryActivity.this,
+                            R.string.server_error_retry, Toast.LENGTH_LONG).show();
                 } else {
                     Toast.makeText(HistoryActivity.this,
                             getString(R.string.search_failed, response.code()),

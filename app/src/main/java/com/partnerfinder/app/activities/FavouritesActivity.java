@@ -51,7 +51,7 @@ public class FavouritesActivity extends AppCompatActivity {
         setContentView(R.layout.activity_favourites);
 
         sessionManager = new SessionManager(this);
-        apiService = ApiClient.getApiService();
+        apiService = ApiClient.getApiService(this);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -115,6 +115,10 @@ public class FavouritesActivity extends AppCompatActivity {
                     adapter.setFavouriteIds(ids);
                     adapter.setPartners(list);
                     updateEmptyView();
+                } else if (AuthHelper.isTransientServerError(response.code())) {
+                    // Backend hiccup: stay signed in, keep whatever is on screen.
+                    Toast.makeText(FavouritesActivity.this,
+                            R.string.server_error_retry, Toast.LENGTH_LONG).show();
                 } else {
                     Toast.makeText(FavouritesActivity.this,
                             getString(R.string.search_failed, response.code()),

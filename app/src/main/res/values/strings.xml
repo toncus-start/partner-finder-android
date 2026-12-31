@@ -65,6 +65,7 @@
     <string name="cd_remove_favourite">Remove from favourites</string>
     <string name="active_users_suffix">active users</string>
     <string name="network_error_short">Network error, please retry</string>
+    <string name="server_error_retry">Server hiccup — you’re still signed in. Tap retry.</string>
 
     <!-- ═══════════ NEW: advanced filters (age range + location) ═══════════ -->
     <string name="section_search_options">Search options</string>

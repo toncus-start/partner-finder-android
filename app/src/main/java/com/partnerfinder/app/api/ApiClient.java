@@ -1,5 +1,8 @@
 package com.partnerfinder.app.api;
 
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
@@ -32,12 +35,27 @@ public final class ApiClient {
         // no instances
     }
 
-    public static synchronized ApiService getApiService() {
+    /**
+     * @param context any context; only the application context is retained, so
+     *                passing an Activity cannot leak it.
+     */
+    public static synchronized ApiService getApiService(Context context) {
         if (retrofit == null) {
+            Context appContext = context.getApplicationContext();
+
+            // Only log full bodies in debug builds: the headers contain the
+            // bearer token, which must not end up in a release logcat.
+            boolean debuggable =
+                    (appContext.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+            logging.setLevel(debuggable
+                    ? HttpLoggingInterceptor.Level.BODY
+                    : HttpLoggingInterceptor.Level.NONE);
 
             OkHttpClient client = new OkHttpClient.Builder()
+                    // Adds "Authorization: Bearer <persisted token>" to every
+                    // request; registered before the logger so the logger sees it.
+                    .addInterceptor(new AuthInterceptor(appContext))
                     .addInterceptor(logging)
                     .connectTimeout(30, TimeUnit.SECONDS)
                     .readTimeout(120, TimeUnit.SECONDS)   // generous: Render free tier cold starts are slow

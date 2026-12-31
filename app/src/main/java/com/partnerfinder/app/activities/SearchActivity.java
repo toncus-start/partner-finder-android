@@ -37,6 +37,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.slider.RangeSlider;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
 import com.partnerfinder.app.R;
 import com.partnerfinder.app.adapters.PartnerAdapter;
@@ -173,7 +174,7 @@ public class SearchActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_search);
-        apiService = ApiClient.getApiService();
+        apiService = ApiClient.getApiService(this);
 
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -998,6 +999,16 @@ public class SearchActivity extends AppCompatActivity {
             btnRetry.setVisibility(View.VISIBLE);
             tvEmpty.setText(R.string.load_error_title);
             tvEmptyHint.setText(R.string.check_connection);
+        }
+        if (AuthHelper.isTransientServerError(code)) {
+            // 5xx / 408 / 429: the backend had a bad moment, the user is still
+            // signed in. Keep the list and everything else exactly as it is and
+            // offer a one-tap retry instead of dumping them back to login.
+            Snackbar.make(findViewById(android.R.id.content),
+                            R.string.server_error_retry, Snackbar.LENGTH_LONG)
+                    .setAction(R.string.retry, v -> triggerSearchNow())
+                    .show();
+            return;
         }
         if (code > 0) {
             Toast.makeText(this, getString(R.string.search_failed, code), Toast.LENGTH_SHORT).show();
