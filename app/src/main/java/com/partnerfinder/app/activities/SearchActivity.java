@@ -1070,7 +1070,17 @@ public class SearchActivity extends AppCompatActivity {
             apiService.addFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) {
-                    AuthHelper.handleSessionExpired(SearchActivity.this, response, sessionManager);
+                    // A favourite toggle is a background write: never a logout.
+                    if (response.isSuccessful()) {
+                        return;
+                    }
+                    // Keep the row honest: the star goes back to what it was.
+                    favouriteIds.remove(privateNo);
+                    adapter.revertFavourite(privateNo, false);
+                    if (!AuthHelper.handleBackgroundUnauthorized(response)) {
+                        Toast.makeText(SearchActivity.this,
+                                R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                    }
                 }
 
                 @Override
@@ -1086,7 +1096,16 @@ public class SearchActivity extends AppCompatActivity {
             apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
                 @Override
                 public void onResponse(Call<Void> call, Response<Void> response) {
-                    AuthHelper.handleSessionExpired(SearchActivity.this, response, sessionManager);
+                    // A favourite toggle is a background write: never a logout.
+                    if (response.isSuccessful()) {
+                        return;
+                    }
+                    favouriteIds.add(privateNo);
+                    adapter.revertFavourite(privateNo, true);
+                    if (!AuthHelper.handleBackgroundUnauthorized(response)) {
+                        Toast.makeText(SearchActivity.this,
+                                R.string.network_error_short, Toast.LENGTH_SHORT).show();
+                    }
                 }
 
                 @Override
@@ -1126,7 +1145,8 @@ public class SearchActivity extends AppCompatActivity {
     private void fetchActiveUsers() {
         if (apiService == null) return;
         ActiveUsersHelper.fetch(apiService, this::updateActiveUsersSubtitle,
-                () -> AuthHelper.expireSession(this, sessionManager));
+                () -> AuthHelper.handleUnauthorized(this, sessionManager,
+                        "GET /api/stats/active-users"));
     }
 
     private void updateActiveUsersSubtitle(int count) {
@@ -1303,6 +1323,17 @@ public class SearchActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * POST /api/history — a side effect of a search the user has already run,
+     * so it must never disturb the screen.
+     *
+     * <p>The backend answered this write with {@code 401} while accepting the
+     * same token on the search itself; treating that as "session expired" is
+     * what threw the user back to the login screen in a loop. A 401 here is
+     * now logged and ignored ({@link AuthHelper#handleBackgroundUnauthorized}),
+     * the search results stay on screen, and a genuinely dead token is caught
+     * by the reads that follow.
+     */
     private void saveHistoryToBackend(String query, String mode, int resultCount) {
         String auth = sessionManager.getAuthHeader();
         if (auth == null) return;
@@ -1310,8 +1341,10 @@ public class SearchActivity extends AppCompatActivity {
                 .enqueue(new Callback<SearchHistory>() {
                     @Override
                     public void onResponse(Call<SearchHistory> call, Response<SearchHistory> response) {
-                        if (AuthHelper.handleSessionExpired(
-                                SearchActivity.this, response, sessionManager)) {
+                        if (AuthHelper.handleBackgroundUnauthorized(response)) {
+                            return;
+                        }
+                        if (!response.isSuccessful()) {
                             return;
                         }
                         loadSuggestions();
