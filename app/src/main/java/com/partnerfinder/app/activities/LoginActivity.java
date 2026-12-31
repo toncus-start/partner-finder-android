@@ -57,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
-        apiService = ApiClient.getApiService();
+        apiService = ApiClient.getApiService(this);
 
         tilUsername   = findViewById(R.id.tilUsername);
         tilPassword   = findViewById(R.id.tilPassword);

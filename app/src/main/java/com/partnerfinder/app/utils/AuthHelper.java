@@ -19,12 +19,17 @@ import retrofit2.Response;
  * screen, and (for a real logout) revoking the token on the backend via
  * POST /api/auth/logout before clearing the local session.
  *
- * <p>It also owns the <b>session-expired</b> path. A 401 from any endpoint
- * means the bearer token is no longer valid (expired, revoked, or wiped when
- * the backend restarted), and every caller must react the same way: clear the
- * stored token, tell the user, and return to the login screen. Handling that
- * in one place removes the "randomly closes" behaviour that appeared when a
- * 401 slipped through a callback that only checked {@code isSuccessful()}.
+ * <p>It also owns the <b>session-expired</b> path. Only a {@code 401
+ * Unauthorized} means the bearer token is genuinely invalid (expired, revoked,
+ * or replaced when the backend restarted), and every caller reacts the same
+ * way: clear the stored token, tell the user, and return to the login screen.
+ *
+ * <p><b>A 5xx is never a logout.</b> A {@code 500}/{@code 502}/{@code 503}
+ * (stale connection, Render waking up, a crashed request) is a transient
+ * backend problem: the user is still signed in, so the app keeps the token,
+ * keeps the current screen and offers a retry — see
+ * {@link #isTransientServerError(int)}. The same goes for offline failures
+ * ({@code onFailure}), which only ever show a message.
  */
 public final class AuthHelper {
 
@@ -61,6 +66,15 @@ public final class AuthHelper {
         }
         session.logout();
         goToLogin(context);
+    }
+
+    /**
+     * True for failures that are the backend having a bad moment rather than a
+     * security event: {@code 5xx}, {@code 408 Request Timeout} and
+     * {@code 429 Too Many Requests}. These must never end the session.
+     */
+    public static boolean isTransientServerError(int code) {
+        return code >= 500 || code == 408 || code == 429;
     }
 
     /**

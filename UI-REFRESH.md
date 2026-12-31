@@ -308,3 +308,58 @@ would be a design change, not a fix — say the word and it can be done as its o
 `select_country_first`, `countries_loading`, `countries_load_failed`, `states_loading`,
 `states_load_failed`, `no_states`. Removed: `interests_hint`, `interests_selected`,
 `section_interests` (`interests_label` and `cd_interests` stay — they label real data on a card).
+
+---
+
+## 10. Follow-up pass — staying signed in (persistent token) & 5xx is not a logout
+
+Paired with the backend's reliable token validation (DB-persisted UUID token, `P7D` validity that
+survives Render sleep/wake). The app side needed three things; two already existed and are now
+enforced rather than assumed.
+
+### 10.1 The token is persisted, not held in memory
+
+`SessionManager` already wrote the token to a private `SharedPreferences` file, and `LoginActivity`
+already skips the form when a token exists — so a cold start goes straight to the search screen.
+Hardened:
+
+- writes use `commit()` instead of `apply()` on login/logout, so the token is on disk before the
+  login screen hands over to the search screen (a fast kill can no longer lose it);
+- the token is normalized on read and write (trimmed, a stray `"Bearer "` prefix is stripped), and a
+  blank stored token is treated as "no session" and cleared — previously `""` would have been sent as
+  `Authorization: Bearer `, which the backend answers with 401 and the app would have interpreted as
+  "session expired";
+- `getLoginAt()` records when the token was stored (diagnostics only).
+
+### 10.2 Authorization is attached automatically to every request
+
+New `api/AuthInterceptor` (OkHttp interceptor, registered in `ApiClient`) adds
+`Authorization: Bearer <persisted token>` to **every** outgoing call, reading `SessionManager` on the
+worker thread:
+
+- no endpoint can forget the header (the public `/api/stats/active-users` gets it too, and future
+  endpoints are covered by default);
+- the header is always taken from the **current** session, overriding a stale token captured in an
+  old callback — a re-login can no longer be shadowed by an out-of-date header;
+- `getApiService(Context)` is the single entry point (only the application context is retained), and
+  body logging is now debug-only so the token never lands in a release logcat.
+
+### 10.3 Only 401 ends the session; 5xx never does
+
+`AuthHelper.isTransientServerError(code)` — `5xx`, `408`, `429` — is now a first-class concept:
+
+| Response | Behaviour |
+|---|---|
+| `401` | Only case that clears the token and returns to login (`handleSessionExpired`, 3 s debounce). |
+| `5xx` / `408` / `429` | Stay signed in, keep the current screen and data. Search shows “Server hiccup — you’re still signed in. Tap retry.” with a **Retry** action; Favourites/History keep their rows and show the same message. |
+| network failure (`onFailure`) | Retry message only — never a logout. |
+| anything else (`4xx`) | Normal error message; session untouched. |
+
+### 10.4 Sliding expiry (backend, no app change needed)
+
+If the backend refreshes `expires_at` on each authenticated request, the app needs **nothing**: it
+sends the same token until a 401 arrives. Worth adding on the backend side — it removes the
+"logged out mid-use after 7 days" edge entirely.
+
+New/removed resources: added `server_error_retry`; new class `api/AuthInterceptor.java`;
+`ApiClient.getApiService()` → `getApiService(Context)` (4 call sites updated).
