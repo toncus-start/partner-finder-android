@@ -4,6 +4,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.partnerfinder.app.utils.AuthHelper;
 import com.partnerfinder.app.utils.SessionManager;
 
 import java.io.IOException;
@@ -40,11 +41,31 @@ public final class AuthInterceptor implements Interceptor {
     public Response intercept(@NonNull Chain chain) throws IOException {
         Request request = chain.request();
         String bearer = session.getAuthHeader();
-        if (bearer != null) {
-            request = request.newBuilder()
-                    .header("Authorization", bearer)
-                    .build();
+        if (bearer == null) {
+            return chain.proceed(request);
         }
-        return chain.proceed(request);
+        request = request.newBuilder()
+                .header("Authorization", bearer)
+                .build();
+
+        Response response = chain.proceed(request);
+        if (response.isSuccessful() && requiresAuth(request)) {
+            // The backend just accepted this exact token on a protected
+            // endpoint. AuthHelper uses this as proof that a later 401 on some
+            // other endpoint cannot mean "your session expired" (see
+            // AuthHelper.handleSessionExpired).
+            AuthHelper.noteAuthenticatedSuccess(bearer);
+        }
+        return response;
+    }
+
+    /**
+     * Endpoints the backend serves to anyone ({@code permitAll}) answer 200
+     * even with an expired token, so a success there is <b>not</b> evidence
+     * that the session is alive.
+     */
+    private static boolean requiresAuth(Request request) {
+        String path = request.url().encodedPath();
+        return !path.startsWith("/api/stats/") && !path.startsWith("/api/health");
     }
 }

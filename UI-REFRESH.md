@@ -363,3 +363,68 @@ sends the same token until a 401 arrives. Worth adding on the backend side — i
 
 New/removed resources: added `server_error_retry`; new class `api/AuthInterceptor.java`;
 `ApiClient.getApiService()` → `getApiService(Context)` (4 call sites updated).
+
+---
+
+## 11. 401 hardening: an endpoint-specific 401 must not end the session
+
+Supersedes the `401` row of §10.3 (the rest of that table still holds).
+
+**What the device log showed.** With one bearer token that the backend kept accepting on
+`GET /api/partners/search`, `GET /api/history`, `GET /api/favourites/ids` and
+`GET /api/stats/active-users` (all `200`), the fire-and-forget `POST /api/history` was answered:
+
+```
+POST /api/history  ->  401
+www-authenticate: Basic realm="Realm"
+content-length: 0
+```
+
+`Basic realm="Realm"` is Spring Security's *entry point*: the request reached the filter chain
+without an authentication, i.e. `TokenAuthFilter` did not accept the token **for that request**,
+while it accepted the same token milliseconds earlier for a GET. The app interpreted that single
+401 as “your session expired”, cleared the token and opened `LoginActivity` — mid-search, every
+time. There was no `FATAL EXCEPTION` in the log; the “crash” the user saw was this logout loop.
+
+**New rules in `AuthHelper`**
+
+| Situation | Behaviour |
+|---|---|
+| 2xx on an authenticated call | `AuthInterceptor` records “this token was accepted just now” (`noteAuthenticatedSuccess`). |
+| `401` while the same token was accepted in the last **30 s** | Session is **kept**; the 401 is logged as `PF-AUTH` (“endpoint-specific rejection, not an expired token”) and the screen shows its normal error. |
+| `401` with no recent accepted call | Genuine expiry/revocation → clear token, toast, login screen (unchanged). |
+| `401` on a **background write** (`POST /api/history`, `POST/DELETE /api/favourites/{no}`) | Never a logout — logged and ignored, the search keeps working. `handleBackgroundUnauthorized`. |
+| `5xx` / `408` / `429` / offline | Never a logout (unchanged, §10.3). |
+
+Because `saveHistoryToBackend` no longer ends the session, the search results, favourites and
+autocomplete keep working even while that one endpoint is refusing writes; a genuinely dead token
+is still detected by the next read.
+
+**Diagnostics.** Every dropped 401 is logged under the `PF-AUTH` tag with method + path, so
+`adb logcat -s PF-AUTH` names the exact endpoint that is misbehaving:
+
+```
+adb logcat -s PF-AUTH
+W/PF-AUTH: 401 from POST /api/history on a background write - ignored, the session is kept
+```
+
+**Backend follow-up (root cause).** The same token must be accepted on *every* method. Quick check
+on the deployed service:
+
+```
+TOKEN=<value from POST /api/auth/login>
+curl -i -H "Authorization: Bearer $TOKEN" https://partner-finder-backend-latest.onrender.com/api/history
+curl -i -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     -d '{"mode":"PATTERN","query":"test","resultCount":0}' \
+     https://partner-finder-backend-latest.onrender.com/api/history
+```
+
+If the GET is `200` and the POST is `401` (that is what the app’s log showed), the problem is
+server-side: the deployed build is not the current `main` (where `csrf` is disabled and
+`TokenAuthFilter` runs for every method), or a proxy in front of it drops `Authorization` on
+non-GET requests. Two cheap server-side hardenings: `TokenAuthFilter` is a `@Component` **and**
+added with `addFilterBefore`, so Spring Boot registers it twice — exclude the auto-registration
+(`FilterRegistrationBean#setEnabled(false)`) and let the security chain own it; and the
+history/favourites controllers already authenticate every call themselves
+(`userFromHeader(...)` → `401`), so their paths can be `permitAll` in `SecurityConfig` without
+weakening auth.

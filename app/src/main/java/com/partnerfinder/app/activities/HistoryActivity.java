@@ -204,6 +204,15 @@ public class HistoryActivity extends AppCompatActivity {
                 if (AuthHelper.handleSessionExpired(HistoryActivity.this, response, sessionManager)) {
                     return;
                 }
+                if (!response.isSuccessful() && response.code() != 404) {
+                    // Nothing was deleted server-side, so the list must stay.
+                    Toast.makeText(HistoryActivity.this,
+                            AuthHelper.isTransientServerError(response.code())
+                                    ? R.string.server_error_retry
+                                    : R.string.network_error_short,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 adapter.setHistory(null);
                 updateEmptyView();
             }

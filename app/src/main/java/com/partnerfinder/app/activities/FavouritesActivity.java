@@ -142,11 +142,21 @@ public class FavouritesActivity extends AppCompatActivity {
         apiService.removeFavourite(privateNo, auth).enqueue(new Callback<Void>() {
             @Override
             public void onResponse(Call<Void> call, Response<Void> response) {
-                if (AuthHelper.handleSessionExpired(
-                        FavouritesActivity.this, response, sessionManager)) {
+                if (response.isSuccessful()) {
+                    updateEmptyView();
                     return;
                 }
-                updateEmptyView();
+                // The write did not go through, so the row still exists on the
+                // backend: re-read instead of showing a list that lies. A 401
+                // here is a background-write failure, never a logout.
+                if (!AuthHelper.handleBackgroundUnauthorized(response)) {
+                    Toast.makeText(FavouritesActivity.this,
+                            AuthHelper.isTransientServerError(response.code())
+                                    ? R.string.server_error_retry
+                                    : R.string.network_error_short,
+                            Toast.LENGTH_SHORT).show();
+                }
+                loadFavourites();
             }
 
             @Override
